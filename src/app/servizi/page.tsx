@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import Link from "next/link";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Card from "@/components/Card";
@@ -45,6 +46,20 @@ export default function ServiziPage() {
           {serviceList.map((item) => (
             <Card key={item.title} title={item.title} text={item.text} />
           ))}
+        </div>
+      </Section>
+
+      <Section title="Approfondimenti">
+        <div className="flex flex-col gap-3 text-sm text-[var(--color-ink-soft)]">
+          <Link href="/blog/integrazioni-api-crm-erp">
+            Integrazioni API tra CRM ed ERP: errori comuni e come evitarli
+          </Link>
+          <Link href="/blog/sviluppo-software-su-misura-pmi">
+            Sviluppo software su misura per medie e grandi imprese: quando conviene davvero
+          </Link>
+          <Link href="/blog/ai-in-azienda-casi-uso-pmi">
+            AI in azienda: 5 casi d&apos;uso concreti per medie e grandi imprese
+          </Link>
         </div>
       </Section>
     </Container>

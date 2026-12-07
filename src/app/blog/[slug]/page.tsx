@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
@@ -58,6 +59,53 @@ export async function generateMetadata({
   };
 }
 
+const inlineLinkPattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+function renderInline(text: string, keyPrefix: string): ReactNode {
+  const nodes: ReactNode[] = [];
+  const regex = new RegExp(inlineLinkPattern.source, "g");
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+
+    const label = match[1];
+    const href = match[2];
+    const key = `${keyPrefix}-${match.index}`;
+    const className =
+      "font-medium text-[var(--color-accent)] underline underline-offset-2";
+
+    if (href.startsWith("/")) {
+      nodes.push(
+        <Link key={key} href={href} className={className}>
+          {label}
+        </Link>,
+      );
+    } else {
+      nodes.push(
+        <a key={key} href={href} target="_blank" rel="noreferrer" className={className}>
+          {label}
+        </a>,
+      );
+    }
+
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (nodes.length === 0) {
+    return text;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
+}
+
 function renderParagraph(text: string, index: number) {
   if (text.startsWith("### ")) {
     return (
@@ -94,7 +142,7 @@ function renderParagraph(text: string, index: number) {
 
   return (
     <p key={index} className="mt-4 text-base leading-7 text-[var(--color-ink-soft)]">
-      {text}
+      {renderInline(text, `p-${index}`)}
     </p>
   );
 }
@@ -108,7 +156,7 @@ function renderBlock(block: BlogPost["body"][number], index: number) {
     return (
       <ul key={index} className="mt-4 ml-4 list-disc space-y-2 text-[var(--color-ink-soft)]">
         {block.items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{renderInline(item, `li-${index}`)}</li>
         ))}
       </ul>
     );
@@ -148,7 +196,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     keywords: post.keywords.join(", "),
     url: `${siteContent.brand.siteUrl}/blog/${post.slug}`,
     mainEntityOfPage: `${siteContent.brand.siteUrl}/blog/${post.slug}`,
@@ -169,6 +217,12 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             <span>{formatDate(post.date)}</span>
             <span>-</span>
             <span>{post.readingTime}</span>
+            {post.updated ? (
+              <>
+                <span>-</span>
+                <span>Aggiornato il {formatDate(post.updated)}</span>
+              </>
+            ) : null}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             {post.keywords.map((keyword) => (
