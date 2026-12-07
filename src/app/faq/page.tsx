@@ -63,6 +63,9 @@ export default function FaqPage() {
             <Link href="/progetti-strategici">Nexus e gli altri progetti strategici</Link>
             <Link href="/metodo">Il metodo di lavoro, fase per fase</Link>
             <Link href="/sviluppo-software">Sviluppo software su misura</Link>
+            <Link href="/blog/integrazioni-api-crm-erp">
+              Integrazioni API tra CRM ed ERP: errori comuni e come evitarli
+            </Link>
           </div>
         </Section>
       </Container>

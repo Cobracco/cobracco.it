@@ -11,6 +11,7 @@ export type BlogPost = {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   readingTime: string;
   keywords: string[];
   body: BlogBodyBlock[];
@@ -188,7 +189,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Quando il team cresce, processi non standardizzati diventano un collo di bottiglia. Odoo CRM permette di definire regole, passaggi e responsabilita in modo ripetibile, mantenendo controllo anche su volumi piu alti.",
+        text: "Quando il team cresce, processi non standardizzati diventano un collo di bottiglia. Odoo CRM permette di definire regole, passaggi e responsabilita in modo ripetibile, mantenendo controllo anche su volumi piu alti. Al crescere dei volumi diventa centrale anche il dialogo con il gestionale: su questo fronte abbiamo raccolto gli [errori piu comuni nelle integrazioni API tra CRM ed ERP](/blog/integrazioni-api-crm-erp).",
       },
       {
         type: "paragraph",
@@ -461,7 +462,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Lo sviluppo su misura conviene quando il processo centrale del business non e coperto bene da software standard o quando le integrazioni diventano una giungla di workaround.",
+        text: "Lo sviluppo su misura conviene quando il processo centrale del business non e coperto bene da software standard o quando le [integrazioni tra CRM ed ERP](/blog/integrazioni-api-crm-erp) diventano una giungla di workaround.",
       },
       {
         type: "paragraph",
@@ -613,47 +614,181 @@ const seedPosts: BlogPost[] = [
     slug: "integrazioni-api-crm-erp",
     title: "Integrazioni API tra CRM ed ERP: errori comuni e come evitarli",
     description:
-      "Le integrazioni CRM-ERP sono delicate: ecco gli errori piu frequenti e le buone pratiche per evitarli.",
+      "Master data, monitoraggio, versioning e gestione degli errori: i cinque errori che fanno fallire le integrazioni API tra CRM ed ERP e come evitarli.",
     date: "2026-01-24",
-    readingTime: "7 min",
-    keywords: ["API", "CRM", "ERP", "integrazioni"],
+    updated: "2026-12-07",
+    readingTime: "8 min",
+    keywords: [
+      "integrazioni API",
+      "CRM",
+      "ERP",
+      "master data",
+      "middleware",
+      "sincronizzazione dati",
+      "API versioning",
+    ],
     body: [
       {
         type: "paragraph",
-        text: "Integrare CRM ed ERP sembra semplice: sincronizzare anagrafiche e ordini. In realta, le differenze tra sistemi creano problemi se non si definiscono regole chiare.",
+        text: "Integrare CRM ed ERP sembra un problema di trasporto dati: prendere anagrafiche, ordini e pagamenti da una parte e scriverli dall'altra. Nella pratica il punto critico non e il trasporto, ma la differenza di modello tra i due sistemi. Il CRM ragiona per contatti e opportunita, l'ERP per documenti contabili e articoli di magazzino. Quando questa distanza non viene governata con regole esplicite, l'integrazione diventa una fonte continua di dati incoerenti e di lavoro manuale di riconciliazione.",
       },
       {
         type: "paragraph",
-        text: "Errore numero uno: non gestire il master data. Chi e la fonte di verita? Se entrambi i sistemi modificano gli stessi dati, i conflitti sono inevitabili.",
+        text: "## Perche le integrazioni CRM-ERP falliscono",
       },
       {
         type: "paragraph",
-        text: "Errore numero due: mancanza di monitoraggio. Senza log e alert, un'integrazione si rompe e nessuno se ne accorge per giorni.",
+        text: "Nella maggior parte dei casi il progetto non si blocca per limiti tecnologici: le API esistono, i connettori anche. Si blocca perche nessuno ha deciso chi comanda su un dato, cosa succede quando una chiamata fallisce e come ci si accorge che il flusso si e fermato. Di seguito i cinque errori che ricorrono piu spesso nei progetti di [sviluppo software su misura](/sviluppo-software) che toccano CRM ed ERP, con il correttivo pratico per ciascuno.",
       },
       {
         type: "paragraph",
-        text: "Errore numero tre: API non versionate. Un piccolo cambiamento puo bloccare l'intera pipeline.",
+        text: "## Errore 1: non definire il master data",
+      },
+      {
+        type: "paragraph",
+        text: "La prima domanda da mettere a verbale e semplice: per ogni entita condivisa, qual e il sistema che detiene la verita? Se sia il CRM sia l'ERP possono modificare l'anagrafica cliente, prima o poi due persone aggiorneranno lo stesso record negli stessi minuti e il risultato dipendera dall'ordine di arrivo dei messaggi.",
+      },
+      {
+        type: "paragraph",
+        text: "La risposta non e tecnica ma organizzativa, e va fissata entita per entita.",
       },
       {
         type: "list",
         items: [
-          "Definisci i dati master e le regole di conflitto",
-          "Implementa log, retry e notifiche",
-          "Usa API versionate e testate",
-          "Documenta ogni flusso critico",
+          "Anagrafica cliente: di norma il CRM fino alla firma, l'ERP dopo la prima fattura",
+          "Listini e condizioni commerciali: quasi sempre ERP, in sola lettura lato CRM",
+          "Articoli e disponibilita: ERP, replicati in CRM senza possibilita di modifica",
+          "Opportunita e trattative: CRM, mai scritte dall'ERP",
+          "Ordine confermato: passaggio di consegne esplicito dal CRM all'ERP",
         ],
       },
       {
         type: "paragraph",
-        text: "Buona pratica: iniziare con un'integrazione minima, poi estendere con nuovi flussi solo dopo aver stabilizzato la base.",
+        text: "Dove la doppia scrittura e inevitabile serve una regola di conflitto scritta: vince il sistema master, vince il timestamp piu recente, oppure il record finisce in una coda di revisione manuale. La terza opzione e spesso la piu onesta: meglio dieci record da controllare che mille sovrascritti in silenzio.",
       },
       {
         type: "paragraph",
-        text: "Se il tuo CRM o ERP e legacy, un middleware leggero spesso risolve senza riscrivere tutto.",
+        text: "## Errore 2: integrazione senza monitoraggio",
       },
       {
         type: "paragraph",
-        text: "Conclusione: le integrazioni sono strategiche. Affidarsi a un team con esperienza evita costi nascosti e blocchi operativi.",
+        text: "Un'integrazione che funziona e invisibile, ed e esattamente questo il problema. Senza osservabilita, il primo ad accorgersi che il flusso ordini e fermo da tre giorni e il cliente che chiama per chiedere la conferma. Il monitoraggio non e un extra da aggiungere alla fine: fa parte del perimetro minimo.",
+      },
+      {
+        type: "list",
+        items: [
+          "Log strutturati per ogni messaggio, con identificativo univoco e payload tracciato",
+          "Retry automatici con backoff per gli errori temporanei di rete",
+          "Coda di dead letter per i messaggi che falliscono in modo definitivo",
+          "Alert su soglie: volume anomalo, latenza oltre il limite, tasso di errore",
+          "Una dashboard leggibile anche da chi non e tecnico",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Il criterio di accettazione e concreto: chi gestisce le operations deve poter rispondere da solo alla domanda \"l'ordine 4812 e arrivato in ERP?\" senza aprire un ticket.",
+      },
+      {
+        type: "paragraph",
+        text: "## Errore 3: API non versionate",
+      },
+      {
+        type: "paragraph",
+        text: "Molte integrazioni vengono costruite contro l'API cosi com'e il giorno in cui si inizia. Poi l'ERP viene aggiornato, un campo cambia tipo o diventa obbligatorio, e la pipeline si ferma senza preavviso. Il versioning delle interfacce serve proprio a trasformare un incidente in una migrazione pianificata.",
+      },
+      {
+        type: "list",
+        items: [
+          "Versione esplicita nel contratto di ogni interfaccia esposta",
+          "Contratti dati documentati e validati a runtime, non solo a parole",
+          "Periodo di sovrapposizione tra due versioni prima della dismissione",
+          "Test di contratto in pipeline, eseguiti a ogni rilascio dei due sistemi",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Lo stesso vale per i connettori di terze parti: vanno trattati come dipendenze versionate, con un piano di aggiornamento, non come scatole nere che funzionano finche funzionano.",
+      },
+      {
+        type: "paragraph",
+        text: "## Errore 4: sincronizzare tutto invece degli eventi utili",
+      },
+      {
+        type: "paragraph",
+        text: "Il batch notturno che riallinea l'intero database e la scelta piu semplice da implementare e la piu costosa da mantenere. Cresce con il volume dei dati anziche con il numero di modifiche, e rende difficile capire quale esecuzione ha introdotto un errore.",
+      },
+      {
+        type: "paragraph",
+        text: "Un'integrazione guidata dagli eventi trasferisce solo cio che e cambiato: cliente creato, ordine confermato, pagamento registrato. Il carico resta proporzionale all'attivita reale e ogni messaggio e riconducibile a un fatto preciso. Il batch resta utile, ma come rete di sicurezza periodica per verificare l'allineamento, non come meccanismo principale.",
+      },
+      {
+        type: "paragraph",
+        text: "## Errore 5: nessuna strategia per i dati parziali",
+      },
+      {
+        type: "paragraph",
+        text: "Un ordine arriva in ERP ma il cliente collegato non esiste ancora. Un pagamento si riferisce a una fattura non ancora sincronizzata. In un sistema distribuito sono situazioni normali, non eccezioni rare, e l'integrazione deve prevederle fin dal disegno.",
+      },
+      {
+        type: "paragraph",
+        text: "Le operazioni vanno rese idempotenti, cosi che riprocessare lo stesso messaggio non crei duplicati, e i messaggi fuori ordine vanno messi in attesa finche la dipendenza non e soddisfatta, invece di essere scartati. Senza queste due proprieta ogni retry rischia di peggiorare lo stato dei dati anziche ripararlo.",
+      },
+      {
+        type: "paragraph",
+        text: "## Middleware o integrazione punto a punto?",
+      },
+      {
+        type: "paragraph",
+        text: "Con due soli sistemi e pochi flussi, una connessione diretta e spesso la scelta giusta: meno componenti, meno costi di esercizio. Il punto di svolta arriva al terzo o quarto sistema collegato, quando il numero di connessioni da mantenere cresce piu in fretta del numero di applicativi.",
+      },
+      {
+        type: "paragraph",
+        text: "A quel punto un middleware leggero, anche solo un servizio di orchestrazione con una coda, centralizza mappature, log e gestione degli errori. E spesso la risposta migliore quando il gestionale e legacy: si isola il sistema storico dietro un'interfaccia stabile senza riscriverlo, con lo stesso approccio incrementale descritto in [quando conviene lo sviluppo su misura](/blog/sviluppo-software-su-misura-pmi).",
+      },
+      {
+        type: "paragraph",
+        text: "## Come capire se l'integrazione sta funzionando",
+      },
+      {
+        type: "paragraph",
+        text: "Prima di considerare chiuso il progetto conviene fissare poche metriche osservabili nel tempo.",
+      },
+      {
+        type: "list",
+        items: [
+          "Percentuale di messaggi elaborati al primo tentativo",
+          "Tempo medio tra evento nel sistema di origine e disponibilita a destinazione",
+          "Numero di record in coda di revisione manuale per settimana",
+          "Ore di riconciliazione manuale risparmiate rispetto al punto di partenza",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Sono numeri che rendono leggibile il valore dell'integrazione anche fuori dal reparto IT. Se il progetto parte dal lato commerciale, puo essere utile leggere anche come cambia il lavoro del team vendite con un [CRM governato in modo coerente](/blog/vantaggi-odoo-crm-per-la-direzione-commerciale).",
+      },
+      {
+        type: "paragraph",
+        text: "## Checklist prima di partire",
+      },
+      {
+        type: "list",
+        items: [
+          "Mappa delle entita condivise, con il sistema master indicato per ciascuna",
+          "Regole di conflitto scritte e approvate dal business, non solo dall'IT",
+          "Elenco degli eventi che generano sincronizzazione",
+          "Contratti dati versionati e validati automaticamente",
+          "Log, retry, dead letter e alert previsti nel perimetro iniziale",
+          "Ambiente di test con dati realistici su entrambi i sistemi",
+          "Piano di rollback per ogni flusso critico",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "## Conclusione",
+      },
+      {
+        type: "paragraph",
+        text: "Un'integrazione CRM-ERP non e un progetto di trasporto dati: e un progetto di governance. La parte tecnica si risolve quasi sempre, la parte difficile e decidere chi comanda su un dato, cosa succede quando qualcosa fallisce e come ce ne accorgiamo. Partire da un flusso solo, portarlo in produzione con monitoraggio completo e poi estendere resta il modo piu rapido per arrivare a un sistema che regge nel tempo. Le [integrazioni e le API](/servizi) sono una delle aree su cui lavoriamo piu spesso, proprio perche il costo degli errori si accumula in silenzio.",
       },
       {
         type: "cta",
