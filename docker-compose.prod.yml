@@ -45,7 +45,7 @@
       - traefik.http.routers.app-solarmatch.service=cobracco
       - traefik.http.routers.app-solarmatch.middlewares=security-headers
 
-      - traefik.http.middlewares.cobracco-root-to-www.redirectregex.regex=^https://cobracco\\.it/(.*)
+      - traefik.http.middlewares.cobracco-root-to-www.redirectregex.regex=^https://cobracco\.it/(.*)
       - traefik.http.middlewares.cobracco-root-to-www.redirectregex.replacement=https://www.cobracco.it/$${1}
       - traefik.http.middlewares.cobracco-root-to-www.redirectregex.permanent=true
 
