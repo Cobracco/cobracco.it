@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/blog",
     "/contatti",
+    "/cookie",
+    "/trattamento-dati",
   ];
 
   const staticEntries = staticRoutes.map((route) => ({

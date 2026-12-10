@@ -53,6 +53,21 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Endpoint tecnici e immagini generate (og:image): sono asset, non
+        // pagine. Senza questo Google le scansiona e le segnala come
+        // "pagina scansionata, ma attualmente non indicizzata".
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/health",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/:path*/opengraph-image",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/lp/linkedin-servizi/esempi/erp-crm-non-si-parlano",
         headers: [
           ...baseSecurityHeaders,

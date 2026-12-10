@@ -6,8 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // Endpoint tecnici: non sono pagine, non devono finire nell'indice.
+      disallow: ["/api/", "/health"],
     },
     sitemap: `${siteContent.brand.siteUrl}/sitemap.xml`,
   };
 }
-
