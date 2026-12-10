@@ -36,6 +36,15 @@
       - traefik.http.routers.app-root.service=cobracco
       - traefik.http.routers.app-root.middlewares=cobracco-root-to-www
 
+      # solarmatch.cobracco.it ha ospitato OKFotovoltaico, oggi su dominio
+      # proprio. Il router serve solo a terminare il TLS e consegnare la
+      # richiesta all'app, che risponde con il 301 verso il nuovo dominio.
+      - traefik.http.routers.app-solarmatch.rule=Host(`solarmatch.cobracco.it`)
+      - traefik.http.routers.app-solarmatch.entrypoints=websecure
+      - traefik.http.routers.app-solarmatch.tls.certresolver=le
+      - traefik.http.routers.app-solarmatch.service=cobracco
+      - traefik.http.routers.app-solarmatch.middlewares=security-headers
+
       - traefik.http.middlewares.cobracco-root-to-www.redirectregex.regex=^https://cobracco\\.it/(.*)
       - traefik.http.middlewares.cobracco-root-to-www.redirectregex.replacement=https://www.cobracco.it/$${1}
       - traefik.http.middlewares.cobracco-root-to-www.redirectregex.permanent=true

@@ -38,6 +38,15 @@ const nextConfig: NextConfig = {
         destination: "https://www.cobracco.it/:path*",
         permanent: true,
       },
+      {
+        // OKFotovoltaico non e piu ospitato su solarmatch.cobracco.it: le
+        // pagine restate nell'indice di Google devono portare al dominio
+        // nuovo, non a un 404.
+        source: "/:path*",
+        has: [{ type: "host", value: "solarmatch.cobracco.it" }],
+        destination: "https://app.okfotovoltaico.it/:path*",
+        permanent: true,
+      },
     ];
   },
   async headers() {
