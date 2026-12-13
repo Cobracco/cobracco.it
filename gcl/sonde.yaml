@@ -1,0 +1,37 @@
+# Le sonde: come si prova il contratto di Cloud Run su QUESTO sito.
+# Le legge la batteria di piattaforma-gcl:  conformita/batteria.sh cobracco-it --da <questa cartella>
+# Un vincolo senza sonda esce «non misurato», non verde. `gcl rilascia` non applica questo file.
+#
+# Le rotte qui sotto sono quelle vere del sito. Sull'emulatore la posta finisce in una casella
+# di prova che non inoltra niente, e gli indirizzi sono tutti @example.com.
+
+servizio: web
+salute: /health
+
+# C03 (una richiesta in corso deve finire anche se arriva SIGTERM) NON è dichiarato: serve una
+# richiesta che duri qualche secondo e il sito non ne ha (la più lenta, un'immagine di
+# anteprima, dura un secondo). Resta «non misurato»: il tempo di uscita dopo SIGTERM si misura
+# a mano, e sta nel rapporto di verifica.
+
+C04:
+  non_applicabile: "fra una richiesta e l'altra il sito tiene in memoria solo il contatore del limite dei moduli, che si prova in C08"
+
+# C05 (un file scritto su un'istanza si legge da tutte) NON è dichiarato: l'unica rotta che
+# scrive un file è POST /api/blog/publish, che chiede una chiave in un'intestazione, e le sonde
+# non sanno mandarne. Che il file resti su un'istanza sola lo dice la revisione (rilievo 3).
+
+C06:
+  non_applicabile: "nessun lavoro in sottofondo: niente worker, code o lavori a tempo lato server (revisione del 13/12/2026)"
+
+C07:
+  non_applicabile: "nessun lavoro a tempo o ripetuto: niente che debba succedere una volta sola fra più istanze"
+
+C08:                      # il limite dei moduli: 10 richieste al minuto per indirizzo, su TUTTE le istanze
+  percorso: "POST /api/contact"
+  corpo: '{"name":"Sonda {corsa}","email":"sonda-{n}@example.com","message":"sonda del limite, corsa {corsa}, richiesta {n}"}'
+  limite: 10
+  richieste: 24
+
+C11:                      # la pagina più pesante fra quelle generate a ogni richiesta
+  percorso: "/blog?sonda={corsa}-{n}"
+  richieste: 400
