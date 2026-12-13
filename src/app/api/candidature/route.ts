@@ -1,5 +1,6 @@
 ﻿import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { rifiutaSeTroppoGrande } from "@/lib/corpo";
 
 type RateLimitEntry = {
   count: number;
@@ -28,6 +29,8 @@ type Payload = {
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
 const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
+// Il corpo intero: l'allegato più i campi del modulo e l'involucro multipart.
+const MAX_BODY_BYTES = MAX_ATTACHMENT_BYTES + 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Set([
   "application/pdf",
   "application/msword",
@@ -123,6 +126,11 @@ async function parsePayload(request: Request): Promise<Payload> {
 }
 
 export async function POST(request: Request) {
+  const rifiuto = rifiutaSeTroppoGrande(request, MAX_BODY_BYTES);
+  if (rifiuto) {
+    return rifiuto;
+  }
+
   try {
     const payload = await parsePayload(request);
     const {

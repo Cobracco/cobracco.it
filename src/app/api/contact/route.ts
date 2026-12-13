@@ -1,5 +1,9 @@
 ﻿import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { rifiutaSeTroppoGrande } from "@/lib/corpo";
+
+// Nome, email e messaggio: un testo. 64 KB sono molte pagine.
+const MAX_BODY_BYTES = 64 * 1024;
 
 type RateLimitEntry = {
   count: number;
@@ -36,6 +40,11 @@ function isRateLimited(ip: string, windowSec: number, max: number) {
 }
 
 export async function POST(request: Request) {
+  const rifiuto = rifiutaSeTroppoGrande(request, MAX_BODY_BYTES);
+  if (rifiuto) {
+    return rifiuto;
+  }
+
   try {
     const body = await request.json();
     const name = String(body.name || "").trim();
