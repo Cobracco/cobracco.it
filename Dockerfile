@@ -39,6 +39,11 @@ RUN if [ -z "$NEXT_PUBLIC_GA_ID" ]; then \
 FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
+# Il server di Next ascolta sull'indirizzo scritto in HOSTNAME. Senza questa riga prende il
+# nome del contenitore, cioè il solo indirizzo di rete, e non risponde su 127.0.0.1: Cloud
+# Run (e l'emulatore) lo cercano lì, non lo trovano e l'istanza non diventa mai pronta.
+# Visto il 13/12/2026 sull'emulatore: «dial tcp 127.0.0.1:8080: connection refused».
+ENV HOSTNAME=0.0.0.0
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
