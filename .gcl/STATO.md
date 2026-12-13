@@ -15,7 +15,8 @@ Aggiornato: 13/12/2026. Chi riprende parte da qui. La catena è quella del plugi
 | 6. Rilascio su Google | non cominciato |
 
 **In produzione non è cambiato niente.** Il ramo non è fuso e non è stato rilasciato; app01 è
-stata solo letta.
+stata solo letta. La richiesta di fusione è https://github.com/Cobracco/cobracco.it/pull/4
+(aperta il 13/12/2026, col sì dell'utente).
 
 ## Che cosa c'è sul ramo
 
