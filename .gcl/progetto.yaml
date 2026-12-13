@@ -1,0 +1,15 @@
+# Il progetto per la catena «pronto per Google» (plugin cobracco-gcl, repository piattaforma-gcl).
+progetto: cobracco-it          # il nome sull'emulatore; su Google sarà l'id del progetto
+regione: europe-west8          # Milano
+
+servizi:
+  web:
+    tipo: web                  # Next.js, pagine e tre API; nessun worker, nessun database
+    manifesto: gcl/servizio.yaml
+
+# Il traffico lo dichiara una persona, guardando Analytics: nessuno lo stima al posto suo.
+# `null` vuol dire «non dichiarato», non zero: finché è così la stima dei costi non si fa.
+traffico:
+  basso:  {richieste_al_mese: null, secondi_per_richiesta: null}
+  atteso: {richieste_al_mese: null, secondi_per_richiesta: null}
+  picco:  {richieste_al_mese: null, secondi_per_richiesta: null}
