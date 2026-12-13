@@ -47,6 +47,8 @@ ENV HOSTNAME=0.0.0.0
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
+# Il controllo della configurazione, che gira prima del server (vedi avvio/avvio.mjs).
+COPY --from=builder /app/avvio ./avvio
 EXPOSE 3000
-CMD ["node", "server.js"]
+CMD ["node", "avvio/avvio.mjs"]
 
