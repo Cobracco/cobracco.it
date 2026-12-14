@@ -157,21 +157,48 @@ export function creaLimite(opzioni: {
 }
 
 // Il deposito del processo: uno solo, scelto dall'ambiente la prima volta che serve.
-let deposito: Deposito | null = null;
-function depositoDelSito(): Deposito {
-  if (deposito) return deposito;
-  const url = (process.env.REDIS_URL || "").trim();
-  if (url) {
-    deposito = depositoDaUrl(url);
-  } else {
-    console.warn(
+/**
+ * Il deposito scelto dall'ambiente. Separata da depositoDelSito() perche' la scelta si possa
+ * provare: la memoizzazione, no.
+ *
+ * PRESENTE MA VUOTA NON E' ASSENTE. `gcl/servizio.yaml` legge REDIS_URL con secretKeyRef, e in
+ * produzione la variabile c'e' sempre; una voce vuota nel segreto passa lo stesso. Ricadere in
+ * memoria la' rimetterebbe in piedi il difetto C08 — il limite per istanza, 10 per N istanze —
+ * e lo farebbe in silenzio, che e' il modo peggiore. Quindi: assente del tutto vuol dire
+ * sviluppo, e la memoria va bene; presente e vuota vuol dire rilascio sbagliato, e il conto
+ * risulta NON LETTO (regola 3), con un ERROR nei log. La rotta lascia passare, come per un
+ * Redis spento: un modulo che perde i contatti costa piu' di qualche richiesta in eccesso.
+ *
+ * La stessa cura, con le stesse parole, sta in deploy/gcl/40-origini.sh di fullengage-ui e in
+ * frontend/gcl-obbligatorie.sh di solarmatch, dove pero' si esce con 78: li' e' l'avvio, e un
+ * processo che non parte e' la difesa giusta. Qui siamo dentro una richiesta (regola 9).
+ */
+export function scegliDeposito(ambiente: { REDIS_URL?: string }): Deposito {
+  const grezza = ambiente.REDIS_URL;
+  const url = (grezza || "").trim();
+  if (url) return depositoDaUrl(url);
+  if (grezza !== undefined) {
+    console.error(
       JSON.stringify({
-        severity: "WARNING",
-        message: "REDIS_URL non impostata: il limite dei moduli e' tenuto in memoria, valido solo con un'istanza sola",
+        severity: "ERROR",
+        message:
+          "REDIS_URL e' presente ma vuota: il limite dei moduli NON si conta. Non si ripiega in memoria, che varrebbe per istanza (C08). Il segreto gcl-servizi va sistemato.",
       })
     );
-    deposito = depositoInMemoria();
+    return { conta: async () => null };
   }
+  console.warn(
+    JSON.stringify({
+      severity: "WARNING",
+      message: "REDIS_URL non impostata: il limite dei moduli e' tenuto in memoria, valido solo con un'istanza sola",
+    })
+  );
+  return depositoInMemoria();
+}
+
+let deposito: Deposito | null = null;
+function depositoDelSito(): Deposito {
+  if (!deposito) deposito = scegliDeposito(process.env);
   return deposito;
 }
 

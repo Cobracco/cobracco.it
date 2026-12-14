@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import net from "node:net";
 import { after, test } from "node:test";
-import { creaLimite, depositoDaUrl } from "./limite.ts";
+import { creaLimite, depositoDaUrl, scegliDeposito } from "./limite.ts";
 
 // Un Redis minimo: AUTH, SELECT e l'EVAL del contatore con scadenza (INCR + PEXPIRE).
 function redisFinto({ password = "segreta" } = {}) {
@@ -164,4 +164,30 @@ test("Redis che non risponde entro il tempo: «non misurato», e non blocca la r
   const t0 = Date.now();
   assert.equal(await limite("x"), "non-misurato");
   assert.ok(Date.now() - t0 < 1500);
+});
+
+// ── REDIS_URL presente ma VUOTA ──────────────────────────────────────────────────────────────
+// gcl/servizio.yaml la legge con secretKeyRef: in produzione la variabile c'e' SEMPRE. Una
+// chiave vuota nel segreto passa lo stesso, e ricadere in memoria rimetterebbe in piedi proprio
+// il difetto C08 — il limite per istanza — senza che nessuno lo veda. E' la stessa cura che
+// 40-origini.sh e gcl-obbligatorie.sh hanno gia': «presente ma vuota» non e' «assente».
+test("REDIS_URL vuota non ricade in memoria: il conto risulta non letto", async () => {
+  for (const vuota of ["", "   ", "\t"]) {
+    const d = scegliDeposito({ REDIS_URL: vuota });
+    assert.equal(await d.conta("limite:prova:1.2.3.4", 60000), null,
+      `con REDIS_URL=${JSON.stringify(vuota)} il conto deve risultare non letto`);
+    // e non deve contare: una seconda chiamata non puo' tornare 2
+    assert.equal(await d.conta("limite:prova:1.2.3.4", 60000), null);
+  }
+});
+
+test("REDIS_URL vuota: la rotta lascia passare, non blocca e non finge di contare", async () => {
+  const limite = creaLimite({ deposito: scegliDeposito({ REDIS_URL: "" }), ambito: "prova", finestraSec: 60, max: 2 });
+  for (let i = 0; i < 10; i++) assert.equal(await limite("1.2.3.4"), "non-misurato");
+});
+
+test("REDIS_URL assente del tutto: in memoria, perche' in sviluppo Redis non c'e'", async () => {
+  const d = scegliDeposito({});
+  assert.equal(await d.conta("limite:prova:5.6.7.8", 60000), 1);
+  assert.equal(await d.conta("limite:prova:5.6.7.8", 60000), 2);
 });
