@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test avvio/"
+    "test": "node --test avvio/*.test.mjs src/lib/*.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

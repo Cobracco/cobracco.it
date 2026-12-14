@@ -14,7 +14,7 @@ salute: /health
 # a mano, e sta nel rapporto di verifica.
 
 C04:
-  non_applicabile: "fra una richiesta e l'altra il sito tiene in memoria solo il contatore del limite dei moduli, che si prova in C08"
+  non_applicabile: "fra una richiesta e l'altra il sito non tiene niente in memoria: il contatore del limite dei moduli sta in Redis (src/lib/limite.ts) e si prova in C08"
 
 # C05 (un file scritto su un'istanza si legge da tutte) NON è dichiarato: l'unica rotta che
 # scrive un file è POST /api/blog/publish, che chiede una chiave in un'intestazione, e le sonde
@@ -26,7 +26,7 @@ C06:
 C07:
   non_applicabile: "nessun lavoro a tempo o ripetuto: niente che debba succedere una volta sola fra più istanze"
 
-C08:                      # il limite dei moduli: 10 richieste al minuto per indirizzo, su TUTTE le istanze
+C08:                      # il limite dei moduli: 10 richieste al minuto per indirizzo, su TUTTE le istanze (il conto sta in Redis, REDIS_URL)
   percorso: "POST /api/contact"
   corpo: '{"name":"Sonda {corsa}","email":"sonda-{n}@example.com","message":"sonda del limite, corsa {corsa}, richiesta {n}"}'
   limite: 10

@@ -2,7 +2,8 @@
 # È lo stesso file per l'emulatore (kubectl apply) e per Google (gcloud run services replace).
 #
 # La configurazione arriva tutta da due segreti, e in nessun altro modo:
-#   gcl-servizi  ciò che dà l'ambiente: qui il server della posta in uscita
+#   gcl-servizi  ciò che dà l'ambiente: qui il server della posta in uscita e il Redis dove sta
+#                il conto del limite dei moduli, condiviso fra le istanze (src/lib/limite.ts, C08)
 #   gcl-app      ciò che è del sito: destinatario e mittente dei moduli, credenziali SMTP,
 #                la chiave che pubblica gli articoli
 # Su Google `secretKeyRef` punta a Secret Manager (nome del segreto = `key`): è l'unico punto
@@ -31,6 +32,10 @@ spec:
               valueFrom: { secretKeyRef: { name: gcl-servizi, key: SMTP_HOST } }
             - name: SMTP_PORT
               valueFrom: { secretKeyRef: { name: gcl-servizi, key: SMTP_PORT } }
+            # Il conto del limite di frequenza dei moduli. Obbligatoria qui, e non un ripiego in
+            # memoria nel codice: con piu' istanze la memoria moltiplica il limite (C08).
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: gcl-servizi, key: REDIS_URL } }
             - name: SMTP_USER
               valueFrom: { secretKeyRef: { name: gcl-app, key: SMTP_USER } }
             - name: SMTP_PASS
