@@ -35,3 +35,10 @@ C08:                      # il limite dei moduli: 10 richieste al minuto per ind
 C11:                      # la pagina più pesante fra quelle generate a ogni richiesta
   percorso: "/blog?sonda={corsa}-{n}"
   richieste: 400
+
+# Scritto il 14/12/2026 leggendo il codice.
+C03:
+  non_misurabile: "nessuna rotta dura secondi in modo affidabile: /health risponde subito (src/app/health/route.ts:1-9) e le pagine del blog, pur force-dynamic, leggono un file piccolo (src/app/blog/page.tsx:25, src/content/blog/index.ts:809-815). Le uniche cose lente sono gli invii SMTP di /api/contact e /api/candidature, che mandano posta vera (regola 8). La batteria manda SIGTERM dopo 1,5 s: su una risposta da millisecondi il verde non misurerebbe niente"
+
+C05:
+  non_misurabile: "NON e' «non applicabile»: una scrittura di file esiste. POST /api/blog/publish aggiunge il post a data/blog.json (src/app/api/blog/publish/route.ts:20-21,87-90,138-139) e le pagine lo rileggono dal disco (src/content/blog/index.ts:809-815), quindi il difetto che C05 cerca - un file scritto su un'istanza e invisibile alle altre - qui puo' esistere davvero. Ma la rotta vuole BLOG_API_KEY, che le sonde non hanno, e scrive un articolo vero nell'archivio del sito"
