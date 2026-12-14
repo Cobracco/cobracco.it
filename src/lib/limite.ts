@@ -173,7 +173,7 @@ export function creaLimite(opzioni: {
  * frontend/gcl-obbligatorie.sh di solarmatch, dove pero' si esce con 78: li' e' l'avvio, e un
  * processo che non parte e' la difesa giusta. Qui siamo dentro una richiesta (regola 9).
  */
-export function scegliDeposito(ambiente: { REDIS_URL?: string }): Deposito {
+export function scegliDeposito(ambiente: Record<string, string | undefined>): Deposito {
   const grezza = ambiente.REDIS_URL;
   const url = (grezza || "").trim();
   if (url) return depositoDaUrl(url);
