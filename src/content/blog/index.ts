@@ -37,7 +37,7 @@ const seedPosts: BlogPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "Il repository `home-assistant-termogea` e una custom integration Home Assistant orientata a un caso reale: controllare impianti Termogea in locale, con logica di presenza persone e gestione multi-zona persistente. Non e un prototipo minimo, ma una base operativa con config flow, storage e servizi dedicati.",
+        text: "Il repository `home-assistant-termogea` è una custom integration Home Assistant nata da un caso reale: controllare impianti Termogea in locale, con logica di presenza delle persone e gestione multi-zona persistente. Ha config flow, storage e servizi dedicati: è una base operativa più che un prototipo.",
       },
       {
         type: "paragraph",
@@ -45,40 +45,40 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Nel `manifest.json` l'integrazione dichiara `integration_type: hub` e `iot_class: local_polling`. Questo significa che il dialogo con il controller avviene sulla rete locale e che lo stato viene aggiornato con un ciclo di polling configurabile (default 30 secondi, range 10-300).",
+        text: "Nel `manifest.json` l'integrazione dichiara `integration_type: hub` e `iot_class: local_polling`. Il dialogo con il controller avviene quindi sulla rete locale, e lo stato si aggiorna con un ciclo di polling configurabile (default 30 secondi, range 10-300).",
       },
       {
         type: "paragraph",
-        text: "Dal punto di vista operativo e un vantaggio importante: minore dipendenza da cloud esterni e comportamento piu prevedibile in ambienti residenziali o office.",
+        text: "In esercizio vuol dire dipendere meno da cloud esterni e avere un comportamento più prevedibile, in casa come in ufficio.",
       },
       {
         type: "paragraph",
-        text: "### Entita esposte: climate, sensor e binary_sensor",
+        text: "### Entità esposte: climate, sensor e binary_sensor",
       },
       {
         type: "list",
         items: [
-          "Entita `climate` per ogni zona con mapping completo",
-          "Supporto a target temperature e modalita heat/off dove disponibile",
-          "Sensori di policy per capire target effettivo, modalita attiva e zone configurate",
+          "Entità `climate` per ogni zona con mapping completo",
+          "Supporto a target temperature e modalità heat/off dove disponibile",
+          "Sensori di policy per capire target effettivo, modalità attiva e zone configurate",
           "Binary sensor per stato presenza persone, presenza rilevata e abilitazione zona",
         ],
       },
       {
         type: "paragraph",
-        text: "In pratica non hai solo il controllo temperatura: hai anche telemetria utile per dashboard e troubleshooting della logica di automazione.",
+        text: "Oltre al controllo della temperatura hai quindi la telemetria che serve per le dashboard e per il troubleshooting della logica di automazione.",
       },
       {
         type: "paragraph",
-        text: "### Config flow e persistenza: meno YAML, piu governance",
+        text: "### Config flow e persistenza: meno YAML, più governance",
       },
       {
         type: "paragraph",
-        text: "Il progetto usa `config_flow` e `options flow` per gestire connessione, impostazioni globali, zone, schedule e mapping registri. La persistenza e gestita da storage interno (`TermogeaStorageManager`) e include anche import legacy da YAML.",
+        text: "Il progetto usa `config_flow` e `options flow` per gestire connessione, impostazioni globali, zone, schedule e mapping registri. La persistenza è gestita da uno storage interno (`TermogeaStorageManager`) e include anche import legacy da YAML.",
       },
       {
         type: "paragraph",
-        text: "Questo approccio riduce errori manuali, rende le modifiche piu tracciabili e facilita la manutenzione quando il numero di zone cresce.",
+        text: "Questo approccio riduce gli errori manuali, rende le modifiche più tracciabili e facilita la manutenzione quando il numero di zone cresce.",
       },
       {
         type: "paragraph",
@@ -86,7 +86,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Uno dei punti piu interessanti e il motore di policy: ogni zona puo combinare persone assegnate, sensore di presenza e parametri come common area, manual override e preset termici (comfort, eco, away, night, inactive).",
+        text: "Il motore di policy è il punto più interessante: ogni zona può combinare persone assegnate, sensore di presenza e parametri come common area, manual override e preset termici (comfort, eco, away, night, inactive).",
       },
       {
         type: "paragraph",
@@ -107,15 +107,15 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Sono servizi pratici in fase di commissioning e nelle attivita di supporto, perche permettono di validare rapidamente comportamento e coerenza stato.",
+        text: "Tornano utili in fase di commissioning e nel supporto, perché permettono di verificare in fretta il comportamento e la coerenza dello stato.",
       },
       {
         type: "paragraph",
-        text: "### Perche questo repository e rilevante per progetti reali",
+        text: "### Perché questo repository è rilevante per progetti reali",
       },
       {
         type: "paragraph",
-        text: "Per chi integra automazione edificio e software su misura, `home-assistant-termogea` mostra un pattern solido: logica locale, configurazione via UI, policy esplicite, telemetria leggibile e migrazione da legacy. E una base concreta per ridurre attrito operativo e aumentare controllabilita nel tempo.",
+        text: "Per chi integra automazione edificio e software su misura, `home-assistant-termogea` mostra un pattern solido: logica locale, configurazione via UI, policy esplicite, telemetria leggibile e migrazione da legacy. È una base da cui partire per ridurre l'attrito operativo e tenere l'impianto sotto controllo nel tempo.",
       },
       {
         type: "paragraph",
@@ -123,7 +123,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "cta",
-        text: "Vuoi integrare impianti e processi operativi in modo piu robusto con Home Assistant?",
+        text: "Vuoi integrare impianti e processi operativi in modo più robusto con Home Assistant?",
         href: "/contatti",
         label: "Parla con noi",
       },
@@ -133,47 +133,47 @@ const seedPosts: BlogPost[] = [
     slug: "vantaggi-odoo-crm-per-la-direzione-commerciale",
     title: "Odoo CRM: vantaggi concreti per la direzione commerciale",
     description:
-      "Pipeline piu controllata, forecasting piu affidabile e processi vendita piu efficienti: i vantaggi pratici di Odoo CRM per team commerciali.",
+      "Pipeline più controllata, forecasting più affidabile e processi vendita più efficienti: i vantaggi pratici di Odoo CRM per team commerciali.",
     date: "2026-03-02",
     readingTime: "6 min",
     keywords: ["Odoo CRM", "direzione commerciale", "pipeline vendite", "forecast", "CRM"],
     body: [
       {
         type: "paragraph",
-        text: "Molti team commerciali lavorano ancora tra fogli di calcolo, inbox e strumenti separati. Il risultato e una pipeline poco leggibile, previsioni instabili e troppo tempo perso in attivita manuali. Odoo CRM riduce questa frammentazione in modo operativo.",
+        text: "Molti team commerciali lavorano ancora tra fogli di calcolo, inbox e strumenti separati. Il risultato è una pipeline poco leggibile, previsioni instabili e troppo tempo perso in attività manuali. Odoo CRM riduce questa frammentazione.",
       },
       {
         type: "paragraph",
-        text: "### 1) Pipeline visibile e decisioni piu rapide",
+        text: "### 1) Pipeline visibile e decisioni più rapide",
       },
       {
         type: "paragraph",
-        text: "Con una pipeline unica e aggiornata in tempo reale, la direzione commerciale vede subito dove si bloccano le trattative, quali opportunita stanno rallentando e su quali deal concentrare il team.",
+        text: "Con una pipeline unica e aggiornata in tempo reale, la direzione commerciale vede subito dove si bloccano le trattative, quali opportunità stanno rallentando e su quali deal concentrare il team.",
       },
       {
         type: "paragraph",
-        text: "### 2) Forecast commerciale piu affidabile",
+        text: "### 2) Forecast commerciale più affidabile",
       },
       {
         type: "paragraph",
-        text: "Quando fasi, probabilita e attivita sono tracciate in modo coerente, il forecast non dipende da stime soggettive. Questo migliora la qualita delle riunioni commerciali e riduce sorprese a fine trimestre.",
+        text: "Quando fasi, probabilità e attività sono tracciate in modo coerente, il forecast smette di dipendere da stime soggettive: le riunioni commerciali migliorano e a fine trimestre ci sono meno sorprese.",
       },
       {
         type: "paragraph",
-        text: "### 3) Meno lavoro amministrativo, piu tempo vendita",
+        text: "### 3) Meno lavoro amministrativo, più tempo vendita",
       },
       {
         type: "list",
         items: [
           "Automazione follow-up e promemoria",
-          "Task assegnati per fase opportunita",
+          "Task assegnati per fase opportunità",
           "Storico completo di note, email e appuntamenti",
-          "Template e attivita ricorrenti per il team",
+          "Template e attività ricorrenti per il team",
         ],
       },
       {
         type: "paragraph",
-        text: "Il beneficio pratico e semplice: meno operazioni ripetitive e piu tempo sulle trattative ad alto valore.",
+        text: "In pratica: meno operazioni ripetitive e più tempo per le trattative che valgono di più.",
       },
       {
         type: "paragraph",
@@ -181,15 +181,15 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Odoo CRM facilita la gestione lead dal primo contatto alla conversione. La direzione commerciale puo distinguere meglio lead qualificati, performance dei canali e contributo reale delle campagne.",
+        text: "Odoo CRM facilita la gestione lead dal primo contatto alla conversione. La direzione commerciale può distinguere meglio lead qualificati, performance dei canali e contributo reale delle campagne.",
       },
       {
         type: "paragraph",
-        text: "### 5) Scalabilita del processo commerciale",
+        text: "### 5) Scalabilità del processo commerciale",
       },
       {
         type: "paragraph",
-        text: "Quando il team cresce, processi non standardizzati diventano un collo di bottiglia. Odoo CRM permette di definire regole, passaggi e responsabilita in modo ripetibile, mantenendo controllo anche su volumi piu alti. Al crescere dei volumi diventa centrale anche il dialogo con il gestionale: su questo fronte abbiamo raccolto gli [errori piu comuni nelle integrazioni API tra CRM ed ERP](/blog/integrazioni-api-crm-erp).",
+        text: "Quando il team cresce, processi non standardizzati diventano un collo di bottiglia. Odoo CRM permette di definire regole, passaggi e responsabilità in modo ripetibile, mantenendo controllo anche su volumi più alti. Al crescere dei volumi diventa centrale anche il dialogo con il gestionale: su questo fronte abbiamo raccolto gli [errori più comuni nelle integrazioni API tra CRM ed ERP](/blog/integrazioni-api-crm-erp).",
       },
       {
         type: "paragraph",
@@ -197,11 +197,11 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Odoo CRM non e solo un software per registrare contatti: e uno strumento di governance commerciale. Se usato con un processo chiaro, aiuta la direzione commerciale a migliorare conversioni, prevedibilita e produttivita.",
+        text: "Odoo CRM serve a governare il processo commerciale, oltre che a registrare contatti. Usato con un processo chiaro, aiuta la direzione commerciale a migliorare conversioni, prevedibilità e produttività.",
       },
       {
         type: "cta",
-        text: "Vuoi valutare se Odoo CRM e adatto al tuo processo commerciale?",
+        text: "Vuoi valutare se Odoo CRM è adatto al tuo processo commerciale?",
         href: "/contatti",
         label: "Parla con noi",
       },
@@ -209,7 +209,7 @@ const seedPosts: BlogPost[] = [
   },
   {
     slug: "stripe-lab-webhook-stripe-locale",
-    title: "Stripe Lab: testare webhook Stripe locali su piu app senza caos",
+    title: "Stripe Lab: testare webhook Stripe locali su più app senza caos",
     description:
       "Panoramica pratica del repository Cobracco/stripe-lab: registry centralizzato, listener dedicati e workflow PowerShell per test webhook in locale.",
     date: "2026-02-26",
@@ -218,7 +218,7 @@ const seedPosts: BlogPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "Quando un team lavora su piu applicazioni che dipendono da Stripe, il testing locale dei webhook puo diventare fragile: listener sovrapposti, chiavi non isolate e segreti sparsi. `stripe-lab` nasce per standardizzare questo flusso in modo ripetibile.",
+        text: "Quando un team lavora su più applicazioni che dipendono da Stripe, il testing locale dei webhook può diventare fragile: listener sovrapposti, chiavi non isolate e segreti sparsi. `stripe-lab` nasce per standardizzare questo flusso in modo ripetibile.",
       },
       {
         type: "paragraph",
@@ -240,7 +240,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Il repository e dichiaratamente demo/local testing: usa solo chiavi `sk_test_*`, blocca le `sk_live_*` e non versione segreti. Questo riduce errori operativi quando si onboardano nuovi repo o ambienti di test.",
+        text: "Il repository è dichiaratamente demo/local testing: usa solo chiavi `sk_test_*`, blocca le `sk_live_*` e non versiona segreti. Questo riduce errori operativi quando si onboardano nuovi repo o ambienti di test.",
       },
       {
         type: "paragraph",
@@ -259,7 +259,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Per team che sviluppano software su misura o MVP con pagamenti Stripe, questo approccio evita configurazioni ad hoc su ogni macchina e rende il debugging webhook molto piu veloce.",
+        text: "Per team che sviluppano software su misura o MVP con pagamenti Stripe, questo approccio evita configurazioni ad hoc su ogni macchina e rende il debugging webhook molto più veloce.",
       },
       {
         type: "paragraph",
@@ -309,23 +309,23 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Il repository e strutturato in modo essenziale: `repository.yaml` per i metadata del catalogo add-on e cartella `aruba-ddns/` con la logica dell'add-on.",
+        text: "Il repository è strutturato in modo essenziale: `repository.yaml` per i metadata del catalogo add-on e cartella `aruba-ddns/` con la logica dell'add-on.",
       },
       {
         type: "paragraph",
-        text: "### Compatibilita e target",
+        text: "### Compatibilità e target",
       },
       {
         type: "paragraph",
-        text: "Il progetto e pensato per installazioni Home Assistant OS/Supervised e dichiara supporto multi-architettura (`aarch64`, `amd64`, `armv7`, `armhf`, `i386`).",
+        text: "Il progetto è pensato per installazioni Home Assistant OS/Supervised e dichiara supporto multi-architettura (`aarch64`, `amd64`, `armv7`, `armhf`, `i386`).",
       },
       {
         type: "paragraph",
-        text: "### Perche e utile",
+        text: "### Perché è utile",
       },
       {
         type: "paragraph",
-        text: "Riduce errori manuali su DNS e certificati, migliora continuita dei servizi esposti e semplifica la manutenzione operativa nel tempo.",
+        text: "Riduce gli errori manuali su DNS e certificati, migliora la continuità dei servizi esposti e semplifica la manutenzione.",
       },
       {
         type: "paragraph",
@@ -337,7 +337,7 @@ const seedPosts: BlogPost[] = [
     slug: "mvp-vertical-slice-example",
     title: "Building an MVP without painting yourself into a corner",
     description:
-      "Perche un MVP puo restare manutenibile: un esempio pratico di vertical slice e trade-off chiari.",
+      "Perché un MVP può restare manutenibile: un esempio pratico di vertical slice e trade-off chiari.",
     date: "2026-01-29",
     readingTime: "6 min",
     keywords: ["MVP", "architettura", "vertical slice", "startup"],
@@ -352,15 +352,15 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Quando tutto vive nello stesso modulo e le dipendenze sono casuali, ogni nuova feature diventa piu costosa. Il risultato e che l'MVP non scala nemmeno a se stesso.",
+        text: "Quando tutto vive nello stesso modulo e le dipendenze sono casuali, ogni nuova feature diventa più costosa. Il risultato è che l'MVP non scala nemmeno a se stesso.",
       },
       {
         type: "paragraph",
-        text: "### Perche una Vertical Slice Architecture",
+        text: "### Perché una Vertical Slice Architecture",
       },
       {
         type: "paragraph",
-        text: "Nel repository ogni feature e una slice verticale: API, logica e UI sono organizzate per caso d'uso. Invece di costruire una base generica, si cresce per funzionalita reali, con confini chiari e meno accoppiamento.",
+        text: "Nel repository ogni feature è una slice verticale: API, logica e UI sono organizzate per caso d'uso. Invece di costruire una base generica, si cresce per funzionalità reali, con confini chiari e meno accoppiamento.",
       },
       {
         type: "paragraph",
@@ -369,7 +369,7 @@ const seedPosts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Semplicita rispetto a completezza: pochi casi d'uso ben delimitati",
+          "Semplicità rispetto a completezza: pochi casi d'uso ben delimitati",
           "Coerenza dei confini invece di astrazioni premature",
           "Test mirati sulle slice, non su ogni strato astratto",
         ],
@@ -380,7 +380,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Lo stack e leggero (Python, FastAPI, Vite, React) e serve solo a mostrare le scelte architetturali. Il repository non e un boilerplate: e un riferimento ragionato per impostare MVP solidi.",
+        text: "Lo stack è leggero (Python, FastAPI, Vite, React) e serve solo a mostrare le scelte architetturali. Il repository non è un boilerplate: è un riferimento ragionato per impostare MVP solidi.",
       },
       {
         type: "paragraph",
@@ -388,7 +388,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Per Cobracco un MVP valido e un prodotto minimo ma strutturato: abbastanza semplice per validare rapidamente, abbastanza chiaro da non vincolare la crescita futura.",
+        text: "Per Cobracco un MVP valido è un prodotto minimo ma strutturato: abbastanza semplice per validare rapidamente, abbastanza chiaro da non vincolare la crescita futura.",
       },
     ],
   },
@@ -396,14 +396,14 @@ const seedPosts: BlogPost[] = [
     slug: "clean-architecture-dotnet-example",
     title: "Clean Architecture in practice: a concrete .NET example",
     description:
-      "Un esempio concreto di Clean Architecture in .NET per rendere confini e responsabilita davvero verificabili.",
+      "Un esempio concreto di Clean Architecture in .NET per rendere confini e responsabilità davvero verificabili.",
     date: "2026-01-28",
     readingTime: "6 min",
     keywords: ["Clean Architecture", ".NET", "architettura", "DDD"],
     body: [
       {
         type: "paragraph",
-        text: "Clean Architecture e spesso raccontata in modo teorico: diagrammi perfetti e poco codice. Questo esempio mostra come rendere i confini espliciti, senza trasformare il progetto in un esercizio accademico.",
+        text: "Clean Architecture è spesso raccontata in modo teorico: diagrammi perfetti e poco codice. Questo esempio mostra come rendere i confini espliciti, senza trasformare il progetto in un esercizio accademico.",
       },
       {
         type: "paragraph",
@@ -419,7 +419,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "L'esempio separa chiaramente i layer, usa porte e adattatori per isolare infrastruttura e framework, e modella i use case come punti di ingresso. Il risultato e una dipendenza unidirezionale comprensibile al primo sguardo.",
+        text: "L'esempio separa chiaramente i layer, usa porte e adattatori per isolare infrastruttura e framework, e modella i use case come punti di ingresso. Il risultato è una dipendenza unidirezionale comprensibile al primo sguardo.",
       },
       {
         type: "paragraph",
@@ -427,7 +427,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "L'obiettivo non e introdurre piu astrazioni possibili, ma rendere il flusso di decisioni leggibile. Se una regola non e evidente nel codice, non e un vantaggio architetturale.",
+        text: "L'obiettivo non è introdurre più astrazioni possibili, ma rendere leggibile il flusso delle decisioni. Se una regola non è evidente nel codice, non è un vantaggio architetturale.",
       },
       {
         type: "paragraph",
@@ -435,7 +435,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Questo approccio funziona per domini con logica centrale e team che devono evolvere la base nel tempo. E sovradimensionato per prototipi usa-e-getta o micro-servizi banali.",
+        text: "Questo approccio funziona per domini con logica centrale e team che devono evolvere la base nel tempo. È sovradimensionato per prototipi usa-e-getta o micro-servizi banali.",
       },
       {
         type: "paragraph",
@@ -443,7 +443,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Il progetto e un riferimento didattico: non promette scorciatoie, ma un esempio concreto di separazione delle responsabilita in .NET.",
+        text: "Il progetto è un riferimento didattico: un esempio concreto di separazione delle responsabilità in .NET.",
       },
     ],
   },
@@ -458,40 +458,40 @@ const seedPosts: BlogPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "Molte organizzazioni iniziano con strumenti generici: fogli di calcolo, software verticali non adattabili, processi manuali. Funziona fino a quando la crescita rende evidente il costo nascosto di inefficienze e errori.",
+        text: "Molte organizzazioni iniziano con strumenti generici: fogli di calcolo, software verticali non adattabili, processi manuali. Funziona fino a quando la crescita rende evidente il costo nascosto di inefficienze ed errori.",
       },
       {
         type: "paragraph",
-        text: "Lo sviluppo su misura conviene quando il processo centrale del business non e coperto bene da software standard o quando le [integrazioni tra CRM ed ERP](/blog/integrazioni-api-crm-erp) diventano una giungla di workaround.",
+        text: "Lo sviluppo su misura conviene quando il processo centrale del business non è coperto bene da software standard o quando le [integrazioni tra CRM ed ERP](/blog/integrazioni-api-crm-erp) diventano una giungla di workaround.",
       },
       {
         type: "paragraph",
-        text: "Un'altra situazione tipica: un gestionale storico frena l'operativita. Qui un progetto su misura permette di migrare step by step, riducendo il rischio.",
+        text: "Un'altra situazione tipica: un gestionale storico frena l'operatività. Qui un progetto su misura permette di migrare step by step, riducendo il rischio.",
       },
       {
         type: "paragraph",
-        text: "Il punto non e fare un software enorme, ma costruire esattamente cio che serve per ridurre tempi, aumentare controllo e offrire un'esperienza migliore a clienti e team interni.",
+        text: "Non serve un software enorme: basta costruire ciò che serve per ridurre i tempi, aumentare il controllo e dare un'esperienza migliore a clienti e team interni.",
       },
       {
         type: "list",
         items: [
           "Processi critici manuali o duplicati",
-          "Scarsa visibilita sui dati operativi",
+          "Scarsa visibilità sui dati operativi",
           "Integrazioni instabili tra CRM ed ERP",
           "Tempo perso in riconciliazioni e controlli",
         ],
       },
       {
         type: "paragraph",
-        text: "La scelta giusta non e sempre un progetto gigante: spesso un MVP interno o un modulo mirato produce valore subito e apre la strada a evoluzioni successive.",
+        text: "Spesso un MVP interno o un modulo mirato dà risultati subito e apre la strada alle evoluzioni successive.",
       },
       {
         type: "paragraph",
-        text: "Se sei a Roma o lavori in tutta Italia con team distribuiti, il modello remote-first riduce costi e accelera le decisioni. L'importante e la governance, non la distanza.",
+        text: "Se sei a Roma o lavori in tutta Italia con team distribuiti, il modello remote-first riduce i costi e accelera le decisioni, a patto che il progetto sia governato bene.",
       },
       {
         type: "paragraph",
-        text: "Conclusione: conviene quando il software diventa leva strategica. Se i processi sono il tuo vantaggio, vale la pena possederne il cuore digitale.",
+        text: "In sintesi: conviene quando il software diventa una leva strategica. Se i processi sono il tuo vantaggio, vale la pena possedere il software che li fa girare.",
       },
       {
         type: "cta",
@@ -512,11 +512,11 @@ const seedPosts: BlogPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "Il costo di un MVP non dipende solo dalle funzionalita, ma dalla chiarezza con cui definisci il problema. Un MVP nasce per validare ipotesi, non per coprire tutto.",
+        text: "Il costo di un MVP dipende dalle funzionalità e, ancora di più, dalla chiarezza con cui definisci il problema. Un MVP nasce per validare ipotesi, non per coprire tutto.",
       },
       {
         type: "paragraph",
-        text: "Il primo passo e definire un perimetro minimo: chi e l'utente, quale azione compie, quale valore ottiene. Tutto il resto e nice-to-have.",
+        text: "Il primo passo è definire un perimetro minimo: chi è l'utente, quale azione compie, quale valore ottiene. Tutto il resto è nice-to-have.",
       },
       {
         type: "paragraph",
@@ -524,20 +524,20 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Per evitare sprechi, lavora per fasi e chiedi rilasci frequenti. Un MVP che non si testa con utenti reali e solo un software incompleto.",
+        text: "Per evitare sprechi, lavora per fasi e chiedi rilasci frequenti. Un MVP che non si testa con utenti reali è solo un software incompleto.",
       },
       {
         type: "list",
         items: [
           "Scope essenziale e misurabile",
-          "Priorita condivise con il team tecnico",
+          "Priorità condivise con il team tecnico",
           "Budget con margine per iterazioni",
           "Timeline 4-6 settimane per un piano minimale",
         ],
       },
       {
         type: "paragraph",
-        text: "Il range puo variare molto. Un preventivo serio parte da una call, da requisiti scritti e da un prototipo semplice: cosi si evita il classico extra di fine progetto.",
+        text: "Il range può variare molto. Un preventivo serio parte da una call, da requisiti scritti e da un prototipo semplice: così si evita il classico extra di fine progetto.",
       },
       {
         type: "paragraph",
@@ -545,7 +545,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Conclusione: non cercare il prezzo piu basso, cerca il partner che ti aiuta a definire cosa serve davvero per validare.",
+        text: "Conclusione: non cercare il prezzo più basso, cerca il partner che ti aiuta a definire cosa serve davvero per validare.",
       },
       {
         type: "cta",
@@ -566,15 +566,15 @@ const seedPosts: BlogPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "L'AI non e una magia: funziona quando automatizza compiti ripetitivi o accelera decisioni basate su dati. Per le medie e grandi imprese, il valore e spesso immediato.",
+        text: "L'AI funziona quando automatizza compiti ripetitivi o accelera decisioni basate sui dati. Nelle medie e grandi imprese il ritorno è spesso immediato.",
       },
       {
         type: "paragraph",
-        text: "Il primo caso d'uso e la ricerca documentale: con un motore RAG puoi trovare risposte in policy, manuali o contratti in pochi secondi.",
+        text: "Il primo caso d'uso è la ricerca documentale: con un motore RAG puoi trovare risposte in policy, manuali o contratti in pochi secondi.",
       },
       {
         type: "paragraph",
-        text: "Secondo: estrazione dati da PDF e email. Qui si riduce il lavoro manuale di inserimento e si aumenta la qualita dei dati.",
+        text: "Secondo: estrazione dati da PDF e email. Qui si riduce il lavoro manuale di inserimento e si aumenta la qualità dei dati.",
       },
       {
         type: "paragraph",
@@ -596,7 +596,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "L'aspetto chiave e la sicurezza: dati chiari, accessi controllati e scelte tecnologiche trasparenti.",
+        text: "Su tutti e cinque pesa la sicurezza: dati chiari, accessi controllati e scelte tecnologiche trasparenti.",
       },
       {
         type: "paragraph",
@@ -630,15 +630,15 @@ const seedPosts: BlogPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "Integrare CRM ed ERP sembra un problema di trasporto dati: prendere anagrafiche, ordini e pagamenti da una parte e scriverli dall'altra. Nella pratica il punto critico non e il trasporto, ma la differenza di modello tra i due sistemi. Il CRM ragiona per contatti e opportunita, l'ERP per documenti contabili e articoli di magazzino. Quando questa distanza non viene governata con regole esplicite, l'integrazione diventa una fonte continua di dati incoerenti e di lavoro manuale di riconciliazione.",
+        text: "Integrare CRM ed ERP sembra un problema di trasporto dati: prendere anagrafiche, ordini e pagamenti da una parte e scriverli dall'altra. Nella pratica il punto critico non è il trasporto, ma la differenza di modello tra i due sistemi. Il CRM ragiona per contatti e opportunità, l'ERP per documenti contabili e articoli di magazzino. Quando questa distanza non viene governata con regole esplicite, l'integrazione diventa una fonte continua di dati incoerenti e di lavoro manuale di riconciliazione.",
       },
       {
         type: "paragraph",
-        text: "## Perche le integrazioni CRM-ERP falliscono",
+        text: "## Perché le integrazioni CRM-ERP falliscono",
       },
       {
         type: "paragraph",
-        text: "Nella maggior parte dei casi il progetto non si blocca per limiti tecnologici: le API esistono, i connettori anche. Si blocca perche nessuno ha deciso chi comanda su un dato, cosa succede quando una chiamata fallisce e come ci si accorge che il flusso si e fermato. Di seguito i cinque errori che ricorrono piu spesso nei progetti di [sviluppo software su misura](/sviluppo-software) che toccano CRM ed ERP, con il correttivo pratico per ciascuno.",
+        text: "Nella maggior parte dei casi il progetto non si blocca per limiti tecnologici: le API esistono, i connettori anche. Si blocca perché nessuno ha deciso chi comanda su un dato, cosa succede quando una chiamata fallisce e come ci si accorge che il flusso si è fermato. Ecco i cinque errori che ricorrono più spesso nei progetti di [sviluppo software su misura](/sviluppo-software) che toccano CRM ed ERP, con il correttivo pratico per ciascuno.",
       },
       {
         type: "paragraph",
@@ -646,25 +646,25 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "La prima domanda da mettere a verbale e semplice: per ogni entita condivisa, qual e il sistema che detiene la verita? Se sia il CRM sia l'ERP possono modificare l'anagrafica cliente, prima o poi due persone aggiorneranno lo stesso record negli stessi minuti e il risultato dipendera dall'ordine di arrivo dei messaggi.",
+        text: "La prima domanda da mettere a verbale è semplice: per ogni entità condivisa, qual è il sistema che detiene la verità? Se sia il CRM sia l'ERP possono modificare l'anagrafica cliente, prima o poi due persone aggiorneranno lo stesso record negli stessi minuti e il risultato dipendera dall'ordine di arrivo dei messaggi.",
       },
       {
         type: "paragraph",
-        text: "La risposta non e tecnica ma organizzativa, e va fissata entita per entita.",
+        text: "La risposta non è tecnica ma organizzativa, e va fissata entità per entità.",
       },
       {
         type: "list",
         items: [
           "Anagrafica cliente: di norma il CRM fino alla firma, l'ERP dopo la prima fattura",
           "Listini e condizioni commerciali: quasi sempre ERP, in sola lettura lato CRM",
-          "Articoli e disponibilita: ERP, replicati in CRM senza possibilita di modifica",
-          "Opportunita e trattative: CRM, mai scritte dall'ERP",
+          "Articoli e disponibilità: ERP, replicati in CRM senza possibilità di modifica",
+          "Opportunità e trattative: CRM, mai scritte dall'ERP",
           "Ordine confermato: passaggio di consegne esplicito dal CRM all'ERP",
         ],
       },
       {
         type: "paragraph",
-        text: "Dove la doppia scrittura e inevitabile serve una regola di conflitto scritta: vince il sistema master, vince il timestamp piu recente, oppure il record finisce in una coda di revisione manuale. La terza opzione e spesso la piu onesta: meglio dieci record da controllare che mille sovrascritti in silenzio.",
+        text: "Dove la doppia scrittura è inevitabile serve una regola di conflitto scritta: vince il sistema master, vince il timestamp più recente, oppure il record finisce in una coda di revisione manuale. La terza opzione è spesso la più onesta: meglio dieci record da controllare che mille sovrascritti in silenzio.",
       },
       {
         type: "paragraph",
@@ -672,7 +672,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Un'integrazione che funziona e invisibile, ed e esattamente questo il problema. Senza osservabilita, il primo ad accorgersi che il flusso ordini e fermo da tre giorni e il cliente che chiama per chiedere la conferma. Il monitoraggio non e un extra da aggiungere alla fine: fa parte del perimetro minimo.",
+        text: "Un'integrazione che funziona è invisibile, ed è esattamente questo il problema. Senza osservabilità, il primo ad accorgersi che il flusso ordini è fermo da tre giorni è il cliente che chiama per chiedere la conferma. Il monitoraggio non è un extra da aggiungere alla fine: fa parte del perimetro minimo.",
       },
       {
         type: "list",
@@ -681,12 +681,12 @@ const seedPosts: BlogPost[] = [
           "Retry automatici con backoff per gli errori temporanei di rete",
           "Coda di dead letter per i messaggi che falliscono in modo definitivo",
           "Alert su soglie: volume anomalo, latenza oltre il limite, tasso di errore",
-          "Una dashboard leggibile anche da chi non e tecnico",
+          "Una dashboard leggibile anche da chi non è tecnico",
         ],
       },
       {
         type: "paragraph",
-        text: "Il criterio di accettazione e concreto: chi gestisce le operations deve poter rispondere da solo alla domanda \"l'ordine 4812 e arrivato in ERP?\" senza aprire un ticket.",
+        text: "Il criterio di accettazione è concreto: chi gestisce le operations deve poter rispondere da solo alla domanda \"l'ordine 4812 è arrivato in ERP?\" senza aprire un ticket.",
       },
       {
         type: "paragraph",
@@ -694,7 +694,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Molte integrazioni vengono costruite contro l'API cosi com'e il giorno in cui si inizia. Poi l'ERP viene aggiornato, un campo cambia tipo o diventa obbligatorio, e la pipeline si ferma senza preavviso. Il versioning delle interfacce serve proprio a trasformare un incidente in una migrazione pianificata.",
+        text: "Molte integrazioni vengono costruite contro l'API così com'è il giorno in cui si inizia. Poi l'ERP viene aggiornato, un campo cambia tipo o diventa obbligatorio, e la pipeline si ferma senza preavviso. Il versioning delle interfacce serve proprio a trasformare un incidente in una migrazione pianificata.",
       },
       {
         type: "list",
@@ -707,7 +707,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Lo stesso vale per i connettori di terze parti: vanno trattati come dipendenze versionate, con un piano di aggiornamento, non come scatole nere che funzionano finche funzionano.",
+        text: "Lo stesso vale per i connettori di terze parti: vanno trattati come dipendenze versionate, con un piano di aggiornamento, non come scatole nere che funzionano finché funzionano.",
       },
       {
         type: "paragraph",
@@ -715,11 +715,11 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Il batch notturno che riallinea l'intero database e la scelta piu semplice da implementare e la piu costosa da mantenere. Cresce con il volume dei dati anziche con il numero di modifiche, e rende difficile capire quale esecuzione ha introdotto un errore.",
+        text: "Il batch notturno che riallinea l'intero database è la scelta più semplice da implementare e la più costosa da mantenere. Cresce con il volume dei dati anziché con il numero di modifiche, e rende difficile capire quale esecuzione ha introdotto un errore.",
       },
       {
         type: "paragraph",
-        text: "Un'integrazione guidata dagli eventi trasferisce solo cio che e cambiato: cliente creato, ordine confermato, pagamento registrato. Il carico resta proporzionale all'attivita reale e ogni messaggio e riconducibile a un fatto preciso. Il batch resta utile, ma come rete di sicurezza periodica per verificare l'allineamento, non come meccanismo principale.",
+        text: "Un'integrazione guidata dagli eventi trasferisce solo ciò che è cambiato: cliente creato, ordine confermato, pagamento registrato. Il carico resta proporzionale all'attività reale e ogni messaggio è riconducibile a un fatto preciso. Il batch resta utile, ma come rete di sicurezza periodica per verificare l'allineamento, non come meccanismo principale.",
       },
       {
         type: "paragraph",
@@ -731,7 +731,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Le operazioni vanno rese idempotenti, cosi che riprocessare lo stesso messaggio non crei duplicati, e i messaggi fuori ordine vanno messi in attesa finche la dipendenza non e soddisfatta, invece di essere scartati. Senza queste due proprieta ogni retry rischia di peggiorare lo stato dei dati anziche ripararlo.",
+        text: "Le operazioni vanno rese idempotenti, così che riprocessare lo stesso messaggio non crei duplicati, e i messaggi fuori ordine vanno messi in attesa finché la dipendenza non è soddisfatta, invece di essere scartati. Senza queste due proprietà ogni retry rischia di peggiorare lo stato dei dati anziché ripararlo.",
       },
       {
         type: "paragraph",
@@ -739,11 +739,11 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Con due soli sistemi e pochi flussi, una connessione diretta e spesso la scelta giusta: meno componenti, meno costi di esercizio. Il punto di svolta arriva al terzo o quarto sistema collegato, quando il numero di connessioni da mantenere cresce piu in fretta del numero di applicativi.",
+        text: "Con due soli sistemi e pochi flussi, una connessione diretta è spesso la scelta giusta: meno componenti, meno costi di esercizio. Il punto di svolta arriva al terzo o quarto sistema collegato, quando il numero di connessioni da mantenere cresce più in fretta del numero di applicativi.",
       },
       {
         type: "paragraph",
-        text: "A quel punto un middleware leggero, anche solo un servizio di orchestrazione con una coda, centralizza mappature, log e gestione degli errori. E spesso la risposta migliore quando il gestionale e legacy: si isola il sistema storico dietro un'interfaccia stabile senza riscriverlo, con lo stesso approccio incrementale descritto in [quando conviene lo sviluppo su misura](/blog/sviluppo-software-su-misura-pmi).",
+        text: "A quel punto un middleware leggero, anche solo un servizio di orchestrazione con una coda, centralizza mappature, log e gestione degli errori. È spesso la risposta migliore quando il gestionale è legacy: si isola il sistema storico dietro un'interfaccia stabile senza riscriverlo, con lo stesso approccio incrementale descritto in [quando conviene lo sviluppo su misura](/blog/sviluppo-software-su-misura-pmi).",
       },
       {
         type: "paragraph",
@@ -757,14 +757,14 @@ const seedPosts: BlogPost[] = [
         type: "list",
         items: [
           "Percentuale di messaggi elaborati al primo tentativo",
-          "Tempo medio tra evento nel sistema di origine e disponibilita a destinazione",
+          "Tempo medio tra evento nel sistema di origine e disponibilità a destinazione",
           "Numero di record in coda di revisione manuale per settimana",
           "Ore di riconciliazione manuale risparmiate rispetto al punto di partenza",
         ],
       },
       {
         type: "paragraph",
-        text: "Sono numeri che rendono leggibile il valore dell'integrazione anche fuori dal reparto IT. Se il progetto parte dal lato commerciale, puo essere utile leggere anche come cambia il lavoro del team vendite con un [CRM governato in modo coerente](/blog/vantaggi-odoo-crm-per-la-direzione-commerciale).",
+        text: "Sono numeri che rendono leggibile il valore dell'integrazione anche fuori dal reparto IT. Se il progetto parte dal lato commerciale, può essere utile leggere anche come cambia il lavoro del team vendite con un [CRM governato in modo coerente](/blog/vantaggi-odoo-crm-per-la-direzione-commerciale).",
       },
       {
         type: "paragraph",
@@ -773,7 +773,7 @@ const seedPosts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Mappa delle entita condivise, con il sistema master indicato per ciascuna",
+          "Mappa delle entità condivise, con il sistema master indicato per ciascuna",
           "Regole di conflitto scritte e approvate dal business, non solo dall'IT",
           "Elenco degli eventi che generano sincronizzazione",
           "Contratti dati versionati e validati automaticamente",
@@ -788,7 +788,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Un'integrazione CRM-ERP non e un progetto di trasporto dati: e un progetto di governance. La parte tecnica si risolve quasi sempre, la parte difficile e decidere chi comanda su un dato, cosa succede quando qualcosa fallisce e come ce ne accorgiamo. Partire da un flusso solo, portarlo in produzione con monitoraggio completo e poi estendere resta il modo piu rapido per arrivare a un sistema che regge nel tempo. Le [integrazioni e le API](/servizi) sono una delle aree su cui lavoriamo piu spesso, proprio perche il costo degli errori si accumula in silenzio.",
+        text: "Un'integrazione CRM-ERP è un progetto di governance prima che di trasporto dati. La tecnica si risolve quasi sempre; è più difficile decidere chi comanda su un dato, cosa succede quando qualcosa fallisce e come ce ne accorgiamo. Partire da un flusso solo, portarlo in produzione con monitoraggio completo e poi estendere resta il modo più rapido per arrivare a un sistema che regge nel tempo. Le [integrazioni e le API](/servizi) sono una delle aree su cui lavoriamo più spesso, proprio perché il costo degli errori si accumula in silenzio.",
       },
       {
         type: "cta",
