@@ -253,7 +253,7 @@ export async function POST(request: Request) {
       text:
         `Ciao ${name},\n\n` +
         "grazie per la tua candidatura. Abbiamo ricevuto le informazioni e le stiamo valutando.\n" +
-        "Se il profilo e in linea, ti contatteremo entro 1-2 giorni lavorativi.\n\n" +
+        "Se il profilo è in linea, ti contatteremo entro 1-2 giorni lavorativi.\n\n" +
         "Riepilogo:\n" +
         `Ruolo: ${role}\n` +
         `Seniority: ${seniority}\n` +
@@ -299,7 +299,7 @@ export async function POST(request: Request) {
     console.error("/api/candidature error:", error);
     return NextResponse.json(
       {
-        error: "Errore durante l'invio. Riprova piu tardi.",
+        error: "Errore durante l'invio. Riprova più tardi.",
         details: process.env.NODE_ENV !== "production" ? message : undefined,
       },
       { status: 500 }

@@ -5,6 +5,7 @@ import path from "node:path";
 type BlogBodyBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
+  | { type: "code"; code: string; language?: string }
   | { type: "cta"; text: string; href: string; label: string };
 
 type BlogPostInput = {
@@ -66,6 +67,10 @@ function validateInput(input: BlogPostInput) {
       return "I blocchi list richiedono items.";
     }
 
+    if (block.type === "code" && !block.code) {
+      return "I blocchi code richiedono code.";
+    }
+
     if (block.type === "cta" && (!block.text || !block.href || !block.label)) {
       return "I blocchi cta richiedono text, href e label.";
     }
@@ -122,7 +127,7 @@ export async function POST(request: Request) {
   const posts = await readPosts();
 
   if (posts.some((post) => post.slug === slug)) {
-    return NextResponse.json({ error: "Slug gia esistente." }, { status: 409 });
+    return NextResponse.json({ error: "Slug già esistente." }, { status: 409 });
   }
 
   const newPost = {

@@ -132,8 +132,8 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-2">
             <Card title={aiSummary.title} text={aiSummary.text} />
             <Card
-              title="Operativita"
-              text="Sede a Roma, operativita in tutta Italia con standard elevati, governance condivisa e costi competitivi e trasparenti."
+              title="Operatività"
+              text="Sede a Roma, operatività in tutta Italia con standard elevati, governance condivisa e costi competitivi e trasparenti."
             />
           </div>
         </Section>

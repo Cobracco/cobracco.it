@@ -155,7 +155,7 @@ export async function POST(request: Request) {
     console.error("/api/contact error:", error);
     return NextResponse.json(
       {
-        error: "Errore durante l'invio. Riprova piu tardi.",
+        error: "Errore durante l'invio. Riprova più tardi.",
         details: process.env.NODE_ENV !== "production" ? message : undefined,
       },
       { status: 500 }

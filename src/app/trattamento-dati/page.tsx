@@ -45,7 +45,7 @@ export default function TrattamentoDatiPage() {
           </div>
           <div className="space-y-2">
             <h3 className="text-base font-semibold text-[var(--color-ink)]">
-              Finalita e basi giuridiche
+              Finalità e basi giuridiche
             </h3>
             <ul className="list-disc pl-5 space-y-1">
               <li>Rispondere alle richieste e fornire informazioni sui servizi.</li>
@@ -56,11 +56,11 @@ export default function TrattamentoDatiPage() {
           </div>
           <div className="space-y-2">
             <h3 className="text-base font-semibold text-[var(--color-ink)]">
-              Modalita e tempi di conservazione
+              Modalità e tempi di conservazione
             </h3>
             <p>
               I dati sono trattati con misure tecniche e organizzative adeguate
-              e conservati per il tempo necessario alle finalita sopra indicate
+              e conservati per il tempo necessario alle finalità sopra indicate
               o per obblighi di legge.
             </p>
           </div>
@@ -80,7 +80,7 @@ export default function TrattamentoDatiPage() {
             </h3>
             <p>
               Puoi esercitare i diritti di accesso, rettifica, cancellazione,
-              limitazione, opposizione e portabilita. Hai inoltre diritto a
+              limitazione, opposizione e portabilità. Hai inoltre diritto a
               proporre reclamo al Garante Privacy.
             </p>
           </div>
