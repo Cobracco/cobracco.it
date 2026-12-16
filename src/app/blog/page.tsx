@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
     <Container>
       <Section
         title="Blog"
-        description="Guide rapide e concrete per decisioni software migliori."
+        description="Guide brevi e pratiche per decidere meglio sul software."
       >
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {posts.map((post) => (

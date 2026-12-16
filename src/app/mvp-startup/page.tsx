@@ -128,9 +128,12 @@ export default function MvpStartupPage() {
         </Section>
 
         <Section title="Approfondimenti">
-          <div className="space-y-2 text-sm text-[var(--color-ink-soft)]">
+          <div className="flex flex-col gap-3 text-sm text-[var(--color-ink-soft)]">
             <Link href="/blog/quanto-costa-un-mvp">
               Quanto costa un MVP? Come stimare budget e tempi senza sprechi
+            </Link>
+            <Link href="/blog/mvp-vertical-slice-example">
+              Building an MVP without painting yourself into a corner
             </Link>
           </div>
         </Section>

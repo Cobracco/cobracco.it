@@ -162,6 +162,17 @@ function renderBlock(block: BlogPost["body"][number], index: number) {
     );
   }
 
+  if (block.type === "code") {
+    return (
+      <pre
+        key={index}
+        className="mt-4 overflow-x-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-sm leading-6 text-[var(--color-ink)]"
+      >
+        <code>{block.code}</code>
+      </pre>
+    );
+  }
+
   if (block.type === "cta") {
     return (
       <div key={index} className="mt-8 flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm">

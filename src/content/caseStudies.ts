@@ -55,11 +55,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: [
       {
         type: "paragraph",
-        text: "Il punto chiave è che il codice applicativo non sa quale fornitore sta usando: tutto passa dal gateway unificato. Spostare il carico su modelli self-hosted installati nell'infrastruttura del cliente richiede un cambio di configurazione e dell'adattatore del fornitore, non una riscrittura.",
+        text: "Il codice applicativo non sa quale fornitore sta usando: tutto passa dal gateway unificato. Spostare il carico su modelli self-hosted installati nell'infrastruttura del cliente richiede un cambio di configurazione e dell'adattatore del fornitore, non una riscrittura.",
       },
       {
         type: "paragraph",
-        text: "Il risultato è un'infrastruttura AI che resta governabile anche quando il numero di modelli, fornitori e casi d'uso cresce: ogni decisione presa dai modelli è tracciata, ogni dato sensibile è trattato secondo policy esplicite, e il passaggio a un'infrastruttura on-premise resta un'opzione concreta, non teorica.",
+        text: "L'infrastruttura AI resta governabile anche quando crescono modelli, fornitori e casi d'uso: ogni decisione presa dai modelli è tracciata, i dati sensibili seguono policy esplicite e il passaggio a un'infrastruttura on-premise si può fare davvero.",
       },
     ],
   },
@@ -68,14 +68,14 @@ export const caseStudies: CaseStudy[] = [
     projectTitle: "SuperAI",
     title: "Caso studio SuperAI: una piattaforma AI chat-first con governance operativa",
     description:
-      "Come Cobracco ha costruito SuperAI, una piattaforma AI multi-tenant con API OpenAI-compatible e una console admin pensata per chi deve gestire provider, billing e configurazioni, non solo una chat.",
-    tagline: "Una piattaforma AI chat-first con governance operativa reale",
+      "Come Cobracco ha costruito SuperAI, una piattaforma AI multi-tenant con API OpenAI-compatible e una console admin pensata per chi deve gestire provider, billing e configurazioni oltre alla chat.",
+    tagline: "Una piattaforma AI chat-first con governance operativa",
     projectHref: "https://ai.cobracco.it",
     stack: ["SQL Server", "API OpenAI-compatible", "Server-Sent Events"],
     context: [
       {
         type: "paragraph",
-        text: "Offrire funzionalità AI ai propri utenti significa, in pratica, gestire molto più di una finestra di chat: sessioni separate per ogni cliente (tenant), più fornitori di modelli da monitorare e fatturare, compatibilità con client e strumenti già costruiti attorno alle API OpenAI, e un pannello che permetta a chi gestisce la piattaforma di vedere cosa succede senza dover leggere i log.",
+        text: "Chi offre funzionalità AI ai propri utenti deve gestire molto più di una finestra di chat: sessioni separate per ogni cliente (tenant), più fornitori di modelli da monitorare e fatturare, la compatibilità con client e strumenti già costruiti attorno alle API OpenAI, e un pannello da cui chi gestisce la piattaforma veda cosa succede senza leggere i log.",
       },
     ],
     approach: [
@@ -97,7 +97,7 @@ export const caseStudies: CaseStudy[] = [
     outcome: [
       {
         type: "paragraph",
-        text: "Chi integra SuperAI tramite le sue API non deve riscrivere l'integrazione se già utilizza client compatibili con le API OpenAI: il contratto è lo stesso, cambia cosa succede dietro al gateway.",
+        text: "Chi integra SuperAI tramite le sue API non deve riscrivere l'integrazione se usa già client compatibili con le API OpenAI: il contratto è lo stesso, cambia cosa succede dietro al gateway.",
       },
       {
         type: "paragraph",
@@ -117,7 +117,7 @@ export const caseStudies: CaseStudy[] = [
     context: [
       {
         type: "paragraph",
-        text: "Un processo di recruiting coinvolge, nella pratica, pubblici molto diversi: chi cerca lavoro, chi seleziona, chi amministra la piattaforma. Costruirli come prodotti separati porta quasi sempre a design disallineati, autenticazioni duplicate e dati che non comunicano tra loro.",
+        text: "Un processo di recruiting coinvolge pubblici molto diversi: chi cerca lavoro, chi seleziona, chi amministra la piattaforma. Costruire un prodotto separato per ciascuno porta quasi sempre a design disallineati, autenticazioni duplicate e dati che non comunicano tra loro.",
       },
     ],
     approach: [
@@ -143,7 +143,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "paragraph",
-        text: "Questo significa che un cambiamento nella logica di permessi o nel flusso di un profilo si propaga in modo coerente su tutti i fronti della piattaforma, invece di dover essere replicato manualmente prodotto per prodotto.",
+        text: "Così una modifica alla logica dei permessi o al flusso di un profilo vale subito per tutti e quattro i frontend, senza doverla replicare a mano prodotto per prodotto.",
       },
     ],
   },
@@ -153,19 +153,19 @@ export const caseStudies: CaseStudy[] = [
     title: "Caso studio Redemptor: un marketplace che segue la consegna del software, non solo la selezione",
     description:
       "Come Cobracco ha costruito Redemptor, marketplace AI per talenti tech con monitoraggio continuo su GitHub, controlli automatici di qualità e pagamenti legati allo stato di avanzamento lavori.",
-    tagline: "Un marketplace che non si ferma alla selezione, ma segue la consegna del software",
+    tagline: "Un marketplace che segue il software fino alla consegna, oltre la selezione",
     projectHref: "https://www.redemptor.it",
     stack: ["Integrazione GitHub", "CI/CD monitoring", "Workflow legali e NDA"],
     context: [
       {
         type: "paragraph",
-        text: "Trovare un professionista tech freelance affidabile è relativamente semplice da promettere su un marketplace; garantire che il lavoro venga poi consegnato con la qualità attesa, nei tempi concordati, è un problema diverso e più difficile, che la sola fase di selezione non risolve.",
+        text: "Su un marketplace è facile promettere un professionista tech freelance affidabile. Ottenere che il lavoro venga poi consegnato con la qualità attesa e nei tempi concordati è un problema diverso e più difficile, che la selezione da sola non risolve.",
       },
     ],
     approach: [
       {
         type: "paragraph",
-        text: "Redemptor è il marketplace AI che Cobracco ha costruito per affrontare questo secondo problema: non si ferma alla pubblicazione dei progetti e alla selezione dei professionisti, ma resta attivo per tutta la durata del lavoro.",
+        text: "Redemptor è il marketplace AI che Cobracco ha costruito per questo secondo problema: dopo la pubblicazione dei progetti e la selezione dei professionisti resta attivo per tutta la durata del lavoro.",
       },
       {
         type: "list",
@@ -181,11 +181,11 @@ export const caseStudies: CaseStudy[] = [
     outcome: [
       {
         type: "paragraph",
-        text: "Il monitoraggio non si esaurisce nella scelta del professionista giusto: prosegue sui commit e sulla pipeline CI/CD per tutta la vita del progetto, con controlli automatici di qualità che restano attivi indipendentemente da quanto le parti si fidino tra loro.",
+        text: "Scelto il professionista, il monitoraggio prosegue sui commit e sulla pipeline CI/CD per tutta la vita del progetto, e i controlli automatici di qualità restano attivi a prescindere da quanto le parti si fidino l'una dell'altra.",
       },
       {
         type: "paragraph",
-        text: "E poiché i pagamenti sono legati allo stato di avanzamento verificabile del lavoro, committente e professionista condividono lo stesso riferimento oggettivo su cosa sia stato effettivamente consegnato.",
+        text: "I pagamenti sono legati a uno stato di avanzamento verificabile, quindi committente e professionista hanno lo stesso riferimento oggettivo su ciò che è stato consegnato.",
       },
     ],
   },

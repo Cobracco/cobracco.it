@@ -111,6 +111,9 @@ export default function SviluppoSoftwarePage() {
           <Link href="/blog/integrazioni-api-crm-erp">
             Integrazioni API tra CRM ed ERP: errori comuni e come evitarli
           </Link>
+          <Link href="/blog/clean-architecture-dotnet-example">
+            Clean Architecture in practice: a concrete .NET example
+          </Link>
         </div>
       </Section>
     </Container>
