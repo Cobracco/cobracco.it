@@ -1,0 +1,52 @@
+# Il sito, scritto come per Cloud Run. IMMAGINE la mette `gcl rilascia`.
+# È lo stesso file per l'emulatore (kubectl apply) e per Google (gcloud run services replace).
+#
+# La configurazione arriva tutta da due segreti, e in nessun altro modo:
+#   gcl-servizi  ciò che dà l'ambiente: qui il server della posta in uscita e il Redis dove sta
+#                il conto del limite dei moduli, condiviso fra le istanze (src/lib/limite.ts, C08)
+#   gcl-app      ciò che è del sito: destinatario e mittente dei moduli, credenziali SMTP,
+#                la chiave che pubblica gli articoli
+# Su Google `secretKeyRef` punta a Secret Manager (nome del segreto = `key`): è l'unico punto
+# da tradurre. Se una voce manca la revisione NON parte: meglio di un modulo che perde le
+# richieste in silenzio (rilievo 2 della revisione del 13/12/2026).
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: web
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "3"
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 60
+      containers:
+        - image: IMMAGINE
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SMTP_HOST
+              valueFrom: { secretKeyRef: { name: gcl-servizi, key: SMTP_HOST } }
+            - name: SMTP_PORT
+              valueFrom: { secretKeyRef: { name: gcl-servizi, key: SMTP_PORT } }
+            # Il conto del limite di frequenza dei moduli. Obbligatoria qui, e non un ripiego in
+            # memoria nel codice: con piu' istanze la memoria moltiplica il limite (C08).
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: gcl-servizi, key: REDIS_URL } }
+            - name: SMTP_USER
+              valueFrom: { secretKeyRef: { name: gcl-app, key: SMTP_USER } }
+            - name: SMTP_PASS
+              valueFrom: { secretKeyRef: { name: gcl-app, key: SMTP_PASS } }
+            - name: CONTACT_TO
+              valueFrom: { secretKeyRef: { name: gcl-app, key: CONTACT_TO } }
+            - name: CONTACT_FROM
+              valueFrom: { secretKeyRef: { name: gcl-app, key: CONTACT_FROM } }
+            - name: BLOG_API_KEY
+              valueFrom: { secretKeyRef: { name: gcl-app, key: BLOG_API_KEY } }
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi

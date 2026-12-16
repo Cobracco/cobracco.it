@@ -7,7 +7,8 @@
     "prebuild": "node -e \"if(!process.env.NEXT_PUBLIC_GA_ID){console.error('NEXT_PUBLIC_GA_ID missing');process.exit(1)}\"",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test avvio/*.test.mjs src/lib/*.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

@@ -1,10 +1,7 @@
 ﻿import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-
-type RateLimitEntry = {
-  count: number;
-  start: number;
-};
+import { rifiutaSeTroppoGrande } from "@/lib/corpo";
+import { limiteDeiModuli } from "@/lib/limite";
 
 type Payload = {
   name: string;
@@ -25,9 +22,9 @@ type Payload = {
   } | null;
 };
 
-const rateLimitStore = new Map<string, RateLimitEntry>();
-
 const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
+// Il corpo intero: l'allegato più i campi del modulo e l'involucro multipart.
+const MAX_BODY_BYTES = MAX_ATTACHMENT_BYTES + 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Set([
   "application/pdf",
   "application/msword",
@@ -40,25 +37,6 @@ function getClientIp(request: Request) {
     return forwarded.split(",")[0].trim();
   }
   return "unknown";
-}
-
-function isRateLimited(ip: string, windowSec: number, max: number) {
-  const now = Date.now();
-  const entry = rateLimitStore.get(ip);
-
-  if (!entry) {
-    rateLimitStore.set(ip, { count: 1, start: now });
-    return false;
-  }
-
-  if (now - entry.start > windowSec * 1000) {
-    rateLimitStore.set(ip, { count: 1, start: now });
-    return false;
-  }
-
-  entry.count += 1;
-  rateLimitStore.set(ip, entry);
-  return entry.count > max;
 }
 
 function sanitizeFilename(filename: string) {
@@ -123,6 +101,11 @@ async function parsePayload(request: Request): Promise<Payload> {
 }
 
 export async function POST(request: Request) {
+  const rifiuto = rifiutaSeTroppoGrande(request, MAX_BODY_BYTES);
+  if (rifiuto) {
+    return rifiuto;
+  }
+
   try {
     const payload = await parsePayload(request);
     const {
@@ -151,11 +134,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const windowSec = Number(process.env.CONTACT_RATE_LIMIT_WINDOW_SEC || 60);
-    const max = Number(process.env.CONTACT_RATE_LIMIT_MAX || 10);
     const ip = getClientIp(request);
 
-    if (isRateLimited(ip, windowSec, max)) {
+    // Il conto sta in Redis, condiviso fra le istanze (src/lib/limite.ts). Se non si e' potuto
+    // leggere l'esito e' «non-misurato»: la richiesta passa e l'errore e' gia' nei log.
+    if ((await limiteDeiModuli("candidature", ip)) === "superato") {
       return NextResponse.json(
         { error: "Troppe richieste. Riprova tra poco." },
         { status: 429 }

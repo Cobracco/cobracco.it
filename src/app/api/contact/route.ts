@@ -1,12 +1,10 @@
 ﻿import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { rifiutaSeTroppoGrande } from "@/lib/corpo";
+import { limiteDeiModuli } from "@/lib/limite";
 
-type RateLimitEntry = {
-  count: number;
-  start: number;
-};
-
-const rateLimitStore = new Map<string, RateLimitEntry>();
+// Nome, email e messaggio: un testo. 64 KB sono molte pagine.
+const MAX_BODY_BYTES = 64 * 1024;
 
 function getClientIp(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -16,26 +14,12 @@ function getClientIp(request: Request) {
   return "unknown";
 }
 
-function isRateLimited(ip: string, windowSec: number, max: number) {
-  const now = Date.now();
-  const entry = rateLimitStore.get(ip);
-
-  if (!entry) {
-    rateLimitStore.set(ip, { count: 1, start: now });
-    return false;
-  }
-
-  if (now - entry.start > windowSec * 1000) {
-    rateLimitStore.set(ip, { count: 1, start: now });
-    return false;
-  }
-
-  entry.count += 1;
-  rateLimitStore.set(ip, entry);
-  return entry.count > max;
-}
-
 export async function POST(request: Request) {
+  const rifiuto = rifiutaSeTroppoGrande(request, MAX_BODY_BYTES);
+  if (rifiuto) {
+    return rifiuto;
+  }
+
   try {
     const body = await request.json();
     const name = String(body.name || "").trim();
@@ -54,11 +38,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const windowSec = Number(process.env.CONTACT_RATE_LIMIT_WINDOW_SEC || 60);
-    const max = Number(process.env.CONTACT_RATE_LIMIT_MAX || 10);
     const ip = getClientIp(request);
 
-    if (isRateLimited(ip, windowSec, max)) {
+    // Il conto sta in Redis, condiviso fra le istanze (src/lib/limite.ts). Se non si e' potuto
+    // leggere l'esito e' «non-misurato»: la richiesta passa e l'errore e' gia' nei log.
+    if ((await limiteDeiModuli("contact", ip)) === "superato") {
       return NextResponse.json(
         { error: "Troppe richieste. Riprova tra poco." },
         { status: 429 }
