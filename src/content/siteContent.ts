@@ -3,7 +3,7 @@
     name: "Cobracco",
     tagline: "AI engineering partner per imprese con sistemi complessi.",
     description:
-      "Sviluppiamo software ad alte prestazioni per imprese con sistemi complessi: AI in tutte le fasi del progetto, automazione completa sul coding e governance continua di sviluppatori senior.",
+      "Sviluppiamo software ad alte prestazioni per imprese con sistemi complessi: usiamo l'AI in tutte le fasi del progetto, automatizziamo il coding e affidiamo la governance a sviluppatori senior.",
     siteUrl: "https://www.cobracco.it",
   },
   seo: {
@@ -102,7 +102,7 @@
       hero: {
         title: "Software ad alte prestazioni, con AI sotto controllo esperto.",
         subtitle:
-          "Per imprese con sistemi complessi uniamo AI e competenza senior: usiamo l'intelligenza artificiale in tutte le fasi, con automazione completa sul coding e controllo umano continuo su architettura, qualita e sicurezza.",
+          "Lavoriamo per imprese con sistemi complessi. Usiamo l'intelligenza artificiale in tutte le fasi del progetto e automatizziamo il coding; architettura, qualità e sicurezza restano sotto il controllo di sviluppatori senior.",
         ctaLabel: "Parla con noi",
         ctaHref: "/contatti",
         secondaryLabel: "Scopri i servizi",
@@ -111,37 +111,37 @@
       highlights: [
         {
           title: "Governance AI senior",
-          text: "Nessuna delega cieca al modello: ogni decisione tecnica critica viene guidata da sviluppatori senior con responsabilita diretta sul risultato.",
+          text: "Ogni decisione tecnica critica è guidata da sviluppatori senior che rispondono direttamente del risultato: al modello non si delega alla cieca.",
         },
         {
-          title: "Tooling custom ultra-performante",
-          text: "Interveniamo in ambienti eterogenei con strumenti custom ad alte prestazioni, progettati per accelerare delivery e manutenzione.",
+          title: "Tooling custom ad alte prestazioni",
+          text: "Lavoriamo in ambienti eterogenei con strumenti custom, progettati per rendere più veloci delivery e manutenzione.",
         },
         {
-          title: "Qualita verificata",
-          text: "Software sempre testato, verificato e aderente alle migliori best practice, con quality gate chiari prima di ogni rilascio.",
+          title: "Qualità verificata",
+          text: "Tutto il software che consegniamo è testato, verificato e scritto secondo le best practice; ogni rilascio passa prima da quality gate definiti.",
         },
       ],
       services: {
         title: "Servizi principali",
         text:
-          "Dalla strategia alla manutenzione evolutiva, supportiamo imprese con sistemi complessi con un modello operativo AI-first, rigoroso e con costi competitivi e trasparenti.",
+          "Seguiamo imprese con sistemi complessi dalla strategia alla manutenzione evolutiva, con un modello operativo AI-first e rigoroso, a costi competitivi e trasparenti.",
         items: [
           {
             title: "Sviluppo web app",
-            text: "Piattaforme mission-critical con processi complessi, progettate per performance, continuita operativa e scalabilita.",
+            text: "Piattaforme mission-critical con processi complessi, progettate per performance, continuità operativa e scalabilità.",
           },
           {
             title: "App mobile",
-            text: "Applicazioni iOS e Android integrate ai sistemi esistenti, con pipeline di delivery automatizzata e controlli qualita continui.",
+            text: "Applicazioni iOS e Android integrate ai sistemi esistenti, con pipeline di delivery automatizzata e controlli qualità continui.",
           },
           {
             title: "Integrazioni e API",
-            text: "Connessioni sicure tra CRM, ERP, legacy e servizi esterni, con orchestrazione robusta dei flussi dati.",
+            text: "Connessioni sicure tra CRM, ERP, legacy e servizi esterni, con un'orchestrazione affidabile dei flussi di dati.",
           },
           {
             title: "Modernizzazione",
-            text: "Evolviamo sistemi legacy con approccio incrementale, riducendo rischio e fermo operativo.",
+            text: "Facciamo evolvere i sistemi legacy per gradi, per ridurre i rischi e i fermi operativi.",
           },
           {
             title: "Data & analytics",
@@ -155,11 +155,11 @@
       },
       seoLinks: {
         title: "Percorsi consigliati per imprese con sistemi complessi",
-        text: "Scegli il percorso in base alla maturita del progetto: delivery enterprise AI-governed, iniziativa MVP o supporto specialistico senior.",
+        text: "Scegli il percorso in base alla maturità del progetto: delivery enterprise AI-governed, iniziativa MVP o supporto specialistico senior.",
       },
       plans: {
         title: "Percorsi operativi",
-        text: "Tre modalita di collaborazione con governance chiara, quality gate e avanzamento misurabile.",
+        text: "Tre modalità di collaborazione con governance chiara, quality gate e avanzamento misurabile.",
         items: [
           {
             title: "Software enterprise su misura",
@@ -188,7 +188,7 @@
           {
             title: "MVP per Startup",
             description:
-              "Piano minimale per validare in tempi rapidi con un prodotto solido.",
+              "Un piano minimale per validare l'idea in tempi rapidi con un prodotto solido.",
             bullets: ["4-6 settimane", "scope essenziale", "pronto per validare"],
             href: "/mvp-startup",
             ctaLabel: "Scopri il piano",
@@ -200,12 +200,12 @@
         text: "Mappiamo i processi, definiamo la strategia AI per fase, automatizziamo il coding e validiamo ogni rilascio con test, review e metriche condivise.",
       },
       aiSummary: {
-        title: "AI in tutte le fasi, non in delega cieca",
-        text: "Usiamo AI in discovery, design, sviluppo e test. L'automazione completa avviene sul coding, sempre accompagnata dalla nostra competenza senior.",
+        title: "AI in tutte le fasi, senza delega cieca",
+        text: "Usiamo l'AI in discovery, design, sviluppo e test. Il coding è automatizzato per intero, ma sempre seguito dai nostri sviluppatori senior.",
       },
       callToAction: {
         title: "Raccontaci il tuo progetto",
-        text: "Siamo a Roma ma operiamo in tutta Italia. Organizziamo una call per definire obiettivi, governance tecnica e un piano con costi competitivi e trasparenti.",
+        text: "Siamo a Roma e lavoriamo in tutta Italia. Fissiamo una call per definire obiettivi, governance tecnica e un piano con costi competitivi e trasparenti.",
         buttonLabel: "Richiedi una consulenza",
         buttonHref: "/contatti",
       },
@@ -219,7 +219,7 @@
       hero: {
         title: "Servizi completi per imprese con sistemi complessi.",
         subtitle:
-          "Dalla discovery al supporto post-lancio, usiamo AI in tutte le fasi ma manteniamo il pieno controllo tecnico con team senior, standard elevati e costi competitivi e trasparenti.",
+          "Dalla discovery al supporto dopo il lancio usiamo l'AI in tutte le fasi, e il controllo tecnico resta a un team senior, con standard elevati e costi competitivi e trasparenti.",
       },
       sections: [
         {
@@ -228,11 +228,11 @@
         },
         {
           title: "Progettazione e architettura",
-          text: "Disegniamo flussi, architettura e integrazioni con attenzione a performance, sicurezza, scalabilita e governabilita del codice.",
+          text: "Disegniamo flussi, architettura e integrazioni con attenzione a performance, sicurezza, scalabilità e governabilità del codice.",
         },
         {
           title: "Delivery e supporto",
-          text: "Automazione completa sul coding, test sistematici, rilascio controllato e manutenzione evolutiva con metriche e osservabilita continue.",
+          text: "Automazione completa sul coding, test sistematici, rilascio controllato e manutenzione evolutiva con metriche e osservabilità continue.",
         },
       ],
       serviceList: [
@@ -242,7 +242,7 @@
         },
         {
           title: "App mobile",
-          text: "Soluzioni mobile integrate ai sistemi aziendali, con cicli rapidi di rilascio e qualita verificata.",
+          text: "Soluzioni mobile integrate ai sistemi aziendali, con cicli rapidi di rilascio e qualità verificata.",
         },
         {
           title: "Integrazioni e API",
@@ -250,20 +250,20 @@
         },
         {
           title: "Modernizzazione software",
-          text: "Refactoring, migrazioni e aggiornamento stack con piano incrementale, rischio controllato e continuita operativa.",
+          text: "Refactoring, migrazioni e aggiornamento stack con piano incrementale, rischio controllato e continuità operativa.",
         },
         {
           title: "Data & BI",
-          text: "KPI e dashboard per decisioni operative rapide, con modelli dati governati e tracciabilita end-to-end.",
+          text: "KPI e dashboard per decisioni operative rapide, con modelli dati governati e tracciabilità end-to-end.",
         },
         {
           title: "AI engineering applicata",
-          text: "Orchestrazione AI con policy, guardrail e controllo output: valore concreto senza perdere affidabilita tecnica.",
+          text: "Orchestrazione AI con policy, guardrail e controllo degli output, per portare l'AI nei processi senza perdere affidabilità tecnica.",
         },
       ],
       plans: {
         title: "Percorsi di delivery",
-        text: "Scegli la modalita piu adatta a obiettivi, maturita tecnica e livello di governance richiesto.",
+        text: "Scegli la modalità più adatta a obiettivi, maturità tecnica e livello di governance richiesto.",
         items: [
           {
             title: "Software enterprise su misura",
@@ -280,7 +280,7 @@
           {
             title: "AI nelle applicazioni",
             description:
-              "AI governata con guardrail e osservabilita, integrata nei processi dove genera impatto reale.",
+              "AI governata con guardrail e osservabilità, integrata nei processi dove ha un effetto concreto.",
             bullets: [
               "strategia per fase",
               "automazione coding",
@@ -292,7 +292,7 @@
           {
             title: "MVP per Startup",
             description:
-              "Piano minimale per validare in tempi rapidi con un prodotto solido.",
+              "Un piano minimale per validare l'idea in tempi rapidi con un prodotto solido.",
             bullets: ["4-6 settimane", "scope essenziale", "pronto per validare"],
             href: "/mvp-startup",
             ctaLabel: "Scopri il piano",
@@ -328,15 +328,15 @@
       },
       approach: {
         title: "Approccio",
-        text: "Lavoriamo in modo iterativo, con rilasci frequenti e validazioni continue con il team cliente. Massima trasparenza su tempi, costi e priorita.",
+        text: "Lavoriamo in modo iterativo, con rilasci frequenti e validazioni continue con il team del cliente. Tempi, costi e priorità sono sempre condivisi in chiaro.",
       },
       timing: {
         title: "Tempi",
-        text: "Un primo rilascio solido richiede spesso 6-12 settimane. Progetti piu complessi vengono pianificati per fasi, con risultati progressivi.",
+        text: "Un primo rilascio solido richiede spesso 6-12 settimane. I progetti più complessi li pianifichiamo per fasi, con risultati a ogni fase.",
       },
       technologies: {
         title: "Tecnologie",
-        text: "Stack moderno e collaudato, selezionato in base a scalabilita, sicurezza e manutenzione nel tempo. Niente hype, solo strumenti che durano.",
+        text: "Uno stack moderno e collaudato, scelto guardando a scalabilità, sicurezza e manutenzione nel tempo: preferiamo gli strumenti che durano a quelli di moda.",
       },
       faq: {
         title: "Domande frequenti",
@@ -344,32 +344,32 @@
           {
             question: "Lavorate solo su Roma?",
             answer:
-              "No. La sede e a Roma, ma lavoriamo remote-first con organizzazioni in tutta Italia, con call regolari e presenza quando serve.",
+              "No. La sede è a Roma, ma lavoriamo remote-first con organizzazioni in tutta Italia, con call regolari e presenza quando serve.",
           },
           {
-            question: "Qual e il budget minimo per un progetto?",
+            question: "Qual è il budget minimo per un progetto?",
             answer:
-              "Dipende dalla complessita. Proponiamo sempre una roadmap con priorita, per costruire valore in modo sostenibile.",
+              "Dipende dalla complessità. Proponiamo sempre una roadmap con priorità, così il progetto cresce per gradi e la spesa resta sostenibile.",
           },
           {
             question: "Chi gestisce il progetto?",
             answer:
-              "Hai un referente unico senior che coordina design, sviluppo e delivery, evitando dispersioni.",
+              "Hai un referente unico senior che coordina design, sviluppo e delivery, così non devi rincorrere più interlocutori.",
           },
           {
             question: "Quanto tempo serve per andare online?",
             answer:
-              "Spesso 6-12 settimane per un MVP, poi miglioramenti iterativi basati su feedback reali.",
+              "Spesso 6-12 settimane per un MVP, poi miglioramenti iterativi basati sul feedback di chi lo usa.",
           },
           {
             question: "Potete integrare software esistenti?",
             answer:
-              "Si, integriamo ERP, CRM e servizi terzi tramite API e automazioni su misura.",
+              "Sì, integriamo ERP, CRM e servizi terzi tramite API e automazioni su misura.",
           },
           {
             question: "Offrite assistenza dopo il rilascio?",
             answer:
-              "Si, con piani di manutenzione evolutiva, monitoraggio e supporto continuativo.",
+              "Sì, con piani di manutenzione evolutiva, monitoraggio e supporto continuativo.",
           },
         ],
       },
@@ -383,10 +383,10 @@
       hero: {
         title: "MVP per startup, senza sprechi.",
         subtitle:
-          "Un piano minimale per validare il prodotto con tempi rapidi e qualita da team senior. Ideale per fondatori che vogliono lanciare bene, non solo in fretta.",
+          "Un piano minimale per validare il prodotto in tempi rapidi e con la qualità di un team senior. Pensato per i founder che vogliono lanciare in fretta ma bene.",
       },
       perChi: {
-        title: "Per chi e pensato",
+        title: "Per chi è pensato",
         items: [
           "Startup early-stage",
           "Team non tecnico",
@@ -406,11 +406,11 @@
       },
       pianoMinimale: {
         title: "Cosa ottieni in 4-6 settimane",
-        text: "Un MVP funzionante, pronto da mostrare a investitori o primi utenti, con le funzionalita essenziali e dati di utilizzo. Niente promesse irrealistiche: solo un prodotto solido per validare l'idea.",
+        text: "Un MVP funzionante, pronto da mostrare a investitori o primi utenti, con le funzionalità essenziali e i dati di utilizzo. Non promettiamo più di questo: un prodotto solido per validare l'idea.",
       },
       pricing: {
         title: "Piano MVP",
-        text: "Range indicativo da 9k a 25k, in base a scope e complessita. Dopo una call, prepariamo una proposta chiara con tempi e priorita.",
+        text: "Range indicativo da 9k a 25k, in base a scope e complessità. Dopo una call, prepariamo una proposta chiara con tempi e priorità.",
       },
       comeLavoriamo: {
         title: "Come lavoriamo",
@@ -441,9 +441,9 @@
         title: "FAQ",
         items: [
           {
-            question: "Il codice e di mia proprieta?",
+            question: "Il codice è di mia proprietà?",
             answer:
-              "Si, il codice e tuo. Consegnamo repository, documentazione base e accessi completi.",
+              "Sì, il codice è tuo. Consegniamo repository, documentazione di base e tutti gli accessi.",
           },
           {
             question: "Quanto tempo serve per un MVP?",
@@ -453,7 +453,7 @@
           {
             question: "Supportate il post-MVP?",
             answer:
-              "Si, possiamo evolvere il prodotto con iterazioni e supporto continuativo.",
+              "Sì, possiamo evolvere il prodotto con iterazioni e supporto continuativo.",
           },
           {
             question: "Accettate equity?",
@@ -463,12 +463,12 @@
           {
             question: "Possiamo iterare durante lo sviluppo?",
             answer:
-              "Si, ma gestiamo le modifiche con una roadmap chiara per non perdere tempi e focus.",
+              "Sì, ma gestiamo le modifiche con una roadmap chiara, per non sforare i tempi e non perdere il focus.",
           },
           {
-            question: "Integrare AI e possibile?",
+            question: "È possibile integrare l'AI?",
             answer:
-              "Si, se utile alla validazione. Valutiamo l'impatto e integriamo solo dove crea valore.",
+              "Sì, se serve alla validazione. Valutiamo l'impatto e la integriamo solo dove è utile.",
           },
         ],
       },
@@ -646,7 +646,7 @@
       hero: {
         title: "AI governata da senior engineer.",
         subtitle:
-          "Usiamo AI in tutte le fasi del progetto, ma con responsabilita tecnica umana su decisioni, output e qualita. Automazione completa sul coding, governance continua su tutto il resto.",
+          "Usiamo l'AI in tutte le fasi del progetto, ma di decisioni, output e qualità risponde sempre una persona. Il coding è automatizzato per intero; su tutto il resto la governance è continua.",
       },
       items: [
         {
@@ -655,15 +655,15 @@
         },
         {
           title: "Pipeline AI e integrazioni",
-          text: "Progettiamo pipeline robuste collegate a ERP, CRM, documenti e servizi esterni, con tracciabilita end-to-end.",
+          text: "Progettiamo pipeline robuste collegate a ERP, CRM, documenti e servizi esterni, con tracciabilità end-to-end.",
         },
         {
           title: "Automazione coding supervisionata",
-          text: "Automatizziamo il coding con strumenti avanzati, mantenendo review senior su architettura, sicurezza e manutenibilita.",
+          text: "Automatizziamo il coding con strumenti avanzati; la review di architettura, sicurezza e manutenibilità resta ai senior.",
         },
         {
-          title: "Test, quality gate e osservabilita",
-          text: "Applichiamo test automatici, verifiche strutturate e monitoraggio continuo per mantenere stabilita e qualita del software.",
+          title: "Test, quality gate e osservabilità",
+          text: "Applichiamo test automatici, verifiche strutturate e monitoraggio continuo per mantenere stabilità e qualità del software.",
         },
         {
           title: "Orchestrazione AI con Nexus",
@@ -676,7 +676,7 @@
       ],
       security: {
         title: "Sicurezza e dati",
-        text: "Privacy, sicurezza e conformita vengono definite a monte. I dati restano sotto controllo con policy chiare, accessi limitati e auditabilita dei flussi.",
+        text: "Privacy, sicurezza e conformità le definiamo a monte. I dati restano sotto controllo con policy chiare, accessi limitati e flussi verificabili.",
       },
     },
     metodo: {
@@ -688,7 +688,7 @@
       hero: {
         title: "Metodo strutturato con AI sotto controllo esperto.",
         subtitle:
-          "Ogni fase riduce rischio e aumenta velocita: AI dove accelera, competenza senior dove serve controllo, qualita e responsabilita tecnica.",
+          "Ogni fase serve a ridurre il rischio e ad andare più veloci: usiamo l'AI dove accelera il lavoro e la competenza senior dove servono controllo, qualità e responsabilità tecnica.",
       },
       steps: [
         {
@@ -697,7 +697,7 @@
         },
         {
           title: "2. Strategia AI per fase",
-          text: "Definiamo dove usare AI in discovery, design, coding e test, con policy, guardrail e responsabilita operative chiare.",
+          text: "Definiamo dove usare AI in discovery, design, coding e test, con policy, guardrail e responsabilità operative chiare.",
         },
         {
           title: "3. Automazione coding con quality gate",
@@ -705,11 +705,11 @@
         },
         {
           title: "4. Verifica, hardening e rilascio",
-          text: "Test funzionali e tecnici, hardening sicurezza/performance e rilascio controllato su ambienti reali.",
+          text: "Test funzionali e tecnici, hardening di sicurezza e performance e rilascio controllato su ambienti reali.",
         },
         {
           title: "5. Miglioramento continuo su metriche",
-          text: "Monitoriamo stabilita, performance e impatto business per guidare evoluzioni progressive senza regressioni.",
+          text: "Monitoriamo stabilità, performance e impatto business per guidare evoluzioni progressive senza regressioni.",
         },
       ],
     },
@@ -717,7 +717,7 @@
       meta: {
         title: "Progetti strategici",
         description:
-          "Una selezione di progetti strategici sviluppati da Cobracco: iniziative ad alto valore tecnologico, con impatto reale e requisiti elevati.",
+          "Una selezione dei progetti strategici sviluppati da Cobracco: piattaforme e prodotti ad alto valore tecnologico, con requisiti elevati.",
       },
       hero: {
         title: "Progetti strategici",
@@ -727,7 +727,7 @@
       pillars: {
         title: "Cosa significa “strategico” per noi",
         text:
-          "Non è solo tecnologia: è continuità, impatto e responsabilità end-to-end sulle scelte.",
+          "Un progetto è strategico quando deve durare, pesa sul business e chiede responsabilità end-to-end sulle scelte tecniche.",
         items: [
           {
             title: "Robustezza e qualità",
@@ -815,7 +815,7 @@
             highlights: [
               "Assistente AI per definizione requisiti e roadmap",
               "Monitoraggio GitHub su commit, CI/CD e avanzamento",
-              "Controlli automatici su qualita e compliance del codice",
+              "Controlli automatici su qualità e compliance del codice",
               "Workflow legali e NDA integrati in piattaforma",
               "Pagamenti a tranche basati su SAL",
             ],
@@ -857,7 +857,7 @@
             {
               question: "Qual è la differenza tra Cobracco e uno sviluppatore freelance?",
               answer:
-                "Cobracco porta un team e un metodo, non una singola persona. Questo significa continuità quando qualcuno non è disponibile, revisione del codice fatta da chi non lo ha scritto, quality gate automatici prima di ogni integrazione e responsabilità sull'architettura oltre che sulla singola funzionalità. Cobracco offre comunque figure freelance senior dedicate quando il cliente cerca quel tipo di collaborazione.",
+                "Cobracco porta un team e un metodo, non una singola persona: continuità quando qualcuno non è disponibile, revisione del codice fatta da chi non lo ha scritto, quality gate automatici prima di ogni integrazione e responsabilità sull'architettura oltre che sulla singola funzionalità. Cobracco offre comunque figure freelance senior dedicate quando il cliente cerca quel tipo di collaborazione.",
             },
           ],
         },
@@ -882,7 +882,7 @@
             {
               question: "Come viene controllata la qualità del codice scritto con l'AI?",
               answer:
-                "Ogni modifica deve superare un quality gate automatico prima di entrare nel ramo principale: compilazione, analisi statica, linting, test automatici sui componenti impattati e verifiche di sicurezza. Il gate è vincolante, non consultivo: una modifica che lo rompe non viene integrata. Sopra ai controlli automatici resta la revisione di uno sviluppatore senior sulle scelte di architettura.",
+                "Ogni modifica deve superare un quality gate automatico prima di entrare nel ramo principale: compilazione, analisi statica, linting, test automatici sui componenti impattati e verifiche di sicurezza. Il gate è vincolante: una modifica che non lo supera non viene integrata. Sopra ai controlli automatici resta la revisione di uno sviluppatore senior sulle scelte di architettura.",
             },
           ],
         },
@@ -922,7 +922,7 @@
             {
               question: "Si può modernizzare un gestionale legacy senza fermare l'operatività?",
               answer:
-                "Sì, ed è il percorso che Cobracco adotta di norma. Il sistema esistente resta in funzione mentre le parti vengono sostituite per gradi: prima si isolano i confini del vecchio applicativo, poi si spostano i flussi uno alla volta verso i nuovi componenti, mantenendo le due versioni allineate finché la migrazione non è completa. Nessuna interruzione del servizio e nessun blocco di mesi.",
+                "Sì, ed è il percorso che Cobracco adotta di norma. Il sistema esistente resta in funzione mentre le parti vengono sostituite per gradi: prima si isolano i confini del vecchio applicativo, poi si spostano i flussi uno alla volta verso i nuovi componenti, mantenendo le due versioni allineate finché la migrazione non è completa. Il servizio non si interrompe e non servono mesi di blocco.",
             },
             {
               question: "Come si inizia un progetto con Cobracco?",
@@ -943,12 +943,12 @@
       meta: {
         title: "Chi siamo",
         description:
-          "Cobracco e una software house di Roma con team senior full-stack e operativita in tutta Italia.",
+          "Cobracco è una software house di Roma con team senior full-stack e operatività in tutta Italia.",
       },
       hero: {
-        title: "Un team senior per sistemi ad alta responsabilita.",
+        title: "Un team senior per sistemi ad alta responsabilità.",
         subtitle:
-          "Operiamo con metodo strutturato: progetti su misura, standard elevati e responsabilita diretta su ogni consegna.",
+          "Lavoriamo con un metodo strutturato su progetti su misura, con standard elevati, e rispondiamo direttamente di ogni consegna.",
       },
       values: [
         {
@@ -956,17 +956,17 @@
           text: "Comunicazione chiara su costi, tempi e scelte tecniche.",
         },
         {
-          title: "Qualita",
+          title: "Qualità",
           text: "Codice solido, testato e pensato per durare nel tempo.",
         },
         {
-          title: "Responsabilita",
-          text: "Ci prendiamo carico del risultato finale, non solo delle task.",
+          title: "Responsabilità",
+          text: "Rispondiamo del risultato finale, oltre che dei singoli task.",
         },
       ],
       location: {
         title: "Roma e tutta Italia",
-        text: "La sede e a Roma, ma lavoriamo remote-first con medie e grandi imprese su tutto il territorio nazionale, con governance condivisa e presenza quando serve.",
+        text: "La sede è a Roma, ma lavoriamo remote-first con medie e grandi imprese su tutto il territorio nazionale, con governance condivisa e presenza quando serve.",
       },
     },
     contatti: {
@@ -978,11 +978,11 @@
       hero: {
         title: "Parliamo del tuo progetto.",
         subtitle:
-          "Raccontaci esigenze e obiettivi: rispondiamo con tempi, modalita e una proposta chiara.",
+          "Raccontaci esigenze e obiettivi: rispondiamo con tempi, modalità e una proposta chiara.",
       },
       info: {
         title: "Dove siamo",
-        text: "Roma, con operativita in tutta Italia e un approccio remote-first.",
+        text: "Roma, con operatività in tutta Italia e un approccio remote-first.",
       },
       form: {
         title: "Inviaci una richiesta",
@@ -1000,22 +1000,22 @@
       hero: {
         title: "Lavora con noi",
         subtitle:
-          "Cerchiamo persone di altissimo livello: autonomia, responsabilita e standard elevati. Se vuoi giocare una partita difficile, e il posto giusto.",
+          "Cerchiamo persone di altissimo livello: autonomia, responsabilità e standard elevati. Se vuoi giocare una partita difficile, è il posto giusto.",
         text:
           "Costruiamo software critico per medie e grandi imprese. Lavoriamo con chi porta esperienza reale, disciplina operativa e visione tecnica e di prodotto.",
         points: [
-          "Seniorita reale, non solo anni di lavoro.",
-          "Capacita di decisione tecnica e ownership end-to-end.",
+          "Seniority vera, che non si misura solo in anni di lavoro.",
+          "Capacità di decisione tecnica e ownership end-to-end.",
           "Comunicazione chiara con team e stakeholder.",
         ],
         highlight: {
           title: "Profilo alto, impatto reale",
           text:
-            "Non cerchiamo un esecutore. Cerchiamo chi alza il livello del team, del codice e dei risultati.",
+            "Cerchiamo chi alza il livello del team, del codice e dei risultati, e non si limita a eseguire.",
           items: [
             "Architetture complesse e sistemi integrati",
-            "Qualita del codice, test e performance",
-            "Responsabilita diretta sui risultati",
+            "Qualità del codice, test e performance",
+            "Responsabilità diretta sui risultati",
           ],
         },
       },
@@ -1029,15 +1029,15 @@
           },
           {
             title: "Product mindset",
-            text: "Capisci il business, trasformi esigenze in soluzioni chiare e misurabili.",
+            text: "Capisci il business e trasformi le esigenze in soluzioni chiare e misurabili.",
           },
           {
-            title: "Qualita e disciplina",
+            title: "Qualità e disciplina",
             text: "Test, review, documentazione essenziale e attenzione alle performance.",
           },
           {
             title: "Comunicazione efficace",
-            text: "Parli chiaro, riduci ambiguita, gestisci le aspettative con maturita.",
+            text: "Parli chiaro, riduci le ambiguità e gestisci le aspettative con maturità.",
           },
         ],
       },
@@ -1050,15 +1050,15 @@
           },
           {
             title: "Tech Lead / Solution Architect",
-            text: "Definisci architetture, roadmap tecniche e standard di qualita.",
+            text: "Definisci architetture, roadmap tecniche e standard di qualità.",
           },
           {
             title: "Product & UX Specialist",
-            text: "Progetti flussi e interfacce con rigore e sensibilita al business.",
+            text: "Progetti flussi e interfacce con rigore e sensibilità al business.",
           },
           {
             title: "AI / Data Engineer",
-            text: "Porti l'AI dove crea valore reale, con metriche e governance chiare.",
+            text: "Porti l'AI dove serve davvero, con metriche e governance chiare.",
           },
         ],
       },
@@ -1071,7 +1071,7 @@
           },
           {
             title: "2. Challenge pratica mirata",
-            text: "Un esercizio breve, orientato a decisioni e qualita.",
+            text: "Un esercizio breve, orientato a decisioni e qualità.",
           },
           {
             title: "3. Review tecnica",
@@ -1079,7 +1079,7 @@
           },
           {
             title: "4. Allineamento finale",
-            text: "Obiettivi, modalita e aspettative chiare da entrambe le parti.",
+            text: "Obiettivi, modalità e aspettative chiare da entrambe le parti.",
           },
         ],
       },
@@ -1088,12 +1088,12 @@
         title: "Cosa offriamo",
         items: [
           {
-            title: "Progetti ad alta complessita",
+            title: "Progetti ad alta complessità",
             text: "Sistemi integrati, processi critici, clienti con obiettivi seri.",
           },
           {
             title: "Autonomia e ownership",
-            text: "Le decisioni tecniche contano, e chi decide si prende la responsabilita.",
+            text: "Le decisioni tecniche contano, e chi decide si prende la responsabilità.",
           },
           {
             title: "Team senior e selettivo",
@@ -1101,20 +1101,20 @@
           },
           {
             title: "Remote-first con ritmi sostenibili",
-            text: "Focus, profondita, poche riunioni e lavoro ben pianificato.",
+            text: "Focus, profondità, poche riunioni e lavoro ben pianificato.",
           },
         ],
       },
       form: {
         title: "Invia la tua candidatura",
         helper:
-          "Raccontaci i progetti piu complessi che hai guidato, responsabilita e risultati. Puoi allegare il CV (PDF/DOC). Rispondiamo entro 1-2 giorni lavorativi.",
+          "Raccontaci i progetti più complessi che hai guidato, responsabilità e risultati. Puoi allegare il CV (PDF/DOC). Rispondiamo entro 1-2 giorni lavorativi.",
         note:
           "Valutiamo solo profili senior con forte autonomia e senso di ownership.",
       },
       callToAction: {
         title: "Se ti riconosci, scrivici",
-        text: "Raccontaci i tuoi progetti piu complessi e il tuo livello di responsabilita. Valutiamo solo profili davvero senior.",
+        text: "Raccontaci i tuoi progetti più complessi e il tuo livello di responsabilità. Valutiamo solo profili davvero senior.",
         buttonLabel: "Candidati ora",
         buttonHref: "/contatti",
       },
