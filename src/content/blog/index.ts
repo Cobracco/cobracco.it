@@ -4,6 +4,7 @@ import path from "node:path";
 export type BlogBodyBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
+  | { type: "code"; code: string; language?: string }
   | { type: "cta"; text: string; href: string; label: string };
 
 export type BlogPost = {
@@ -388,7 +389,7 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Per Cobracco un MVP valido è un prodotto minimo ma strutturato: abbastanza semplice per validare rapidamente, abbastanza chiaro da non vincolare la crescita futura.",
+        text: "Per Cobracco un MVP valido è un prodotto minimo ma strutturato: abbastanza semplice per validare rapidamente, abbastanza chiaro da non vincolare la crescita futura. È l'impostazione del nostro [piano MVP per startup](/mvp-startup); quando il dominio cresce e la logica di business deve durare, i confini si irrigidiscono come nell'[esempio di Clean Architecture in .NET](/blog/clean-architecture-dotnet-example).",
       },
     ],
   },
@@ -396,38 +397,101 @@ const seedPosts: BlogPost[] = [
     slug: "clean-architecture-dotnet-example",
     title: "Clean Architecture in practice: a concrete .NET example",
     description:
-      "Un esempio concreto di Clean Architecture in .NET per rendere confini e responsabilità davvero verificabili.",
+      "Clean Architecture in .NET 9 su un esempio che si legge tutto: tre progetti, due interfacce, dipendenze verificate dal compilatore e i limiti dichiarati.",
     date: "2026-01-28",
-    readingTime: "6 min",
-    keywords: ["Clean Architecture", ".NET", "architettura", "DDD"],
+    updated: "2026-12-16",
+    readingTime: "8 min",
+    keywords: ["Clean Architecture", ".NET", "architettura", "ports and adapters", "Minimal API", "DDD"],
     body: [
       {
         type: "paragraph",
-        text: "Clean Architecture è spesso raccontata in modo teorico: diagrammi perfetti e poco codice. Questo esempio mostra come rendere i confini espliciti, senza trasformare il progetto in un esercizio accademico.",
+        text: "Di Clean Architecture si parla quasi sempre per diagrammi: cerchi concentrici perfetti e poco codice. Abbiamo pubblicato un repository piccolo, `cobracco-architecture-example`, per mostrare la stessa idea su un caso che si legge per intero in pochi minuti: un'API di note in .NET 9 con due endpoint, `GET /api/notes` e `POST /api/notes`, e un frontend React che la usa.",
       },
       {
         type: "paragraph",
-        text: "### Il problema: teoria senza confini reali",
+        text: "### Tre progetti e una regola sulle dipendenze",
       },
       {
         type: "paragraph",
-        text: "Quando tutto compila ma le dipendenze sono ambigue, il team perde tempo a discutere dove mettere le cose. Qui le regole sono verificabili e il codice le rispetta.",
+        text: "Il backend è diviso in tre progetti. `Cobracco.ArchExample.Core` contiene il dominio e i casi d'uso, `Cobracco.ArchExample.Infrastructure` le implementazioni sostituibili, `Cobracco.ArchExample.Api` il livello HTTP e il punto in cui tutto viene composto.",
       },
       {
         type: "paragraph",
-        text: "### Confini pratici: layer, ports/adapters, use case",
+        text: "La regola è che le dipendenze puntano verso l'interno, e a farla rispettare è il compilatore. Il progetto Core non ha nessun `ProjectReference`; Infrastructure ne ha uno solo, verso Core. Chi prova a usare da Core una classe di Infrastructure ottiene un errore di compilazione, e la discussione su dove mettere le cose si chiude lì.",
       },
       {
         type: "paragraph",
-        text: "L'esempio separa chiaramente i layer, usa porte e adattatori per isolare infrastruttura e framework, e modella i use case come punti di ingresso. Il risultato è una dipendenza unidirezionale comprensibile al primo sguardo.",
+        text: "### Il dominio: una regola e un orologio",
+      },
+      {
+        type: "code",
+        language: "csharp",
+        code: "public sealed record Note(Guid Id, string Title, string Content, DateTime CreatedAt)\n{\n    public static Note Create(string title, string content, IClock clock)\n    {\n        if (string.IsNullOrWhiteSpace(title))\n        {\n            throw new ArgumentException(\"Title is required.\", nameof(title));\n        }\n\n        var now = clock.UtcNow;\n        return new Note(Guid.NewGuid(), title.Trim(), content?.Trim() ?? string.Empty, now);\n    }\n}",
       },
       {
         type: "paragraph",
-        text: "### Chiarezza > astuzia",
+        text: "L'unica regola di business dell'esempio è che una nota deve avere un titolo, e vive qui. La data di creazione arriva da `IClock`, un'interfaccia con la sola proprietà `UtcNow`, invece che da `DateTime.UtcNow`. Sembra un eccesso di zelo finché non si scrive il primo test.",
       },
       {
         type: "paragraph",
-        text: "L'obiettivo non è introdurre più astrazioni possibili, ma rendere leggibile il flusso delle decisioni. Se una regola non è evidente nel codice, non è un vantaggio architetturale.",
+        text: "### Il caso d'uso e la sua porta",
+      },
+      {
+        type: "code",
+        language: "csharp",
+        code: "public interface INoteRepository\n{\n    Task<IReadOnlyList<Note>> ListAsync(CancellationToken cancellationToken = default);\n    Task<Note?> GetAsync(Guid id, CancellationToken cancellationToken = default);\n    Task AddAsync(Note note, CancellationToken cancellationToken = default);\n}\n\npublic sealed class CreateNote\n{\n    private readonly INoteRepository _repository;\n    private readonly IClock _clock;\n\n    public CreateNote(INoteRepository repository, IClock clock)\n    {\n        _repository = repository;\n        _clock = clock;\n    }\n\n    public async Task<Note> ExecuteAsync(string title, string content, CancellationToken cancellationToken = default)\n    {\n        var note = Note.Create(title, content, _clock);\n        await _repository.AddAsync(note, cancellationToken);\n        return note;\n    }\n}",
+      },
+      {
+        type: "paragraph",
+        text: "`CreateNote` ha un solo metodo pubblico e non conosce HTTP, JSON o database: riceve due stringhe, crea la nota e la passa a `INoteRepository`. L'interfaccia è dichiarata nel progetto Core, accanto al caso d'uso, perché è il caso d'uso a dire di che cosa ha bisogno.",
+      },
+      {
+        type: "paragraph",
+        text: "L'implementazione sta in Infrastructure ed è volutamente banale: `InMemoryNoteRepository` tiene le note in una lista protetta da un `lock`. Per passare a un database basta scrivere un'altra classe che implementa la stessa interfaccia e cambiare una riga di registrazione. In tutto il progetto le interfacce sono due, `INoteRepository` e `IClock`: ogni astrazione in più andrebbe giustificata allo stesso modo.",
+      },
+      {
+        type: "paragraph",
+        text: "### L'API come punto di composizione",
+      },
+      {
+        type: "code",
+        language: "csharp",
+        code: "builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();\nbuilder.Services.AddSingleton<IClock, SystemClock>();\nbuilder.Services.AddScoped<CreateNote>();\nbuilder.Services.AddScoped<ListNotes>();",
+      },
+      {
+        type: "paragraph",
+        text: "`Program.cs` è l'unico file che conosce tutti e tre i progetti. Registra le implementazioni, espone i due endpoint con Minimal API e traduce le note in `NoteResponse`, così il formato JSON può cambiare senza toccare il dominio.",
+      },
+      {
+        type: "paragraph",
+        text: "Il controllo sul titolo vuoto compare due volte: l'endpoint risponde 400 prima di chiamare il caso d'uso, e `Note.Create` lancia comunque l'eccezione. I due controlli fanno lavori diversi. Quello nell'endpoint dà al client una risposta leggibile; quello nel dominio impedisce che una nota senza titolo esista anche se domani la richiesta arriva da una coda o da un job invece che da HTTP.",
+      },
+      {
+        type: "paragraph",
+        text: "### Che cosa si guadagna: test senza web server",
+      },
+      {
+        type: "code",
+        language: "csharp",
+        code: "[Fact]\npublic void Create_Sets_CreatedAt_From_Clock()\n{\n    var expected = new DateTime(2025, 2, 2, 12, 30, 0, DateTimeKind.Utc);\n    var clock = new FakeClock(expected);\n\n    var note = Note.Create(\"Title\", \"Content\", clock);\n\n    Assert.Equal(expected, note.CreatedAt);\n}\n\nprivate sealed class FakeClock : IClock\n{\n    public FakeClock(DateTime utcNow)\n    {\n        UtcNow = utcNow;\n    }\n\n    public DateTime UtcNow { get; }\n}",
+      },
+      {
+        type: "paragraph",
+        text: "I test del dominio non avviano l'applicazione e non usano librerie di mocking. Il finto orologio sta in poche righe e permette di verificare che `CreatedAt` sia esattamente l'istante atteso.",
+      },
+      {
+        type: "paragraph",
+        text: "### I limiti dell'esempio",
+      },
+      {
+        type: "list",
+        items: [
+          "Dominio e casi d'uso stanno nello stesso progetto Core, in due cartelle: il compilatore non impedisce al dominio di usare un caso d'uso. È un compromesso per restare a tre progetti.",
+          "L'API referenzia Infrastructure perché deve registrare le implementazioni. Niente impedisce a un endpoint di usare `InMemoryNoteRepository` direttamente: qui serve la review.",
+          "La persistenza è in memoria e le note spariscono al riavvio.",
+          "La porta espone anche `GetAsync`, che nessun endpoint usa ancora.",
+          "I test coprono solo il dominio.",
+        ],
       },
       {
         type: "paragraph",
@@ -435,15 +499,21 @@ const seedPosts: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Questo approccio funziona per domini con logica centrale e team che devono evolvere la base nel tempo. È sovradimensionato per prototipi usa-e-getta o micro-servizi banali.",
+        text: "Questo approccio funziona per domini con logica centrale e team che devono far evolvere la base nel tempo. È sovradimensionato per prototipi usa-e-getta o micro-servizi banali, e anche per un'API di note tre progetti sono troppi: l'esempio serve a far vedere la struttura su qualcosa di abbastanza piccolo da leggere tutto.",
+      },
+      {
+        type: "paragraph",
+        text: "È il modo in cui impostiamo i progetti di [sviluppo software su misura](/sviluppo-software) quando la logica di business deve durare più del framework. Per un MVP è spesso più adatta la struttura a vertical slice descritta in [come costruire un MVP senza chiudersi in un angolo](/blog/mvp-vertical-slice-example).",
       },
       {
         type: "paragraph",
         text: "Repository: https://github.com/Cobracco/cobracco-architecture-example",
       },
       {
-        type: "paragraph",
-        text: "Il progetto è un riferimento didattico: un esempio concreto di separazione delle responsabilità in .NET.",
+        type: "cta",
+        text: "Hai un sistema in cui non è più chiaro dove vive la logica di business?",
+        href: "/contatti",
+        label: "Parla con noi",
       },
     ],
   },

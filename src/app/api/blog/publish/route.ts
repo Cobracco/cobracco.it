@@ -5,6 +5,7 @@ import path from "node:path";
 type BlogBodyBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
+  | { type: "code"; code: string; language?: string }
   | { type: "cta"; text: string; href: string; label: string };
 
 type BlogPostInput = {
@@ -64,6 +65,10 @@ function validateInput(input: BlogPostInput) {
 
     if (block.type === "list" && (!Array.isArray(block.items) || block.items.length === 0)) {
       return "I blocchi list richiedono items.";
+    }
+
+    if (block.type === "code" && !block.code) {
+      return "I blocchi code richiedono code.";
     }
 
     if (block.type === "cta" && (!block.text || !block.href || !block.label)) {
