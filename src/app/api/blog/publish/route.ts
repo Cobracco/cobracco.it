@@ -122,7 +122,7 @@ export async function POST(request: Request) {
   const posts = await readPosts();
 
   if (posts.some((post) => post.slug === slug)) {
-    return NextResponse.json({ error: "Slug gia esistente." }, { status: 409 });
+    return NextResponse.json({ error: "Slug già esistente." }, { status: 409 });
   }
 
   const newPost = {
