@@ -29,11 +29,11 @@ export const metadata: Metadata = {
 const valuePoints = [
   {
     title: "Affiancamento rapido su codice esistente",
-    text: "Entriamo su repository gia avviati e riduciamo il tempo perso in handover, fissando subito priorita tecniche chiare.",
+    text: "Entriamo su repository già avviati e riduciamo il tempo perso in handover, fissando subito priorità tecniche chiare.",
   },
   {
     title: "Focus su moduli critici",
-    text: "API, autenticazione, flussi business, performance e rilascio: interveniamo dove l'impatto e misurabile in tempi brevi.",
+    text: "API, autenticazione, flussi business, performance e rilascio: interveniamo dove l'impatto è misurabile in tempi brevi.",
   },
   {
     title: "Metodo da team, non da esecutore isolato",
@@ -44,7 +44,7 @@ const valuePoints = [
 const fitCases = [
   "Startup che devono chiudere un MVP in tempi rapidi senza compromettere la base tecnica.",
   "Medie e grandi imprese con software interno da evolvere, integrare o stabilizzare.",
-  "Team tecnici che cercano un freelance senior full-stack su una fase ad alta complessita.",
+  "Team tecnici che cercano un freelance senior full-stack su una fase ad alta complessità.",
   "Responsabili prodotto o IT che vogliono un referente unico per decisioni tecniche e roadmap.",
 ];
 
@@ -52,20 +52,20 @@ const faqItems = [
   {
     question: "Lavorate come freelance singolo o come team?",
     answer:
-      "Lavoriamo con assetto flessibile: referente tecnico unico e, quando serve, supporto del team Cobracco su design, sviluppo e delivery.",
+      "L'assetto è flessibile: un referente tecnico unico e, quando serve, il supporto del team Cobracco su design, sviluppo e delivery.",
   },
   {
-    question: "Possiamo partire da un progetto gia avviato?",
+    question: "Possiamo partire da un progetto già avviato?",
     answer:
-      "Si. Facciamo audit rapido del codice, definiamo rischi e priorita, poi impostiamo una roadmap con rilasci incrementali.",
+      "Sì. Facciamo un audit rapido del codice, definiamo rischi e priorità, poi impostiamo una roadmap con rilasci incrementali.",
   },
   {
     question: "Supportate sia startup sia medie e grandi imprese?",
     answer:
-      "Si. Per startup lavoriamo su MVP e validazione; per medie e grandi imprese su software su misura, integrazioni API e manutenzione evolutiva.",
+      "Sì. Per startup lavoriamo su MVP e validazione; per medie e grandi imprese su software su misura, integrazioni API e manutenzione evolutiva.",
   },
   {
-    question: "Qual e il modello di collaborazione?",
+    question: "Qual è il modello di collaborazione?",
     answer:
       "A progetto o per sprint continuativi, con obiettivi, deliverable e metriche condivise fin dall'inizio.",
   },
@@ -113,7 +113,7 @@ export default function FreelanceSviluppatoreSoftwarePage() {
       <Container>
         <Section
           title="Sviluppatore software freelance per startup e medie e grandi imprese"
-          description="Quando serve accelerare lo sviluppo software senza perdere qualita: supporto senior full-stack, operativo su tutta Italia."
+          description="Quando serve accelerare lo sviluppo software senza perdere qualità: supporto senior full-stack, operativo su tutta Italia."
         >
           <div className="grid gap-6 md:grid-cols-3">
             {valuePoints.map((item) => (
@@ -124,7 +124,7 @@ export default function FreelanceSviluppatoreSoftwarePage() {
 
         <Section
           title="Quando scegliere un partner freelance software"
-          description="Questa soluzione e utile se devi consegnare in fretta, ridurre rischio tecnico o aumentare la capacita del team interno."
+          description="È la soluzione giusta se devi consegnare in fretta, ridurre il rischio tecnico o aumentare la capacità del team interno."
         >
           <Card title="Casi tipici">
             <ul className="mt-3 space-y-2 text-sm text-[var(--color-ink-soft)]">
@@ -142,7 +142,7 @@ export default function FreelanceSviluppatoreSoftwarePage() {
           <div className="grid gap-4 md:grid-cols-3">
             <Card
               title="Sviluppo software su misura"
-              text="Per progetti completi chiavi in mano con roadmap e manutenzione evolutiva."
+              text="Per progetti completi chiavi in mano, con roadmap e manutenzione evolutiva."
             >
               <Link href="/sviluppo-software" className="mt-4 inline-block text-sm font-semibold text-[var(--color-accent)]">
                 Scopri sviluppo software

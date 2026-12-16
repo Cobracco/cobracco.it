@@ -189,7 +189,7 @@ export default function CandidaturaForm() {
       </div>
       <div className="space-y-2">
         <label className="text-sm font-medium" htmlFor="availability">
-          Disponibilita (opzionale)
+          Disponibilità (opzionale)
         </label>
         <input
           id="availability"
@@ -237,7 +237,7 @@ export default function CandidaturaForm() {
           onChange={handleChange}
           rows={6}
           className="w-full resize-none rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-          placeholder="Progetti complessi che hai guidato, responsabilita, stack principali, risultati ottenuti."
+          placeholder="Progetti complessi che hai guidato, responsabilità, stack principali, risultati ottenuti."
         />
       </div>
       <div className="space-y-2">
