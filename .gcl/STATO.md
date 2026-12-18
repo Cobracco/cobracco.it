@@ -145,8 +145,12 @@ Due strade, e la prima è quella giusta:
    (559+95 prove verdi, quattro rilievi minori; le rotture non sono misurate), **mai applicato**.
 2. **Toccare `gcl-servizi` a mano**, da amministratore, con la stessa forma di `metti_indirizzi`:
 
-        k -n cobracco-it patch secret gcl-servizi --type merge \
+        gcl k -n cobracco-it patch secret gcl-servizi --type merge \
           -p '{"stringData":{"SMTP_HOST":"smtp.gmail.com","SMTP_PORT":"465"}}'
+
+   Si scrive **`gcl k`**, non `k`: nel sorgente `k` è una funzione interna (`bin/gcl:150`,
+   `su_vm ... sudo k3s kubectl`), esposta all'esterno dal sottocomando `k` (riga 1412). Copiando
+   la riga del sorgente si ottiene «k: comando non trovato».
 
    **Attenzione**: un `gcl progetto crea cobracco-it` rifatto riporterebbe l'indirizzo a Mailpit,
    perché `metti_indirizzi` viene richiamato lì. È la stessa trappola delle quote, che vanno
