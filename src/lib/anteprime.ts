@@ -40,7 +40,19 @@ export const openGraphBase = {
   images: [ogImage],
 };
 
+// Qui NON si mette `images`, e vale la stessa ragione di `openGraphSenzaImmagine`, su un altro
+// campo. Il logo scritto qui arrivava a TUTTE le pagine, comprese le undici che generano
+// un'immagine propria: i dieci articoli e /progetti-strategici dichiaravano `og:image` con la
+// loro immagine e `twitter:image` con il logo, così su X — che preferisce il proprio tag —
+// mostravano il logo, mentre su Facebook e LinkedIn l'immagine giusta. Misurato il 18/12/2026
+// su 11 pagine. È il pezzo che la riparazione del blog (PR #10) aveva lasciato indietro: aveva
+// sistemato la metà `openGraph` e non questa.
+//
+// Senza `images` il tag non sparisce: **Next.js riempie `twitter:image` con `og:image`**
+// quando non gli si dice altro (misurato il 18/12/2026 su 30 pagine: le 11 con immagine
+// generata ora dichiarano la propria anche a X, le altre 19 il logo, e `twitter:image` resta
+// presente su 30 pagine su 30). Quindi non ci si appoggia nemmeno al ripiego di X, che pure
+// esiste ed è documentato. L'unico tag senza sostituto Open Graph è `card`, e infatti resta.
 export const twitterBase = {
   card: "summary_large_image" as const,
-  images: [OG_IMAGE_URL],
 };
