@@ -184,6 +184,70 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, terzo rilascio — `rilascio-ba020b8` (revisione `web-00041`)
+
+Corregge i **titoli doppi** delle due informative. In produzione uscivano
+`Gestione cookie | Cobracco | Cobracco` e `Trattamento dei dati | Cobracco | Cobracco`: il
+modello `template: "%s | Cobracco"` di `src/app/layout.tsx` aggiunge il suffisso a ogni pagina, e
+queste due lo scrivevano anche nel proprio `title`. Erano le uniche due del sito a farlo, e sono
+quelle su cui atterra chi verifica i dati del titolare.
+
+| | prima | dopo |
+|---|---|---|
+| immagine | `sito:rilascio-252e229` | **`sito:rilascio-ba020b8`** |
+| revisione | `web-00040` | **`web-00041`**, pronta, 0 riavvii |
+| commit | `252e229` | **`b64042c`**, fuso in `main` con `ba020b8` (PR #7) |
+
+Rilasciato **da `main` dopo la fusione**: l'albero del commit di fusione `ba020b8` è identico a
+quello di `b64042c` provato prima (`8157579` in entrambi, con `git rev-parse <commit>^{tree}`).
+
+    git archive ba020b8 | tar -x -C <cartella vuota>
+    docker build --build-arg NEXT_PUBLIC_GA_ID=G-G3QT8YJTBB -t 192.168.0.8:5000/cobracco-it/sito:rilascio-ba020b8 <cartella>
+    gcl spingi cobracco-it 192.168.0.8:5000/cobracco-it/sito:rilascio-ba020b8
+    gcl rilascia cobracco-it --da <cartella> --immagine 192.168.0.8:5000/cobracco-it/sito:rilascio-ba020b8
+
+**Attenzione a `--immagine`**: `gcl rilascia` costruisce e spinge **solo se non riceve né
+`--immagine` né `--etichetta`** (nel corpo di `rilascia`, in `bin/gcl`). Siccome qui l'immagine si
+chiama `sito` e la cartella `coBRAcco.it`, il nome automatico sarebbe `cobracco-it/cobracco.it`:
+serve `--immagine`, e quindi **la costruzione e la spinta vanno fatte prima, a mano**. Un
+`gcl rilascia --immagine` senza aver spinto applica manifesti che puntano a un'immagine assente.
+
+**Verificato.** Immagine provata in locale prima di spingerla (titoli giusti, P.IVA presente,
+GA `G-G3QT8YJTBB`). Registro: 200 sul manifesto nuovo e su `rilascio-252e229`. Cluster: `ksvc web`
+pronto su `web-00041` con l'immagine nuova, pod 2/2 Running, 0 riavvii, log d'avvio puliti
+(`Ready in 0ms`, zero righe di errore su 200). Dall'esterno, **quattro verifiche indipendenti,
+tutte verdi, nessun rilievo grave**:
+
+- **titoli**: 16 pagine su 16 a 200; nessun titolo contiene «Cobracco» due volte; le due corrette
+  finiscono con un solo `| Cobracco`; la home resta `Cobracco` senza suffisso;
+- **dati legali**: «Costantino Brachini», P.IVA e indirizzo presenti su 10 pagine su 10, in testo
+  contiguo (zero commenti `<!-- -->` dentro la dicitura); titolare corretto nelle due informative;
+  zero forme societarie inesistenti;
+- **disponibilità**: 36 richieste su 36 con 200 su 18 indirizzi; `cobracco.it` → 308 su www;
+  sitemap XML valida con 30 `<url>`; robots cita la sitemap; TLS Let's Encrypt fino al 15/03/2027;
+  `/questa-non-esiste-123` → 404;
+- **dati strutturati**: 16 blocchi JSON-LD su 16 sintatticamente validi; `legalName`, `vatID` e
+  indirizzo completo nell'organizzazione; GA `G-G3QT8YJTBB` ovunque, nessun `G-EMULATORE000`,
+  `G-PROVA00000`, `AW-` o `UA-`; `brachini.com` zero occorrenze.
+
+**Rilievi minori, nessuno introdotto da questo rilascio** (restano aperti):
+
+- `og:title` e `twitter:title` valgono `Cobracco` su quasi tutte le pagine: vengono dal valore
+  unico in `src/app/layout.tsx:58`, che le pagine non sovrascrivono (lo fanno solo la home,
+  `/freelance-sviluppatore-software` e le due pagine dinamiche). Le anteprime dei link sui social
+  mostrano quindi sempre lo stesso titolo — e conta, visto che l'account Meta è quello del sito;
+- il 308 da `cobracco.it` punta a `https://www.cobracco.it` senza barra finale (i browser lo
+  normalizzano);
+- i segnaposto dei moduli `email@azienda.it` su `/contatti` e `nome@dominio.it` su
+  `/lavora-con-noi`;
+- l'avviso di `gcl rilascia` su `requests.cpu` mancante in `gcl/servizio.yaml`, che c'era già.
+
+**Per tornare indietro**: `rilascio-252e229` è nel registro (manifesto 200). Da una cartella pulita
+estratta da `252e229`:
+`gcl rilascia cobracco-it --da <cartella> --immagine 192.168.0.8:5000/cobracco-it/sito:rilascio-252e229`.
+
+**Questo rilascio non tocca la posta.** `SMTP_HOST` è ancora Mailpit: vedi la sezione sopra.
+
 ## 18/12/2026, secondo rilascio — `rilascio-252e229` (revisione `web-00040`)
 
 Un solo indirizzo email su tutto il sito. Dopo il rilascio dei dati legali le informative
