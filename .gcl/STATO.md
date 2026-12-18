@@ -220,6 +220,61 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, settimo rilascio — `rilascio-0e08eed` (revisione `web-00045`)
+
+Toglie `url` dal blocco `openGraph` del **layout**. Dichiarato lì valeva per tutte le pagine
+figlie: **quattordici pagine su diciotto** annunciavano ai social di essere la home, in
+contraddizione col loro `canonical`, che è sempre stato giusto. Chi condivideva `/servizi`
+faceva crescere il contatore della home.
+
+Non è stato riscritto pagina per pagina, ed è una scelta: la documentazione di Facebook dice
+che **in assenza di `og:url` il crawler prende come canonico l'indirizzo che ha scaricato**,
+cioè quello giusto. Un valore assente è corretto, uno sbagliato no. Scriverlo su quattordici
+pagine avrebbe richiesto di aggiungere a ciascuna un blocco `openGraph` completo, che
+*sostituisce* quello del layout: la forma di modifica che oggi ha già cancellato le immagini di
+dieci articoli. PR #11, commit provato `941698a`, fuso con `0e08eed`.
+
+### Verifica: fotografia prima/dopo, 30 pagine × 12 campi
+
+Il metodo nuovo, nato dalla regressione di stamattina: **fotografare la produzione prima del
+rilascio e confrontarla campo per campo dopo**, invece di controllare che i campi ci siano.
+
+- **14 pagine** perdono l'`og:url` sbagliato;
+- **16** lo conservano, e in 16 casi su 16 **coincide col `canonical`**;
+- **cambiamenti inattesi: ZERO**, su 30 pagine e 12 campi ciascuna. Non si sono mossi
+  `og:image`, `og:title`, `og:description`, `twitter:*`, `canonical`, `<title>`, la P.IVA né il
+  numero di blocchi JSON-LD;
+- cluster: `web-00045` serve `rilascio-0e08eed`, pod 2/2, **0 righe di errore**;
+- le revisioni `web-00042`…`web-00044` restano in piedi per tornare indietro.
+
+Una verifica avversariale a 5 agenti (4 lenti + un critico incaricato di ricontrollarle) ha
+confermato il rilascio **sano**, e ha rimisurato i valori invece della presenza: 30 pagine su 30
+con P.IVA e dicitura in testo HTML vero, JSON-LD valido ovunque con `legalName`, `vatID` e
+`address`, zero ragioni sociali sbagliate, zero titoli doppi, zero titoli o descrizioni
+duplicati fra pagine, 37 link interni tutti a 200.
+
+### Quello che la verifica avversariale ha trovato, e che non c'entra con questo rilascio
+
+Il critico ha rilevato giustamente che **nessuna lente poteva vedere il cluster**, quindi per
+loro «gira web-00045» non era provato: lo si misura con `gcl kp cobracco-it get ksvc`, ed è
+stato fatto a parte.
+
+Difetti reali **preesistenti**, nessuno causato da questo rilascio:
+
+| cosa | dove | di chi è |
+|---|---|---|
+| `twitter:image` = logo invece dell'immagine generata | 10 articoli + `/progetti-strategici` | **introdotto oggi dalla PR #9**, la #10 ha riparato solo la metà `openGraph` |
+| `/api/contact` risponde **500** a un corpo vuoto o non JSON, invece di un 4xx | API | preesistente |
+| `telephone` nel JSON-LD è `3933370960`, senza `+39` | 30 pagine su 30 | preesistente |
+| `/favicon.ico` e `/apple-touch-icon.png` → 404 | radice | preesistente, impatto basso |
+| 14 title oltre 60 caratteri, 6 description oltre 160 | blog e progetti | preesistente |
+| avvio a freddo ~3,0 s dopo 100 s di inattività, contro 0,06 s a caldo | scale-to-zero | per scelta |
+
+Misura mia, onesta: il mio primo tentativo di cronometrare l'avvio a freddo ha dato 0,07 s
+perché i pod **non erano ancora spariti**; il secondo, con l'attesa dello zero, non è mai
+arrivato a zero in tre minuti. Il numero buono (3,0 s) è quello misurato dalla lente «salute»
+dopo 100 s di inattività reale.
+
 ## 18/12/2026, sesto rilascio — `rilascio-7559b5f` (revisione `web-00044`)
 
 Ripara la regressione del rilascio precedente: i dieci articoli del blog tornano alla **propria
