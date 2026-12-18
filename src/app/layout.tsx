@@ -43,17 +43,20 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  // Il medaglione, e una sola dichiarazione invece di due.
+  //
+  // Prima c'erano due varianti, chiara e scura, scelte con `prefers-color-scheme`: servivano
+  // perché il disegno a linee, tratto sottile e tenue, su una barra scura quasi spariva. Il
+  // medaglione no: è un disco scuro ad alto contrasto e si legge su entrambi i fondi (reso a
+  // 16 e 32 px e guardato, il 18/12/2026), quindi la seconda dichiarazione non ha più motivo di
+  // esistere. Il `.ico` alla radice, che un `<link>` non lo ha affatto, porta la stessa immagine.
+  //
+  // Il disegno a linee resta il logo del marchio e non è stato buttato: è lui, con la scritta
+  // «cobracco.it», a comparire nelle anteprime social e nelle immagini generate degli articoli.
+  // Qui si cambiava l'icona, che è un'altra cosa: un segno piccolo e quadrato.
   icons: {
-    icon: [
-      { url: "/logos/cobracco-icon-light-64.png", type: "image/png", sizes: "64x64" },
-      {
-        url: "/logos/cobracco-icon-dark-64.png",
-        type: "image/png",
-        sizes: "64x64",
-        media: "(prefers-color-scheme: dark)",
-      },
-    ],
-    apple: "/logos/cobracco-apple-touch.png",
+    icon: [{ url: "/logos/cobracco-medaglione-64.png", type: "image/png", sizes: "64x64" }],
+    apple: "/logos/cobracco-medaglione-180.png",
   },
   // Qui NON si mettono title e description: un valore dichiarato nel layout vince su tutte le
   // pagine figlie, e le anteprime dei link sui social mostravano «Cobracco» ovunque. Senza,
