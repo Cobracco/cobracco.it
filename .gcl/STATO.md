@@ -1,5 +1,26 @@
 # Stato: cobracco.it verso Google Cloud
 
+## 18/12/2026, 10:10 UTC — sito giù per 4 voci su 5 nel segreto (risolto: vedi sotto)
+
+`gcl configura cobracco-it --da <file>` è stato lanciato con un file di **quattro** voci
+(`SMTP_USER SMTP_PASS CONTACT_FROM CONTACT_TO`), preparato su mia indicazione. Il comando fa un
+`replace`: `BLOG_API_KEY`, che c'era, è sparita. `gcl/servizio.yaml` la pretende con
+`secretKeyRef` senza `optional`, quindi il kubelet non è riuscito a creare il contenitore:
+
+    Error: couldn't find key BLOG_API_KEY in Secret cobracco-it/gcl-app   (x25)
+
+Il pod `web-00040-deployment-5c5f57db89-h8j5s` è rimasto `Pending` con `ContainersNotReady`,
+`www.cobracco.it` ha smesso di rispondere (`HTTP 000`), mentre `gcl kp get ksvc` continuava a
+dire `READY True` sulla revisione `web-00040`: **lo stato del ksvc non si accorge di questo
+guasto**, va guardato il pod.
+
+Nota per chi legge: `gcl rilascia` non c'entra, e nemmeno l'immagine. Il segreto si tocca solo
+con `gcl configura`, che non è un rilascio e non lascia traccia in git: qui è l'unico posto dove
+resta scritto.
+
+Si rimette in piedi rilanciando `gcl configura` con tutte e cinque le voci (sopra). Appena la
+chiave esiste il kubelet riprende da solo, senza bisogno di un nuovo rilascio.
+
 ## 18/12/2026 — DA SISTEMARE: la posta dei moduli non esce dal cluster
 
 **Il modulo contatti di `www.cobracco.it` accetta le richieste e non le recapita a nessuno.**
@@ -57,6 +78,17 @@ ha scelta l'utente il 18/12/2026: **`costantino@cobracco.it`**, la stessa che il
     SMTP_PASS=<password per le app di Google, NON la password dell'account>
     CONTACT_FROM=costantino@cobracco.it
     CONTACT_TO=costantino@cobracco.it
+    BLOG_API_KEY=<la chiave, oppure vuoto per tenere chiusa la pubblicazione via API>
+
+**Le voci vanno elencate TUTTE E CINQUE, ogni volta.** `gcl configura` fa un `replace` del
+segreto, non un merge: quello che non è nel file sparisce. `gcl/servizio.yaml` pretende tutte e
+cinque le chiavi con `secretKeyRef` senza `optional`, quindi se ne manca una il contenitore non
+parte proprio — non è un degrado, è il sito giù. Pagato il 18/12/2026, vedi più sotto.
+
+`BLOG_API_KEY` vuota è sicura: `src/app/api/blog/publish/route.ts` fa
+`if (!apiKey || providedKey !== apiKey) return 401`, quindi senza chiave la pubblicazione via API
+è chiusa a tutti. L'applicazione non la pretende (`avvio/configurazione.mjs` non la elenca fra le
+obbligatorie): a pretenderla è il manifesto.
 
 Il file con la password **non va messo in git**: si scrive fuori dal repository (per esempio in
 `~/`), si passa a `gcl configura` e si cancella subito dopo. `gcl/emulatore.env` resta quello che
