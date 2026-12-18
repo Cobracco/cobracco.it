@@ -45,9 +45,11 @@ Dal 15/12/2026, da quando il sito vero gira su gcl, **ogni richiesta dal form e 
 è stata catturata lì**. Da fuori è indistinguibile dal funzionamento normale: nessun errore,
 nessun log, l'utente legge «inviato».
 
-Quanto è costato finora: **niente**. In casella ci sono solo quattro messaggi, le due coppie dei
-due test (16/12 e 18/12). Nessuna richiesta di un cliente vero è andata persa. Ma il sito è
-pubblico e il modulo è in prima pagina.
+Quanto è costato finora: **niente**, e non è una deduzione. Al 18/12/2026 in casella ci sono otto
+messaggi, cioè quattro coppie notifica + risposta automatica: il test del 16/12, due prove fatte
+oggi mentre si sistemava la configurazione, e una richiesta delle 09:54 a nome «mario rossi» che
+il titolare ha confermato essere una propria prova. **Nessuna richiesta di un cliente vero è
+andata persa.** Ma il sito è pubblico e il modulo è in prima pagina.
 
 Quello che invece **è a posto**: `CONTACT_TO` e `CONTACT_FROM` valgono `contatto@brachini.com`,
 non il segnaposto `sito-prova@example.com` di `gcl/emulatore.env`. Si legge dalle intestazioni dei
