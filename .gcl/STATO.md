@@ -32,7 +32,40 @@ account del progetto non può fare `get` sui secrets, e `patch` fa prima una `ge
 `SMTP_PASS` **vuota** non salva il sito, perché `avvio/configurazione.mjs` considera mancante
 una stringa vuota e il contenitore esce all'avvio. Serve per forza la password vera.
 
-## 18/12/2026 — DA SISTEMARE: la posta dei moduli non esce dal cluster
+## 18/12/2026 — RISOLTO alle 11:13 UTC: la posta dei moduli esce dal cluster
+
+**Risolto.** `SMTP_HOST` e `SMTP_PORT` in `gcl-servizi` ora puntano a `smtp.gmail.com:465`:
+
+    sudo -u gcl-admin -i gcl k -n cobracco-it patch secret gcl-servizi --type merge \
+      -p '{"stringData":{"SMTP_HOST":"smtp.gmail.com","SMTP_PORT":"465"}}'
+    -> secret/gcl-servizi patched
+
+**Non serviva procurarsi la chiave di amministratore: c'era già.** Su Sviluppo esistono l'utente
+`gcl-admin`, che tiene `id_ed25519_gcl`, e il gruppo `gcl-amministratori`
+(`gcl-admin cobracco solarmatch`), creati con `infra/amministratore.sh` alle 09:11 del
+18/12/2026. Chi è nel gruppo lavora come `gcl-admin` con `sudo -u gcl-admin -i gcl …`. Da
+controllare **prima** di concludere che serve chi amministra: `getent group gcl-amministratori`.
+Attenzione: l'appartenenza a un gruppo entra in vigore al login, quindi una sessione più vecchia
+del gruppo non la vede in `id`; basta un terminale nuovo.
+
+**Prova, 18/12/2026 11:13 UTC.** Pod azzerati perché il successivo nascesse sui valori nuovi,
+poi una richiesta dal modulo di produzione:
+
+- `POST /api/contact` → `{"ok":true}` in **5,2 s** (le prove verso Mailpit stavano su 3,1 s: la
+  differenza è la connessione vera a Gmail);
+- casella di prova `http://192.168.0.9:8025`: **16 messaggi prima, 16 dopo**. Il messaggio non è
+  stato intrappolato;
+- log del contenitore: **0 righe di errore**, nessun errore di autenticazione SMTP.
+
+Quindi la password per le app di Gmail è corretta — era l'ultima cosa che non si era potuta
+provare, perché un server di prova accetta qualunque credenziale. Resta da confermare la
+ricezione nella casella vera, che può vedere solo il titolare.
+
+I 16 messaggi intrappolati fra il 16/12 e le 11:11 del 18/12 restano in Mailpit: sono **tutti
+prove**, confermato dal titolare. Nessuna richiesta di un cliente è andata persa nei tre giorni
+in cui la posta non usciva. Non partiranno da soli: Mailpit li trattiene e basta.
+
+### Quel che restava, e che è stato fatto
 
 **Il modulo contatti di `www.cobracco.it` accetta le richieste e non le recapita a nessuno.**
 Provato oggi alle 09:33 UTC con una richiesta vera dal form di produzione: il sito ha risposto
