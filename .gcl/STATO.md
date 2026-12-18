@@ -156,8 +156,19 @@ Due strade, e la prima è quella giusta:
    perché `metti_indirizzi` viene richiamato lì. È la stessa trappola delle quote, che vanno
    scritte in `infra/quote.conf` e non passate a mano.
 
-In entrambi i casi **il pod va fatto ripartire**: i valori dei segreti si leggono all'avvio del
-contenitore. `gcl kp cobracco-it delete pod <nome>`, oppure si aspetta che scenda a zero.
+In entrambi i casi **il contenitore deve ripartire**: i valori dei segreti si leggono all'avvio, e
+un pod già acceso continua a usare quelli vecchi. Ma il servizio ha `minScale: "0"`
+(`gcl/servizio.yaml:20`), quindi senza traffico scende a zero da solo e **il più delle volte non
+c'è nessun pod da riavviare**: la richiesta successiva ne accende uno nuovo, che legge i valori
+aggiornati. Provato il 18/12/2026: da zero pod, una richiesta ha risposto 200 in 3,1 secondi.
+
+Il comando per forzarlo, quando un pod c'è, è:
+
+        gcl kp cobracco-it delete pod --all
+
+Si usa `--all`, non il nome preso con un `$(...)`: a zero pod la sostituzione resta vuota e
+`kubectl` risponde «resource(s) were provided, but no name was specified», che manda a cercare un
+problema che non c'è.
 
 La chiave di amministratore è `~/.ssh/id_ed25519_gcl` e sull'utente `cobracco` di Sviluppo non
 c'è: serve la macchina o l'utente di chi amministra la piattaforma.
