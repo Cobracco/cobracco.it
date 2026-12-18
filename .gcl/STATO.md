@@ -220,6 +220,54 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, undicesimo rilascio — `rilascio-9cf06f8` (revisione `web-00049`)
+
+`/favicon.ico` e `/apple-touch-icon.png` rispondevano **404**. I browser non erano toccati —
+usano le icone dichiarate nei `<link>`, che rispondono 200 — ma molti client (crawler, lettori
+di feed, servizi di segnalibri, anteprime nelle chat) chiedono `/favicon.ico` alla radice **per
+convenzione, senza leggere l'HTML**. PR #15, commit provato `710c1c8`, fuso con `9cf06f8`.
+
+I due file stanno in **`public/` e non in `src/app/`**, di proposito: lì Next inietterebbe un
+proprio `<link>` cambiando l'HTML di ogni pagina.
+
+### Quello che è saltato fuori cercando l'immagine giusta
+
+Nel repository ci sono **due marchi diversi**:
+
+| | dove | stato |
+|---|---|---|
+| disegno a linee, un cane e un cobra | `public/logos/cobracco-icon-*` | **è quello che il sito dichiara e mostra** |
+| medaglione col cobra | `src/app/favicon.png` **e** `public/favicon-2026.png` | **due copie identiche da 1,2 MB, mai usate** |
+
+Le due copie del medaglione sono identiche al byte, aggiunte il 27 e il 29 gennaio 2026, e non
+le nomina nessuno: `/favicon.png` dà 404 perché `favicon.png` **non è un nome che Next
+riconosce** (la convenzione è `favicon.ico`, oppure `icon.png`), e `/favicon-2026.png` risponde
+ma non è linkato. Qualcuno ha messo in casa un'icona nuova credendo di cambiarla, e non è mai
+entrata in funzione. **2,4 MB viaggiano nell'immagine Docker per niente.**
+
+Per il `.ico` è stato usato il disegno a linee, cioè ciò che il sito già dichiara: `/favicon.ico`
+deve mostrare quello che mostra la scheda del browser, e cambiare marchio non è la correzione di
+un 404.
+
+**Misura, per quando quella decisione si prenderà:** rese entrambe a 16 e 32 px e *guardate*, a
+**16 px il disegno a linee è una macchia illeggibile** mentre il medaglione si riconosce; a 32 px
+la linea diventa leggibile. Passare al medaglione vuol dire sostituirlo ovunque (i `<link>`,
+l'apple-touch, forse l'immagine delle anteprime) e rimpicciolire quei due file.
+
+### Verifica
+
+| | prima | dopo |
+|---|---|---|
+| `/favicon.ico` | 404 | **200**, `image/x-icon`, 5115 byte, con 16/32/48 dentro |
+| `/apple-touch-icon.png` | 404 | **200**, `image/png`, 180×180 |
+| i tre `<link rel="icon">` | — | **identici** |
+| metadati social su 30 pagine | — | **0 campi cambiati** |
+| testo visibile su 30 pagine | — | **0 pagine diverse** |
+
+La variante da 32 px servita in produzione è stata estratta dal `.ico` e **guardata**: è il cane
+col cobra, riconoscibile. Resta 404 `/apple-touch-icon-precomposed.png`, convenzione di iOS
+precedenti alla 7, non aggiunta.
+
 ## 18/12/2026, decimo rilascio — `rilascio-678d62c` (revisione `web-00048`)
 
 Due cose, e la seconda non era in programma. PR #14, commit provato `2b804ae`, fuso con
