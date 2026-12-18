@@ -220,6 +220,66 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, decimo rilascio — `rilascio-678d62c` (revisione `web-00048`)
+
+Due cose, e la seconda non era in programma. PR #14, commit provato `2b804ae`, fuso con
+`678d62c`.
+
+### 1. `/api/contact` risponde 400, non 500
+
+`request.json()` solleva su un corpo vuoto o non JSON, e stava **dentro** il `try` generale:
+l'eccezione finiva nel `catch` che risponde 500 «Errore durante l'invio». Il sito si accusava di
+un guasto per una richiesta scritta male da chi chiamava, e un 5xx fa suonare gli allarmi di chi
+guarda i log, nascondendo i guasti veri. Caso meno ovvio: `null` è JSON valido, e leggerci dentro
+un campo solleva.
+
+| corpo | prima | dopo |
+|---|---|---|
+| assente, vuoto, `non json`, `null` | **500** | **400** «Richiesta non valida» |
+| `42`, `[]` | 400 «Compila tutti i campi» | 400 «Richiesta non valida» (più esatto) |
+| `{}`, modulo valido, `GET` | 400 / 200 / 405 | invariati |
+
+**Prova nei log, non solo nei codici:** le tre richieste malformate lanciate *prima* del
+rilascio hanno lasciato **3 righe di `console.error`** nel pod di `web-00047`; le otto lanciate
+*dopo* contro `web-00048` ne hanno lasciate **0**.
+
+### 2. Una vulnerabilità vera, trovata perché bloccava la fusione
+
+CodeQL ha fermato la PR con **due `js/xss` ad alta gravità**. Prima cosa verificata: non erano
+nuovi. Sono gli avvisi **#1 e #2 del 29/01/2026**, su `main` alle righe 82 e 126 e sul ramo alle
+99 e 143 — esattamente 17 più giù, quante ne aveva aggiunte la correzione del 500. CodeQL li
+chiama «nuovi» perché si spostano dentro un file toccato dalla PR.
+
+Erano però reali: nome, email e messaggio finivano **grezzi** nell'HTML delle due email, quindi
+chiunque compili il modulo poteva far renderizzare un link o un'immagine remota nella posta del
+titolare. Guardando il punto sono emersi **due valori in più che CodeQL non segnalava**, `ip` e
+`userAgent`: sembrano dati tecnici del server ma arrivano da `x-forwarded-for` e `user-agent`,
+e se li scrive chi chiama. Trattati allo stesso modo.
+
+`scappaHtml` sta in `src/lib/modulo.ts`, senza dipendere da Next, con quattro test: la `&`
+sostituita per prima (o rovinerebbe le entità scritte dopo), un nome che prova a iniettare, il
+testo normale con gli accenti che non va toccato. Le versioni `text` delle email restano
+com'erano: lì l'escape non serve.
+
+**Esito:** avvisi #1 e #2 **`fixed` su main** alle 13:06:43 UTC. Resta aperto un solo avviso ad
+alta gravità in tutto il repository, `js/polynomial-redos` in
+`src/app/api/blog/publish/route.ts:25`, in un altro file e non affrontato.
+
+### Dove stanno le funzioni pure, e perché
+
+`oggettoDelCorpo` e `scappaHtml` non stanno in `corpo.ts` accanto alla loro parente: quel file
+importa `next/server`, che fuori dal bundler non si risolve, e un test con `node --test` non
+riesce nemmeno a importarlo — **sbattuto davvero**, il primo tentativo falliva con
+`ERR_MODULE_NOT_FOUND`. Una funzione pura non ha motivo di trascinarsi dietro il framework, ed è
+quella separazione a renderla provabile. Da 16 test a **25**.
+
+### Verifica
+
+- API in produzione: tutti i casi sopra, misurati prima e dopo;
+- metadati social: **0 campi cambiati** su 30 pagine rispetto al rilascio precedente;
+- cluster: `web-00048` serve `rilascio-678d62c`, pod 2/2, **0 righe di errore**;
+- il modulo valido **non** è stato provato: spedirebbe posta vera.
+
 ## 18/12/2026, nono rilascio — `rilascio-ea85388` (revisione `web-00047`)
 
 Il campo `telephone` dei dati strutturati passa da `3933370960` a **`+393933370960`**, formato
