@@ -220,6 +220,40 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, ottavo rilascio — `rilascio-2a0fac1` (revisione `web-00046`)
+
+Toglie `images` da `twitterBase`. Quel logo arrivava a **tutte** le pagine, comprese le undici
+che generano un'immagine propria: i dieci articoli e `/progetti-strategici` dichiaravano
+`og:image` con la loro immagine e `twitter:image` con il logo. Su Facebook e LinkedIn
+l'anteprima era giusta, **su X mostrava il logo** — sulle pagine più condivise del sito.
+
+È il pezzo che la riparazione del blog (PR #10) aveva lasciato indietro: aveva sistemato la
+metà `openGraph` della stessa svista, introdotta dalla PR #9, e non questa. **L'ha trovato la
+verifica avversariale del rilascio precedente, non chi l'aveva scritta.** PR #12, commit
+provato `81c18a3`, fuso con `2a0fac1`.
+
+### Una previsione sbagliata, corretta dalla misura
+
+L'attesa era che `twitter:image` sparisse e che X ripiegasse su `og:image`, come la sua
+documentazione prevede. **Non è andata così, ed è andata meglio:** Next.js riempie da sé
+`twitter:image` con `og:image` quando non gli si dice altro. Il tag resta presente su 30 pagine
+su 30 e non ci si appoggia a nessun ripiego. Il commento nel codice è stato riscritto per dire
+il fatto misurato invece della previsione.
+
+### Verifica
+
+Di nuovo la fotografia prima/dopo in produzione, 30 pagine × 12 campi:
+
+- **11 pagine** passano da logo alla propria immagine generata in `twitter:image`;
+- **cambiamenti inattesi: ZERO**;
+- `og:image` e `twitter:image` ora **coincidono su 30 pagine su 30**, divergenze: nessuna;
+- `twitter:card` presente su 30 su 30, nessuna pagina senza `og:image`;
+- cluster: `web-00046` serve `rilascio-2a0fac1`, pod 2/2, 0 righe di errore.
+
+E il buco che il critico aveva nominato — «nessuno ha guardato un'immagine» — è stato chiuso
+scaricando e **guardando** le immagini generate: ciascuna porta il titolo del proprio articolo,
+il marchio e i tag, 1200×630, senza testo tagliato.
+
 ## 18/12/2026, settimo rilascio — `rilascio-0e08eed` (revisione `web-00045`)
 
 Toglie `url` dal blocco `openGraph` del **layout**. Dichiarato lì valeva per tutte le pagine
