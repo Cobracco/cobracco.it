@@ -184,6 +184,43 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, sesto rilascio — `rilascio-7559b5f` (revisione `web-00044`)
+
+Ripara la regressione del rilascio precedente: i dieci articoli del blog tornano alla **propria
+immagine generata**. `openGraphSenzaImmagine` porta `siteName` e `locale` ma non `images`, e
+`blog/[slug]` parte da quella; le altre pagine continuano con `openGraphBase` e il logo.
+
+| | prima | dopo |
+|---|---|---|
+| immagine | `sito:rilascio-569b92a` | **`sito:rilascio-7559b5f`** |
+| revisione | `web-00043` | **`web-00044`**, pronta, 0 riavvii |
+| commit | `569b92a` | **`cd56fcd`**, fuso in `main` con `7559b5f` (PR #10) |
+
+L'albero fuso differisce da quello provato per il solo `.gcl/STATO.md` (verificato con
+`git diff --name-only cd56fcd 7559b5f -- src/`: nessun file).
+
+**Verificato in produzione, sui valori e non sulla presenza:**
+
+- **10 articoli su 10** servono `/blog/<slug>/opengraph-image`, cioè la propria, non il logo;
+- le tre immagini dichiarate rispondono 200 `image/png`: logo 131 594 byte, quella di un
+  articolo 87 344, quella dei progetti 66 870;
+- 16 pagine fisse su 16: 0 `og:title` generici, 0 senza immagine, 0 titoli doppi;
+- dati legali e P.IVA al loro posto su 5 pagine su 5, dicitura contigua;
+- 7 indirizzi su 7 a 200; pod 2/2, 0 riavvii, 0 righe di errore.
+
+### La lezione, che vale più del difetto
+
+Le quattro lenti automatiche avevano dichiarato **verde** il rilascio che conteneva la
+regressione, perché controllavano che `og:image` **ci fosse**, non **quale fosse**. A trovarla è
+stato il confronto A/B fra l'immagine precedente e la nuova, fatte girare in locale una dopo
+l'altra. Per un rilascio che cambia un valore già presente, la verifica utile non è «c'è?» ma
+«è cambiato in meglio rispetto a prima?». Quando si tocca questa zona, si confronta con
+l'immagine precedente, che resta nel registro apposta.
+
+Secondo punto, specifico di Next.js: i file `opengraph-image.tsx` valgono **solo per il proprio
+segmento di rotta**, non per i figli. `src/app/progetti-strategici/opengraph-image.tsx` serve
+`/progetti-strategici` ma non `/progetti-strategici/<caso>`, che infatti usa il logo.
+
 ## 18/12/2026, quinto rilascio — `rilascio-569b92a` (revisione `web-00043`)
 
 Rimette l'**immagine nelle anteprime social** dove mancava. Next.js non fonde i metadati
