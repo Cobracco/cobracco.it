@@ -184,6 +184,57 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, quinto rilascio — `rilascio-569b92a` (revisione `web-00043`)
+
+Rimette l'**immagine nelle anteprime social** dove mancava. Next.js non fonde i metadati
+annidati: una pagina che dichiara un proprio blocco `openGraph` **sostituisce per intero** quello
+del layout. Le quattro pagine che ne dichiaravano uno (home, `/freelance-sviluppatore-software`,
+`blog/[slug]`, `progetti-strategici/[slug]`) avevano solo `title`, `description` e `url`, e così
+perdevano `og:image`, `og:site_name`, `og:locale`, `og:type`; le due dinamiche perdevano anche
+`twitter:image`. Condividere la home dava un'anteprima **senza immagine**.
+
+I valori ripetuti stanno ora in `src/lib/anteprime.ts`, in un posto solo.
+
+| | prima | dopo |
+|---|---|---|
+| immagine | `sito:rilascio-ce59d15` | **`sito:rilascio-569b92a`** |
+| revisione | `web-00042` | **`web-00043`**, pronta, 0 riavvii |
+| commit | `ce59d15` | **`66d0d34`**, fuso in `main` con `569b92a` (PR #9) |
+
+**Verificato.** Quattro lenti indipendenti, tutte verdi, nessun rilievo grave: `og:image`,
+`og:site_name`, `og:type`, `og:locale` e `twitter:image` su 16 pagine fisse su 16 e su 14 pagine
+dinamiche su 14, con `og:type=article` conservato sulle dinamiche; `og:title` ancora specifico su
+16 su 16; dati legali, canonical e JSON-LD intatti; 36 richieste su 36 a 200.
+
+### ⚠️ Questo rilascio ha introdotto una regressione, trovata subito dopo
+
+Accanto a `src/app/blog/[slug]/` c'è **`opengraph-image.tsx`**: Next.js genera un'immagine su
+misura per ogni articolo, col suo titolo. Ma **un `images` scritto nei metadati vince sul file e
+lo cancella**. Aggiungendo il logo per riparare le pagine che l'immagine non ce l'avevano, i
+**dieci articoli del blog l'hanno persa** e si sono ritrovati tutti con lo stesso logo.
+
+Trovata con un confronto A/B fra `rilascio-ce59d15` e `rilascio-569b92a` fatti girare in locale
+uno dopo l'altro. **Le quattro lenti non l'avevano vista**: guardavano se `og:image` fosse
+presente, non se fosse *quella giusta*. È la lezione da portarsi dietro — una verifica che
+controlla la presenza e non il valore dichiara verde una perdita di qualità.
+
+Lo stesso vale per `src/app/progetti-strategici/opengraph-image.tsx`, che riguarda solo la pagina
+indice: i file di immagine valgono per il **loro** segmento di rotta, non per i figli. Infatti
+`/progetti-strategici/<caso>` un'immagine generata non ce l'ha, e per quelli il logo è un
+miglioramento.
+
+**Corretta nella PR #10** (`fix/immagine-generata-blog`): `openGraphSenzaImmagine` porta
+`siteName` e `locale` ma non `images`, e il blog parte da quella.
+
+| pagina | `ce59d15` | `569b92a` (in produzione) | PR #10 |
+|---|---|---|---|
+| `/blog/<articolo>` | generata | **logo** ❌ | generata ✅ |
+| `/progetti-strategici/<caso>` | assente ❌ | logo | logo |
+| `/progetti-strategici` | generata | generata | generata |
+| `/` e `/freelance…` | assente ❌ | logo | logo |
+
+**Per tornare indietro**: `rilascio-ce59d15` è nel registro (manifesto 200).
+
 ## 18/12/2026, quarto rilascio — `rilascio-ce59d15` (revisione `web-00042`)
 
 Sistema le **anteprime dei link sui social**. `openGraph.title`, `twitter.title` e le due
