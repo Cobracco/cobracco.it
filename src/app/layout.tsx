@@ -54,9 +54,11 @@ export const metadata: Metadata = {
     ],
     apple: "/logos/cobracco-apple-touch.png",
   },
+  // Qui NON si mettono title e description: un valore dichiarato nel layout vince su tutte le
+  // pagine figlie, e le anteprime dei link sui social mostravano «Cobracco» ovunque. Senza,
+  // Next.js ricade sul title e sulla description della singola pagina (provato il 18/12/2026),
+  // e chi vuole un testo diverso dal <title> lo dichiara nella sua pagina, come fa la home.
   openGraph: {
-    title: siteContent.brand.name,
-    description: siteContent.brand.description,
     url: siteContent.brand.siteUrl,
     siteName: siteContent.brand.name,
     locale: "it_IT",
@@ -70,10 +72,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Stessa ragione di openGraph: niente title e description, così ogni pagina porta i suoi.
   twitter: {
     card: "summary_large_image",
-    title: siteContent.brand.name,
-    description: siteContent.brand.description,
     images: ["/logos/cobracco-og.png"],
   },
   alternates: {
