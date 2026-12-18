@@ -184,6 +184,56 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, quarto rilascio — `rilascio-ce59d15` (revisione `web-00042`)
+
+Sistema le **anteprime dei link sui social**. `openGraph.title`, `twitter.title` e le due
+`description` erano dichiarati in `src/app/layout.tsx`: in Next.js un valore dichiarato nel layout
+**vince su tutte le pagine figlie**, quindi ogni anteprima su Facebook, LinkedIn e WhatsApp
+mostrava «Cobracco», qualunque pagina si condividesse. Tolte quelle quattro righe, Next.js ricade
+sul `title` e sulla `description` della singola pagina — **comportamento misurato in locale, non
+dedotto dalla documentazione**.
+
+| | prima | dopo |
+|---|---|---|
+| immagine | `sito:rilascio-ba020b8` | **`sito:rilascio-ce59d15`** |
+| revisione | `web-00041` | **`web-00042`**, pronta, 0 riavvii |
+| commit | `ba020b8` | **`74ee6eb`**, fuso in `main` con `ce59d15` (PR #8) |
+
+Albero del merge identico a quello provato (`959ce91`). Stesso giro dei rilasci precedenti
+(`git archive` → `docker build` → `gcl spingi` → `gcl rilascia --immagine`).
+
+**Verificato.** Immagine interrogata in locale prima di spingerla: 16 pagine su 16 con titolo
+proprio, 0 generici. Cluster: `web-00042` pronta, pod 2/2, 0 riavvii, 0 righe di errore nei log.
+Dall'esterno: 36 richieste su 36 a 200; `og:title` specifico su 16 pagine su 16, 0 vuoti,
+`twitter:title` uguale a `og:title` ovunque, `og:description` presente ovunque; home 81 042 byte
+(+0,05% rispetto a prima); 14 blocchi JSON-LD su 14 validi; GA `G-G3QT8YJTBB`; dati legali e
+canonical intatti; sitemap 30 `<url>`; TLS fino al 15/03/2027.
+
+### Due difetti seri trovati dalla verifica, PREESISTENTI (prova A/B)
+
+Due delle quattro lenti li hanno attribuiti a questo rilascio. **Non è così, ed è stato
+dimostrato** facendo girare in locale l'immagine precedente `rilascio-ba020b8` e la nuova, e
+confrontando i meta della home: l'unica differenza fra le due è l'`og:title` delle pagine che non
+dichiarano un `openGraph` proprio (per esempio `/servizi`: «Cobracco» → «Servizi | Cobracco»).
+Tutto il resto è identico.
+
+1. **La home e `/freelance-sviluppatore-software` non hanno `og:image`**, né `og:site_name`,
+   `og:type`, `og:locale`. Condividere la home su Facebook, LinkedIn, WhatsApp o Slack dà
+   un'anteprima **senza immagine**. La causa: quando una pagina dichiara un proprio blocco
+   `openGraph`, Next.js **sostituisce per intero** quello del layout, non lo fonde. Quelle due
+   pagine dichiarano solo `title`, `description` e `url`, e perdono il resto.
+   Si corregge aggiungendo `images`, `siteName`, `locale` e `type` ai due blocchi.
+2. **`og:url` vale la home su 14 pagine su 16**: viene dal layout (`url: brand.siteUrl`) ed è
+   ereditato da chi non lo sovrascrive. Chi condivide `/servizi` comunica ai social la home, in
+   contraddizione col `canonical`, che invece è corretto su tutte e 16 le pagine. Togliendolo dal
+   layout **non** ricade sul canonical: sparisce (provato). Va scritto pagina per pagina, oppure
+   lasciato assente, e in quel caso il crawler usa l'indirizzo che ha scaricato.
+
+Altri rilievi minori: il telefono nel JSON-LD è `3933370960` senza prefisso internazionale;
+l'avviso di `gcl rilascia` su `requests.cpu`, che c'era già.
+
+**Per tornare indietro**: `rilascio-ba020b8` è nel registro (manifesto 200).
+
 ## 18/12/2026, terzo rilascio — `rilascio-ba020b8` (revisione `web-00041`)
 
 Corregge i **titoli doppi** delle due informative. In produzione uscivano
