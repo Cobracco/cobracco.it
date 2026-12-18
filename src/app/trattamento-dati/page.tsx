@@ -5,7 +5,8 @@ import { dataControllerText } from "@/components/LegalNotice";
 import { siteContent } from "@/content/siteContent";
 
 export const metadata: Metadata = {
-  title: `Trattamento dei dati | ${siteContent.brand.name}`,
+  // Senza suffisso: lo aggiunge il modello «%s | Cobracco» di src/app/layout.tsx.
+  title: "Trattamento dei dati",
   description: "Informativa sintetica sul trattamento dei dati personali.",
   alternates: {
     canonical: "/trattamento-dati",

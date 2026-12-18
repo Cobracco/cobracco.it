@@ -5,7 +5,8 @@ import { dataControllerText } from "@/components/LegalNotice";
 import { siteContent } from "@/content/siteContent";
 
 export const metadata: Metadata = {
-  title: `Gestione cookie | ${siteContent.brand.name}`,
+  // Senza suffisso: lo aggiunge il modello «%s | Cobracco» di src/app/layout.tsx.
+  title: "Gestione cookie",
   description: "Informativa sintetica sulla gestione dei cookie.",
   alternates: {
     canonical: "/cookie",
