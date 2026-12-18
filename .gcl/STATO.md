@@ -21,19 +21,50 @@ Quello che invece **è a posto**: `CONTACT_TO` e `CONTACT_FROM` valgono `contatt
 non il segnaposto `sito-prova@example.com` di `gcl/emulatore.env`. Si legge dalle intestazioni dei
 messaggi catturati. Il segreto `gcl-app` è stato configurato con i valori reali.
 
-### Come si sistema
+### Come si sistema: si va su Gmail, non su Aruba
 
-`SMTP_HOST` e `SMTP_PORT` stanno in `gcl-servizi`, che è «ciò che dà l'ambiente»: li mette chi
-amministra la piattaforma, non `gcl configura` (che tocca solo `gcl-app`). I valori veri, dal
-vecchio `.env.production.example` di app01:
+Deciso dall'utente il 18/12/2026: la posta in uscita deve passare dallo **SMTP di Gmail**, non da
+`out.postassl.it` del vecchio `.env.production.example` di app01 (che era Aruba).
 
-    SMTP_HOST=out.postassl.it
+Non è solo un cambio di indirizzo del server, e conviene capirlo prima di toccare i segreti. I DNS
+dei due domini raccontano due mondi diversi:
+
+| dominio | MX | SPF |
+|---|---|---|
+| `cobracco.it` | `smtp.google.com` | `v=spf1 include:_spf.google.com ~all` |
+| `brachini.com` | `in.arubabusiness.it` | `v=spf1 a mx include:_spf.arubabusiness.it -all` |
+
+`cobracco.it` è su Google Workspace; `brachini.com` è su Aruba e ha un SPF **rigido** (`-all`).
+Quindi mandare da Gmail tenendo `CONTACT_FROM=contatto@brachini.com` è una combinazione che non
+regge: Google rifiuta di spedire come un indirizzo che non è la casella autenticata né un alias
+verificato, e anche se partisse il messaggio fallirebbe l'SPF di `brachini.com`, che Google non
+include — finirebbe rifiutato o nello spam. **Il mittente deve passare a una casella
+`@cobracco.it`**, che l'SPF di Google lo copre già.
+
+In `gcl-servizi` (li mette chi amministra la piattaforma, non `gcl configura`):
+
+    SMTP_HOST=smtp.gmail.com
     SMTP_PORT=465
 
-**Da verificare nello stesso giro**: `SMTP_USER` e `SMTP_PASS` stanno in `gcl-app` e in
-`gcl/emulatore.env` valgono `prova`. Se sono rimasti quelli, puntare `SMTP_HOST` al server vero
-non basta: l'autenticazione fallirebbe. Non ho potuto leggerli (la chiave di progetto non legge
-i segreti, e su Sviluppo non c'è `~/.ssh/id_ed25519_gcl` per l'accesso da amministratore).
+465 e non 587 perché `src/app/api/contact/route.ts` accende TLS solo sulla 465
+(`secure: Number(SMTP_PORT) === 465`); con la 587 nodemailer farebbe STARTTLS e funzionerebbe
+lo stesso, ma la 465 è la strada già prevista dal codice.
+
+In `gcl-app` (con `gcl configura cobracco-it --da <file>`):
+
+    SMTP_USER=<la casella @cobracco.it su Workspace>
+    SMTP_PASS=<password per le app, NON la password dell'account>
+    CONTACT_FROM=<la stessa casella @cobracco.it di SMTP_USER>
+    CONTACT_TO=costantino@cobracco.it
+
+`SMTP_PASS` dev'essere una **password per le app** di Google: con la verifica in due passaggi
+attiva, la password normale viene rifiutata, e nodemailer qui autentica con utente e password
+(non OAuth). Oggi `SMTP_USER` e `SMTP_PASS` non sono leggibili da Sviluppo (la chiave di progetto
+non legge i segreti e non c'è `~/.ssh/id_ed25519_gcl`); in `gcl/emulatore.env` valgono `prova`,
+quindi vanno comunque riscritti.
+
+Allineare `CONTACT_FROM` e `CONTACT_TO` a `@cobracco.it` chiude anche l'incoerenza con quello che
+il sito mostra dal rilascio `rilascio-252e229`.
 
 Dopo la correzione, la prova è la stessa: una richiesta dal form, e il messaggio **non** deve
 comparire in `http://192.168.0.9:8025`.
