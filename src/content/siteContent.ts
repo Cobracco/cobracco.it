@@ -95,7 +95,13 @@ export const siteContent = {
     copy: "Engineering rigoroso. Soluzioni che durano.",
     address: "Roma (operativi in tutta Italia)",
     email: EMAIL,
-    phone: "3933370960",
+    // In formato internazionale E.164, prefisso compreso. Questo valore finisce solo nel campo
+    // `telephone` dei dati strutturati, in cinque punti: nessun testo visibile e nessun link
+    // tel: lo usa (verificato in produzione il 18/12/2026), quindi cambiarne la forma non
+    // cambia niente di ciò che si legge sul sito. Prima era "3933370960", il numero nazionale
+    // 393 337 0960 senza prefisso: schema.org e Google si aspettano il formato internazionale,
+    // e senza prefisso la scheda è ambigua per chi la legge da fuori Italia.
+    phone: "+393933370960",
   },
   // Dati legali del titolare: Cobracco è un marchio, non una società.
   // La ragione sociale va scritta esattamente così (verifica aziendale Meta).
