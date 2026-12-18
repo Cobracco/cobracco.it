@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphBase } from "@/lib/anteprime";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
     canonical: "/freelance-sviluppatore-software",
   },
   openGraph: {
+    ...openGraphBase,
+    type: "website",
     title: "Sviluppatore software freelance per startup e medie e grandi imprese",
     description:
       "Affiancamento freelance senior su MVP, sviluppo software su misura e integrazioni API.",

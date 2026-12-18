@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { openGraphBase } from "@/lib/anteprime";
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/Container";
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
+    ...openGraphBase,
+    type: "website",
     title: "Software ad alte prestazioni con AI sotto controllo esperto",
     description: siteContent.pages.home.meta.description,
     url: "/",

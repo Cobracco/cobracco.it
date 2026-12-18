@@ -10,6 +10,7 @@ import PageView from "@/components/PageView";
 import AdsClickTracker from "@/components/AdsClickTracker";
 import ChunkErrorRecovery from "@/components/ChunkErrorRecovery";
 import { siteContent } from "@/content/siteContent";
+import { openGraphBase, twitterBase } from "@/lib/anteprime";
 import { gtagConsentDefault } from "@/lib/consent";
 
 const inter = Inter({
@@ -59,23 +60,13 @@ export const metadata: Metadata = {
   // Next.js ricade sul title e sulla description della singola pagina (provato il 18/12/2026),
   // e chi vuole un testo diverso dal <title> lo dichiara nella sua pagina, come fa la home.
   openGraph: {
+    ...openGraphBase,
     url: siteContent.brand.siteUrl,
-    siteName: siteContent.brand.name,
-    locale: "it_IT",
     type: "website",
-    images: [
-      {
-        url: "/logos/cobracco-og.png",
-        width: 1200,
-        height: 630,
-        alt: `${siteContent.brand.name} - sviluppo software`,
-      },
-    ],
   },
   // Stessa ragione di openGraph: niente title e description, così ogni pagina porta i suoi.
   twitter: {
-    card: "summary_large_image",
-    images: ["/logos/cobracco-og.png"],
+    ...twitterBase,
   },
   alternates: {
     languages: {

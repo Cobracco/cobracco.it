@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphBase, twitterBase } from "@/lib/anteprime";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
@@ -38,16 +39,16 @@ export async function generateMetadata({
       canonical: `/progetti-strategici/${caseStudy.slug}`,
     },
     openGraph: {
+      ...openGraphBase,
+      type: "article",
       title: caseStudy.title,
       description: caseStudy.description,
       url: `${siteContent.brand.siteUrl}/progetti-strategici/${caseStudy.slug}`,
-      siteName: siteContent.brand.name,
-      type: "article",
     },
     twitter: {
+      ...twitterBase,
       title: caseStudy.title,
       description: caseStudy.description,
-      card: "summary_large_image",
     },
   };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphBase, twitterBase } from "@/lib/anteprime";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/Container";
@@ -45,16 +46,16 @@ export async function generateMetadata({
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
+      ...openGraphBase,
+      type: "article",
       title: post.title,
       description: post.description,
       url: `${siteContent.brand.siteUrl}/blog/${post.slug}`,
-      siteName: siteContent.brand.name,
-      type: "article",
     },
     twitter: {
+      ...twitterBase,
       title: post.title,
       description: post.description,
-      card: "summary_large_image",
     },
   };
 }
