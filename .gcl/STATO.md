@@ -58,8 +58,11 @@ poi una richiesta dal modulo di produzione:
 - log del contenitore: **0 righe di errore**, nessun errore di autenticazione SMTP.
 
 Quindi la password per le app di Gmail è corretta — era l'ultima cosa che non si era potuta
-provare, perché un server di prova accetta qualunque credenziale. Resta da confermare la
-ricezione nella casella vera, che può vedere solo il titolare.
+provare, perché un server di prova accetta qualunque credenziale.
+
+**Ricezione confermata dal titolare alle 11:16 UTC**: la notifica e la risposta automatica sono
+arrivate su `costantino@cobracco.it`. Il giro è chiuso da un capo all'altro — modulo, cluster,
+Gmail, casella.
 
 I 16 messaggi intrappolati fra il 16/12 e le 11:11 del 18/12 restano in Mailpit: sono **tutti
 prove**, confermato dal titolare. Nessuna richiesta di un cliente è andata persa nei tre giorni
