@@ -1,7 +1,7 @@
 ﻿import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { rifiutaSeTroppoGrande } from "@/lib/corpo";
-import { oggettoDelCorpo } from "@/lib/modulo";
+import { oggettoDelCorpo, scappaHtml } from "@/lib/modulo";
 import { limiteDeiModuli } from "@/lib/limite";
 
 // Nome, email e messaggio: un testo. 64 KB sono molte pagine.
@@ -89,6 +89,15 @@ export async function POST(request: Request) {
     const userAgent = request.headers.get("user-agent") || "";
     const timestamp = new Date().toISOString();
 
+    // Le due email che seguono sono HTML: questi cinque valori vanno resi innocui prima di
+    // finirci dentro. Non solo i tre del modulo — anche IP e User-Agent arrivano da
+    // intestazioni HTTP e se li scrive chi chiama. La versione `text` non ne ha bisogno.
+    const nomeH = scappaHtml(name);
+    const emailH = scappaHtml(email);
+    const messaggioH = scappaHtml(message);
+    const ipH = scappaHtml(ip);
+    const userAgentH = scappaHtml(userAgent);
+
     await transporter.sendMail({
       from,
       to,
@@ -106,20 +115,20 @@ export async function POST(request: Request) {
           <table style="border-collapse:collapse; width:100%; max-width:640px;">
             <tr>
               <td style="padding:6px 0; width:120px; font-weight:600;">Nome</td>
-              <td style="padding:6px 0;">${name}</td>
+              <td style="padding:6px 0;">${nomeH}</td>
             </tr>
             <tr>
               <td style="padding:6px 0; font-weight:600;">Email</td>
-              <td style="padding:6px 0;">${email}</td>
+              <td style="padding:6px 0;">${emailH}</td>
             </tr>
           </table>
           <div style="margin:12px 0 0; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
             <div style="font-weight:600; margin-bottom:6px;">Messaggio</div>
-            <div style="white-space:pre-wrap;">${message}</div>
+            <div style="white-space:pre-wrap;">${messaggioH}</div>
           </div>
           <p style="margin:16px 0 0; color:#475569; font-size:12px;">
-            IP: ${ip}<br/>
-            User-Agent: ${userAgent}<br/>
+            IP: ${ipH}<br/>
+            User-Agent: ${userAgentH}<br/>
             Timestamp: ${timestamp}
           </p>
         </div>
@@ -145,14 +154,14 @@ export async function POST(request: Request) {
           <div style="margin-bottom:16px;">
             <img src="https://www.cobracco.it/logos/cobracco-logo-full-light.png" alt="Cobracco" width="200" style="display:block; height:auto;" />
           </div>
-          <p style="margin:0 0 12px;">Ciao ${name},</p>
+          <p style="margin:0 0 12px;">Ciao ${nomeH},</p>
           <p style="margin:0 0 12px;">
             grazie per averci contattato. Abbiamo ricevuto la tua richiesta e la stiamo prendendo in carico.
           </p>
           <p style="margin:0 0 16px;">Ti risponderemo entro 1-2 giorni lavorativi.</p>
           <div style="margin:16px 0; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
             <div style="font-weight:600; margin-bottom:6px;">Riepilogo del messaggio</div>
-            <div style="white-space:pre-wrap;">${message}</div>
+            <div style="white-space:pre-wrap;">${messaggioH}</div>
           </div>
           <p style="margin:0 0 12px;">
             Se vuoi aggiungere dettagli, rispondi pure a questa email.

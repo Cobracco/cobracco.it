@@ -11,7 +11,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { oggettoDelCorpo } from "./modulo.ts";
+import { oggettoDelCorpo, scappaHtml } from "./modulo.ts";
 
 test("un oggetto passa, e i suoi campi restano leggibili", () => {
   const dati = oggettoDelCorpo({ name: "Mario", email: "mario@example.com" });
@@ -44,4 +44,35 @@ test("un array resta escluso anche se typeof dice «object»", () => {
 
 test("undefined è rifiutato come il resto", () => {
   assert.equal(oggettoDelCorpo(undefined), null);
+});
+
+// --- scappaHtml: le email del modulo sono HTML, e ci finivano dentro valori di chi scrive.
+// CodeQL: js/xss, gravita' alta, avvisi #1 e #2 del 29/01/2026.
+
+test("i caratteri che aprono un tag diventano entita'", () => {
+  assert.equal(scappaHtml('<script>'), "&lt;script&gt;");
+  assert.equal(scappaHtml('"'), "&quot;");
+  assert.equal(scappaHtml("'"), "&#39;");
+});
+
+test("la & si sostituisce per prima, o rovinerebbe le entita' scritte dopo", () => {
+  // Se `<` diventasse `&lt;` e solo dopo la `&` diventasse `&amp;`, il risultato sarebbe
+  // `&amp;lt;`, cioe' il testo «&lt;» invece di un minore.
+  assert.equal(scappaHtml("<"), "&lt;");
+  assert.equal(scappaHtml("&lt;"), "&amp;lt;");
+  assert.equal(scappaHtml("a & b < c"), "a &amp; b &lt; c");
+});
+
+test("un nome che prova a iniettare HTML esce innocuo", () => {
+  const cattivo = '<img src=x onerror="alert(1)">';
+  const sicuro = scappaHtml(cattivo);
+  assert.equal(sicuro.includes("<"), false);
+  assert.equal(sicuro.includes(">"), false);
+  assert.equal(sicuro, "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+});
+
+test("il testo normale, accenti compresi, non viene toccato", () => {
+  for (const t of ["Mario Rossi", "perché così", "a+b=c", "20 € al mese", ""]) {
+    assert.equal(scappaHtml(t), t);
+  }
 });
