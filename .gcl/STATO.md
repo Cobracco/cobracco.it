@@ -125,6 +125,39 @@ form ha prodotto la notifica indirizzata a `costantino@cobracco.it`, quindi `CON
 **`SMTP_HOST` in `gcl-servizi` non è ancora stato cambiato**, e finché resta così la posta dei
 moduli non esce. È l'ultimo passo, e lo può fare solo chi amministra la piattaforma.
 
+### Perché punta a Mailpit, e come si cambia (letto in piattaforma-gcl il 18/12/2026)
+
+Non è una svista: è una difesa, e il suo motivo è scaduto. `docs/schede/seguire-un-sito.md` dice
+«`SMTP_HOST` punta a Mailpit, che trattiene tutto e non spedisce. Finché i siti veri girano su
+app01, due copie che spediscono insieme manderebbero email doppie a clienti veri. **Si cambia il
+giorno dello scambio, non prima.**» Ogni progetto nasce così: `bin/gcl:327` scrive
+`SMTP_HOST=<ip della VM dati>` e `SMTP_PORT=1025`, e `metti_indirizzi` (riga 778) lo rimette a
+ogni `gcl progetto crea`.
+
+Lo scambio è avvenuto il 15/12 — app01 spenta — ma il passo 6 della procedura
+(`docs/procedure/scambio-indirizzo.md`: «riaccendere gli interruttori decisi ... la prima posta»)
+per la posta non è stato fatto. Di qui i tre giorni di messaggi trattenuti.
+
+Due strade, e la prima è quella giusta:
+
+1. **Applicare il lavoro `piattaforma/posta`** (posta per progetto), che `infra/segreti/cobracco-it.mappa`
+   indica come il posto dove la questione «va chiusa». È un ramo già scritto e rivisto «regge»
+   (559+95 prove verdi, quattro rilievi minori; le rotture non sono misurate), **mai applicato**.
+2. **Toccare `gcl-servizi` a mano**, da amministratore, con la stessa forma di `metti_indirizzi`:
+
+        k -n cobracco-it patch secret gcl-servizi --type merge \
+          -p '{"stringData":{"SMTP_HOST":"smtp.gmail.com","SMTP_PORT":"465"}}'
+
+   **Attenzione**: un `gcl progetto crea cobracco-it` rifatto riporterebbe l'indirizzo a Mailpit,
+   perché `metti_indirizzi` viene richiamato lì. È la stessa trappola delle quote, che vanno
+   scritte in `infra/quote.conf` e non passate a mano.
+
+In entrambi i casi **il pod va fatto ripartire**: i valori dei segreti si leggono all'avvio del
+contenitore. `gcl kp cobracco-it delete pod <nome>`, oppure si aspetta che scenda a zero.
+
+La chiave di amministratore è `~/.ssh/id_ed25519_gcl` e sull'utente `cobracco` di Sviluppo non
+c'è: serve la macchina o l'utente di chi amministra la piattaforma.
+
 ### Mentre non è sistemato
 
 Chi vuole essere raggiungibile può contare solo sull'indirizzo pubblicato sul sito
