@@ -17,6 +17,16 @@ import { siteContent } from "@/content/siteContent";
 
 const OG_IMAGE_URL = "/logos/cobracco-og.png";
 
+// Per le rotte che hanno un `opengraph-image.tsx` accanto alla pagina: Next.js genera
+// un'immagine su misura per quel contenuto, ma un `images` scritto nei metadati **vince** sul
+// file e la cancella. Il 18/12/2026 è successo: aggiungendo il logo ai metadati del blog, i
+// dieci articoli hanno perso l'immagine generata con il loro titolo e si sono ritrovati tutti
+// con lo stesso logo. Dove il file c'è, qui NON si mette `images`.
+export const openGraphSenzaImmagine = {
+  siteName: siteContent.brand.name,
+  locale: "it_IT",
+};
+
 export const ogImage = {
   url: OG_IMAGE_URL,
   width: 1200,
@@ -24,9 +34,9 @@ export const ogImage = {
   alt: `${siteContent.brand.name} - sviluppo software`,
 };
 
+// Per le rotte che NON generano un'immagine propria: porta anche il logo.
 export const openGraphBase = {
-  siteName: siteContent.brand.name,
-  locale: "it_IT",
+  ...openGraphSenzaImmagine,
   images: [ogImage],
 };
 
