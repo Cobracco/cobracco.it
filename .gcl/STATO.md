@@ -50,15 +50,20 @@ In `gcl-servizi` (li mette chi amministra la piattaforma, non `gcl configura`):
 (`secure: Number(SMTP_PORT) === 465`); con la 587 nodemailer farebbe STARTTLS e funzionerebbe
 lo stesso, ma la 465 è la strada già prevista dal codice.
 
-In `gcl-app` (con `gcl configura cobracco-it --da <file>`):
+In `gcl-app`, con `gcl configura cobracco-it --da <file>`. La casella che autentica l'invio la
+ha scelta l'utente il 18/12/2026: **`costantino@cobracco.it`**, la stessa che il sito pubblica.
 
-    SMTP_USER=<la casella @cobracco.it su Workspace>
-    SMTP_PASS=<password per le app, NON la password dell'account>
-    CONTACT_FROM=<la stessa casella @cobracco.it di SMTP_USER>
+    SMTP_USER=costantino@cobracco.it
+    SMTP_PASS=<password per le app di Google, NON la password dell'account>
+    CONTACT_FROM=costantino@cobracco.it
     CONTACT_TO=costantino@cobracco.it
 
+Il file con la password **non va messo in git**: si scrive fuori dal repository (per esempio in
+`~/`), si passa a `gcl configura` e si cancella subito dopo. `gcl/emulatore.env` resta quello che
+è, con i soli valori di prova.
+
 `SMTP_PASS` dev'essere una **password per le app** di Google: con la verifica in due passaggi
-attiva, la password normale viene rifiutata, e nodemailer qui autentica con utente e password
+attiva la password normale viene rifiutata, e nodemailer qui autentica con utente e password
 (non OAuth). Oggi `SMTP_USER` e `SMTP_PASS` non sono leggibili da Sviluppo (la chiave di progetto
 non legge i segreti e non c'è `~/.ssh/id_ed25519_gcl`); in `gcl/emulatore.env` valgono `prova`,
 quindi vanno comunque riscritti.
