@@ -1,5 +1,54 @@
 # Stato: cobracco.it verso Google Cloud
 
+## 18/12/2026 — DA SISTEMARE: la posta dei moduli non esce dal cluster
+
+**Il modulo contatti di `www.cobracco.it` accetta le richieste e non le recapita a nessuno.**
+Provato oggi alle 09:33 UTC con una richiesta vera dal form di produzione: il sito ha risposto
+`{"ok":true}` e HTTP 200, e il messaggio è finito nella **casella di prova** del cluster
+(`http://192.168.0.9:8025`, quella che «riceve tutto e non inoltra niente»), non nella casella
+di `contatto@brachini.com`.
+
+Quindi `SMTP_HOST` nel segreto `gcl-servizi` punta ancora al server di prova dell'emulatore.
+Dal 15/12/2026, da quando il sito vero gira su gcl, **ogni richiesta dal form e ogni candidatura
+è stata catturata lì**. Da fuori è indistinguibile dal funzionamento normale: nessun errore,
+nessun log, l'utente legge «inviato».
+
+Quanto è costato finora: **niente**. In casella ci sono solo quattro messaggi, le due coppie dei
+due test (16/12 e 18/12). Nessuna richiesta di un cliente vero è andata persa. Ma il sito è
+pubblico e il modulo è in prima pagina.
+
+Quello che invece **è a posto**: `CONTACT_TO` e `CONTACT_FROM` valgono `contatto@brachini.com`,
+non il segnaposto `sito-prova@example.com` di `gcl/emulatore.env`. Si legge dalle intestazioni dei
+messaggi catturati. Il segreto `gcl-app` è stato configurato con i valori reali.
+
+### Come si sistema
+
+`SMTP_HOST` e `SMTP_PORT` stanno in `gcl-servizi`, che è «ciò che dà l'ambiente»: li mette chi
+amministra la piattaforma, non `gcl configura` (che tocca solo `gcl-app`). I valori veri, dal
+vecchio `.env.production.example` di app01:
+
+    SMTP_HOST=out.postassl.it
+    SMTP_PORT=465
+
+**Da verificare nello stesso giro**: `SMTP_USER` e `SMTP_PASS` stanno in `gcl-app` e in
+`gcl/emulatore.env` valgono `prova`. Se sono rimasti quelli, puntare `SMTP_HOST` al server vero
+non basta: l'autenticazione fallirebbe. Non ho potuto leggerli (la chiave di progetto non legge
+i segreti, e su Sviluppo non c'è `~/.ssh/id_ed25519_gcl` per l'accesso da amministratore).
+
+Dopo la correzione, la prova è la stessa: una richiesta dal form, e il messaggio **non** deve
+comparire in `http://192.168.0.9:8025`.
+
+### Mentre non è sistemato
+
+Chi vuole essere raggiungibile può contare solo sull'indirizzo pubblicato sul sito
+(`costantino@cobracco.it`), non sul modulo.
+
+### Nota di coerenza
+
+Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brachini.com` e la
+conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
+anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
+
 ## 18/12/2026, secondo rilascio — `rilascio-252e229` (revisione `web-00040`)
 
 Un solo indirizzo email su tutto il sito. Dopo il rilascio dei dati legali le informative
