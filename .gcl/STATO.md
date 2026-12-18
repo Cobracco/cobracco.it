@@ -1,5 +1,48 @@
 # Stato: cobracco.it verso Google Cloud
 
+## 18/12/2026, secondo rilascio — `rilascio-252e229` (revisione `web-00040`)
+
+Un solo indirizzo email su tutto il sito. Dopo il rilascio dei dati legali le informative
+mostravano `costantino@cobracco.it` come contatto del titolare, mentre footer, Lavora con noi e
+JSON-LD mostravano `contatto@brachini.com`: resta quello sul dominio del sito, e ora è dichiarato
+una volta sola (`const EMAIL` in `src/content/siteContent.ts`), così i due campi non possono più
+divergere.
+
+| | prima | dopo |
+|---|---|---|
+| immagine | `sito:rilascio-bba61e4` | **`sito:rilascio-252e229`** |
+| revisione | `web-00039` | **`web-00040`**, pronta, 0 riavvii |
+| commit | `bba61e4` | **`252e229`**, fuso in `main` con `b423409` (PR #6) |
+
+Questa volta si è rilasciato **da `main` dopo la fusione**: l'albero del commit di fusione
+(`9e87e0f`) è identico a quello di `252e229` da cui nasce l'immagine, verificato con
+`git rev-parse <commit>^{tree}` prima di lanciare.
+
+    git archive b423409 | tar -x -C <cartella vuota>
+    gcl rilascia cobracco-it --da <cartella> --immagine 192.168.0.8:5000/cobracco-it/sito:rilascio-252e229
+
+(l'immagine era stata costruita e spinta prima della fusione, dal commit di ramo `252e229`)
+
+**Verificato.** Immagine avviata in locale prima di spingerla. Registro: 200 sul manifesto nuovo e
+su `rilascio-bba61e4`. Cluster: `ksvc web` pronto su `web-00040` con l'immagine nuova, pod 2/2
+Running, 0 riavvii. Dall'esterno, due giri: su 8 pagine l'unico indirizzo servito è
+`costantino@cobracco.it`; `brachini.com` non compare più su nessuna delle 8 pagine provate; 18
+indirizzi su 18 rispondono 200 (robots e sitemap compresi); `cobracco.it` → 308 su www e
+`solarmatch.cobracco.it` → 308 su `app.okfotovoltaico.it` come prima; Analytics `G-G3QT8YJTBB`;
+la dicitura legale e la P.IVA sono ancora al loro posto su tutte le pagine provate.
+
+Gli unici altri indirizzi nell'HTML sono `email@azienda.it` su `/contatti` e `nome@dominio.it` su
+`/lavora-con-noi`: sono i segnaposto dei campi dei moduli, preesistenti.
+
+**Per tornare indietro**: `rilascio-bba61e4` è nel registro (manifesto 200). Da una cartella pulita
+estratta da `fce108b` (o da `bba61e4`):
+`gcl rilascia cobracco-it --da <cartella> --immagine 192.168.0.8:5000/cobracco-it/sito:rilascio-bba61e4`.
+
+**Da decidere, e questo rilascio non lo tocca**: dove arrivano davvero i messaggi dei moduli. Lo
+stabilisce `CONTACT_TO` nel segreto `gcl-app` sul cluster, non il codice. Il sito ora mostra
+`costantino@cobracco.it`: se `CONTACT_TO` punta ancora a `contatto@brachini.com`, le richieste
+continuano ad arrivare là. Si cambia con `gcl configura cobracco-it`, non con un rilascio.
+
 ## 18/12/2026 — rilasciata in produzione `rilascio-bba61e4` (revisione `web-00039`)
 
 Porta i **dati legali del titolare** sul sito, per la verifica aziendale di Meta Business, che
