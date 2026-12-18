@@ -220,6 +220,42 @@ Il sito mostra `costantino@cobracco.it`, ma il modulo recapita a `contatto@brach
 conferma automatica parte da lì. Quando si mette mano al segreto conviene decidere se allineare
 anche `CONTACT_TO`, `CONTACT_FROM` e `SMTP_USER`.
 
+## 18/12/2026, nono rilascio — `rilascio-ea85388` (revisione `web-00047`)
+
+Il campo `telephone` dei dati strutturati passa da `3933370960` a **`+393933370960`**, formato
+internazionale E.164. Senza prefisso la scheda è ambigua per chi la legge da fuori Italia, e
+schema.org e Google si aspettano lì l'internazionale. Trovato dalla verifica avversariale del
+settimo rilascio. PR #13, commit provato `adc2dc1`, fuso con `ea85388`.
+
+**Lettura assunta, confermata dal titolare:** `3933370960` è il numero nazionale 393 337 0960
+(prefisso mobile 393), quindi in E.164 `+39` + le dieci cifre. L'altra lettura — che quel `39`
+iniziale fosse già il prefisso — non regge: resterebbero otto cifre, e un mobile italiano ne ha
+dieci.
+
+Il valore sta in un posto solo, `siteContent.footer.phone`, e alimenta **solo** i cinque campi
+`telephone` del JSON-LD (layout, `/mvp-startup`, `/migrazione-shopify`,
+`/freelance-sviluppatore-software`, `/sviluppo-software`). Nessun testo visibile e nessun link
+`tel:` lo usa: verificato in produzione prima di toccarlo.
+
+### Verifica, con un confronto in più
+
+Alla fotografia prima/dopo dei metadati è stato aggiunto **l'md5 del testo visibile** di ogni
+pagina (HTML ripulito di script, stili e tag), perché qui il rischio non era un metadato ma un
+numero che comparisse a schermo:
+
+- telefono: `+393933370960` su **30 pagine su 30**;
+- **testo visibile: md5 identico su 30 su 30**, nemmeno un carattere cambiato;
+- blocchi JSON-LD: stesso numero su tutte, **tutti ancora JSON valido**;
+- metadati social: **0 campi cambiati** rispetto al rilascio precedente, quindi le anteprime
+  verificate ieri restano quelle;
+- cluster: `web-00047` serve `rilascio-ea85388`, pod 2/2, 0 righe di errore.
+
+La scheda `LocalBusiness` servita oggi in produzione:
+
+    "name": "Cobracco", "legalName": "Costantino Brachini",
+    "vatID": "18346361001", "telephone": "+393933370960",
+    "email": "costantino@cobracco.it"
+
 ## 18/12/2026, ottavo rilascio — `rilascio-2a0fac1` (revisione `web-00046`)
 
 Toglie `images` da `twitterBase`. Quel logo arrivava a **tutte** le pagine, comprese le undici
