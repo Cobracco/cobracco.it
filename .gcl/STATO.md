@@ -21,6 +21,17 @@ resta scritto.
 Si rimette in piedi rilanciando `gcl configura` con tutte e cinque le voci (sopra). Appena la
 chiave esiste il kubelet riprende da solo, senza bisogno di un nuovo rilascio.
 
+**Risolto alle 10:27 UTC**, con `gcl configura` a cinque voci (`BLOG_API_KEY` vuota). Circa
+16 minuti di disservizio. Verificato dopo: 18 indirizzi su 18 rispondono 200, i dati legali e la
+P.IVA ci sono su tutte le pagine provate, `cobracco.it` rimanda ancora con 308, e
+`POST /api/blog/publish` risponde 401 — la pubblicazione via API è chiusa, com'è giusto con la
+chiave vuota.
+
+Due strade che NON funzionano, provate: `kubectl patch` sul segreto è `Forbidden` (il service
+account del progetto non può fare `get` sui secrets, e `patch` fa prima una `get`); e una
+`SMTP_PASS` **vuota** non salva il sito, perché `avvio/configurazione.mjs` considera mancante
+una stringa vuota e il contenitore esce all'avvio. Serve per forza la password vera.
+
 ## 18/12/2026 — DA SISTEMARE: la posta dei moduli non esce dal cluster
 
 **Il modulo contatti di `www.cobracco.it` accetta le richieste e non le recapita a nessuno.**
@@ -105,6 +116,12 @@ il sito mostra dal rilascio `rilascio-252e229`.
 
 Dopo la correzione, la prova è la stessa: una richiesta dal form, e il messaggio **non** deve
 comparire in `http://192.168.0.9:8025`.
+
+**Stato al 18/12/2026, 10:27 UTC.** Il segreto `gcl-app` è a posto: una richiesta di prova dal
+form ha prodotto la notifica indirizzata a `costantino@cobracco.it`, quindi `CONTACT_TO` e
+`CONTACT_FROM` sono quelli giusti. Ma il messaggio è comparso di nuovo nella casella di prova:
+**`SMTP_HOST` in `gcl-servizi` non è ancora stato cambiato**, e finché resta così la posta dei
+moduli non esce. È l'ultimo passo, e lo può fare solo chi amministra la piattaforma.
 
 ### Mentre non è sistemato
 
