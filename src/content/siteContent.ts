@@ -1,4 +1,9 @@
-﻿export const siteContent = {
+﻿// Un indirizzo solo per tutto il sito: finisce nel footer, in Lavora con noi, nelle due
+// informative come contatto del titolare e nei dati strutturati. Tenerne due faceva
+// divergere le pagine legali dal resto (visto il 18/12/2026).
+const EMAIL = "costantino@cobracco.it";
+
+export const siteContent = {
   brand: {
     name: "Cobracco",
     tagline: "AI engineering partner per imprese con sistemi complessi.",
@@ -89,7 +94,7 @@
     headline: "Cobracco, software house.",
     copy: "Engineering rigoroso. Soluzioni che durano.",
     address: "Roma (operativi in tutta Italia)",
-    email: "contatto@brachini.com",
+    email: EMAIL,
     phone: "3933370960",
   },
   // Dati legali del titolare: Cobracco è un marchio, non una società.
@@ -102,7 +107,7 @@
     province: "RM",
     country: "IT",
     vatId: "18346361001",
-    email: "costantino@cobracco.it",
+    email: EMAIL,
   },
   pages: {
     home: {
