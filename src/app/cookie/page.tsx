@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
+import { dataControllerText } from "@/components/LegalNotice";
 import { siteContent } from "@/content/siteContent";
 
 export const metadata: Metadata = {
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function CookiePage() {
+  const { legal } = siteContent;
+
   return (
     <Container>
       <Section
@@ -19,6 +22,18 @@ export default function CookiePage() {
         description="Informazioni sintetiche sui cookie utilizzati dal sito e su come gestirli."
       >
         <div className="space-y-6 text-sm text-[var(--color-ink-soft)]">
+          <div className="space-y-2">
+            <h3 className="text-base font-semibold text-[var(--color-ink)]">
+              Titolare del trattamento
+            </h3>
+            <p>
+              {dataControllerText} Contatto:{" "}
+              <a className="underline" href={`mailto:${legal.email}`}>
+                {legal.email}
+              </a>
+              .
+            </p>
+          </div>
           <div className="space-y-2">
             <h3 className="text-base font-semibold text-[var(--color-ink)]">
               Cosa sono i cookie

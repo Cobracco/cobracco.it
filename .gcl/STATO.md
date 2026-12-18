@@ -1,5 +1,85 @@
 # Stato: cobracco.it verso Google Cloud
 
+## 18/12/2026 — rilasciata in produzione `rilascio-bba61e4` (revisione `web-00039`)
+
+Porta i **dati legali del titolare** sul sito, per la verifica aziendale di Meta Business, che
+aveva respinto la richiesta perché la ragione sociale dichiarata nell'account non compariva da
+nessuna parte sul sito. «Cobracco» è un marchio, non una società: il titolare è Costantino
+Brachini, partita IVA individuale.
+
+| | prima | dopo |
+|---|---|---|
+| immagine | `sito:rilascio-a1ad745` | **`sito:rilascio-bba61e4`** |
+| revisione | `web-00038` | **`web-00039`**, pronta, 0 riavvii |
+| commit | `a1ad745` | **`bba61e4`** (testa di `fix/dati-legali-meta`, PR #5) |
+| Analytics nell'immagine | `G-G3QT8YJTBB` | `G-G3QT8YJTBB` (invariato) |
+
+Che cosa porta: la dicitura «Cobracco è un marchio di Costantino Brachini — Via Luciano Salce, 15
+– 00128 Roma (RM) — P.IVA 18346361001» nel footer globale (quindi su tutte le pagine), in Chi
+siamo e in Contatti; il titolare del trattamento corretto nelle due informative (prima l'informativa
+indicava «Cobracco», che è un marchio e non un soggetto giuridico; la cookie policy non indicava
+nessun titolare); `legalName`, `vatID` e l'indirizzo completo nel JSON-LD.
+
+Com'è stato fatto, dall'utente `cobracco` su Sviluppo:
+
+    git archive bba61e4 | tar -x -C <cartella vuota>
+    docker build --build-arg NEXT_PUBLIC_GA_ID=G-G3QT8YJTBB -t 192.168.0.8:5000/cobracco-it/sito:rilascio-bba61e4 <cartella>
+    gcl spingi cobracco-it 192.168.0.8:5000/cobracco-it/sito:rilascio-bba61e4
+    gcl rilascia cobracco-it --da <cartella> --immagine 192.168.0.8:5000/cobracco-it/sito:rilascio-bba61e4
+
+`gcl` è quello installato per tutti (`/usr/local/bin/gcl` → `/usr/local/lib/gcl`). Il worktree
+`~/gcl-ingresso` di cui parla la skill **non esiste più su Sviluppo**, e per questo progetto non
+serve: il sito non cuoce indirizzi nell'immagine e non usa `gcl dominio pubblico`. Il demone docker
+di Sviluppo risolve i nomi (`getent hosts registry-1.docker.io` risponde), quindi si è costruito qui.
+
+**Verificato.** Prima di spingere: immagine avviata in locale, le cinque pagine chiave rispondono
+200 e servono la dicitura; Analytics nell'HTML è `G-G3QT8YJTBB`. Registro: 200 sul manifesto della
+nuova etichetta e su `rilascio-a1ad745`. Cluster: `ksvc web` pronto su `web-00039` con l'immagine
+nuova, due pod 2/2 Running, 0 riavvii, log puliti. Dall'esterno, con quattro verifiche indipendenti
+e due giri ciascuna:
+
+- **Dati legali** — la dicitura è nell'HTML grezzo di 9 pagine su 9 provate, come testo contiguo
+  (nessun `Brachini<!--` : React non la spezza più). JSON-LD della home: `name` Cobracco,
+  `legalName` Costantino Brachini, `vatID` 18346361001, indirizzo completo (via, 00128, Roma, RM, IT).
+- **Informative** — su `/trattamento-dati` e `/cookie` il titolare dichiarato è Costantino Brachini
+  con sede, P.IVA e `costantino@cobracco.it`. Nessuna occorrenza di `S.r.l`, `SRL`, `S.p.A` su
+  nessuna pagina provata.
+- **Nessuna regressione** — 36 risposte su 36 con 200 su 18 indirizzi (robots e sitemap compresi),
+  tempi fra 0,047 s e 0,166 s. `cobracco.it` → 308 su www; `solarmatch.cobracco.it` → 308 su
+  `app.okfotovoltaico.it`. Sitemap XML valida, 30 `<url>`. Certificato Let's Encrypt valido fino
+  al 15/03/2027.
+- **Contenuti invariati** — home 81 045 byte identici nei due giri, i tre riquadri in evidenza, la
+  sezione servizi e i quattro link social al loro posto; 12 voci di navigazione su 12 nel footer;
+  `<title>` e meta description pieni su tutte le pagine provate; nessun `AW-` (Google Ads non è
+  nell'immagine) e nessun `G-EMULATORE000`.
+
+**Per tornare indietro**: `rilascio-a1ad745` è ancora nel registro (manifesto 200). Da una cartella
+pulita estratta da `a1ad745`:
+`gcl rilascia cobracco-it --da <cartella> --immagine 192.168.0.8:5000/cobracco-it/sito:rilascio-a1ad745`.
+
+Cose viste e non toccate:
+
+- **La PR #5 non era fusa al momento del rilascio.** `main` (`186d1a2`) è antenato di `bba61e4`:
+  la fusione è un fast-forward e l'albero che arriverà su `main` è esattamente quello rilasciato
+  (`20c5f87`). Finché la PR resta aperta, però, chi rilasciasse `main` riporterebbe indietro la
+  produzione. **Fondere la PR #5 è il passo che chiude il cerchio.**
+- **Due indirizzi email sul sito**: le informative indicano `costantino@cobracco.it` come contatto
+  del titolare, il footer e il JSON-LD indicano `contatto@brachini.com`. Non è un errore, ma per
+  Meta la coerenza aiuta: da decidere se unificare.
+- Nei blocchi `provider` di `/sviluppo-software` e `/mvp-startup` il JSON-LD ha `legalName` e
+  `vatID` ma l'indirizzo è assente o parziale. Il `LocalBusiness` principale della stessa pagina
+  ce l'ha completo, quindi non è stato rifatto un rilascio per questo.
+- I `<title>` di `/cookie` e `/trattamento-dati` sono «… | Cobracco | Cobracco»: il suffisso è
+  scritto nella pagina **e** aggiunto dal template del layout. Difetto preesistente, non di questo
+  rilascio.
+- **Google Ads continua a non essere nell'immagine**: `NEXT_PUBLIC_GOOGLE_ADS_ID` e le etichette di
+  conversione non sono state passate come `--build-arg`, perché chi le ha non le ha fornite.
+  Invariato rispetto al 16/12.
+- L'avviso di `gcl rilascia` su `requests.cpu` mancante in `gcl/servizio.yaml` c'era già.
+- Nessun deployment non-Knative nel namespace: il rilascio non ha scalato niente di nascosto.
+- Nessun `gcl/migrazione.yaml`: il rilascio non ha toccato lo schema di nessun database.
+- Il modulo contatti continua a non controllare reCAPTCHA (rilievo aperto dal 16/12).
+
 ## 16/12/2026 — rilasciata in produzione `rilascio-a1ad745` (revisione `web-00038`)
 
 Dal 15/12/2026 il sito vero gira su gcl (app01 è spenta): questo è un rilascio di produzione.

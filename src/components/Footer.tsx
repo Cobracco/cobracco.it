@@ -6,6 +6,7 @@ import Container from "@/components/Container";
 import { siteContent } from "@/content/siteContent";
 import { openConsentManager } from "@/lib/consentController";
 import Button from "@/components/Button";
+import LegalNotice from "@/components/LegalNotice";
 
 const socialLinks = [
   {
@@ -138,6 +139,9 @@ export default function Footer() {
             })}
           </div>
         </div>
+      </Container>
+      <Container className="border-t border-[var(--color-border)] py-4">
+        <LegalNotice className="text-xs text-[var(--color-ink-soft)]" />
       </Container>
     </footer>
   );

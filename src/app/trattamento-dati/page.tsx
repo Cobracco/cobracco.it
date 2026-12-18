@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
+import { dataControllerText } from "@/components/LegalNotice";
 import { siteContent } from "@/content/siteContent";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function TrattamentoDatiPage() {
-  const { brand, footer } = siteContent;
+  const { legal } = siteContent;
 
   return (
     <Container>
@@ -26,9 +27,9 @@ export default function TrattamentoDatiPage() {
               Titolare del trattamento
             </h3>
             <p>
-              {brand.name}, {footer.address}. Contatto:{" "}
-              <a className="underline" href={`mailto:${footer.email}`}>
-                {footer.email}
+              {dataControllerText} Contatto:{" "}
+              <a className="underline" href={`mailto:${legal.email}`}>
+                {legal.email}
               </a>
               .
             </p>
@@ -90,8 +91,8 @@ export default function TrattamentoDatiPage() {
             </h3>
             <p>
               Per richieste o chiarimenti scrivi a{" "}
-              <a className="underline" href={`mailto:${footer.email}`}>
-                {footer.email}
+              <a className="underline" href={`mailto:${legal.email}`}>
+                {legal.email}
               </a>
               .
             </p>

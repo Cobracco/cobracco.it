@@ -2,6 +2,7 @@
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import ContactForm from "@/components/ContactForm";
+import LegalNotice from "@/components/LegalNotice";
 import { siteContent } from "@/content/siteContent";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function ContattiPage() {
             </div>
             <div className="space-y-2 text-sm text-[var(--color-ink-soft)]">
               <p>{footer.address}</p>
+              <LegalNotice />
               <p>Rispondiamo alle richieste arrivate dal form e nelle call programmate: ti ricontattiamo entro 1-2 giorni.</p>
             </div>
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-ink-soft)]">

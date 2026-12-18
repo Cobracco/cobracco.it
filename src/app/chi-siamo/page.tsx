@@ -2,6 +2,7 @@
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Card from "@/components/Card";
+import LegalNotice from "@/components/LegalNotice";
 import { siteContent } from "@/content/siteContent";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function ChiSiamoPage() {
 
       <Section title={location.title}>
         <p className="prose-lite max-w-3xl">{location.text}</p>
+        <LegalNotice className="mt-4 max-w-3xl text-sm text-[var(--color-ink-soft)]" />
       </Section>
     </Container>
   );

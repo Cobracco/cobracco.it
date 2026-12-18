@@ -40,6 +40,8 @@ export default function MvpStartupPage() {
     provider: {
       "@type": "LocalBusiness",
       name: siteContent.brand.name,
+      legalName: siteContent.legal.name,
+      vatID: siteContent.legal.vatId,
       url: siteContent.brand.siteUrl,
       email: siteContent.footer.email,
       telephone: siteContent.footer.phone,

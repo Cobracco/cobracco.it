@@ -92,6 +92,18 @@
     email: "contatto@brachini.com",
     phone: "3933370960",
   },
+  // Dati legali del titolare: Cobracco è un marchio, non una società.
+  // La ragione sociale va scritta esattamente così (verifica aziendale Meta).
+  legal: {
+    name: "Costantino Brachini",
+    streetAddress: "Via Luciano Salce, 15",
+    postalCode: "00128",
+    city: "Roma",
+    province: "RM",
+    country: "IT",
+    vatId: "18346361001",
+    email: "costantino@cobracco.it",
+  },
   pages: {
     home: {
       meta: {
