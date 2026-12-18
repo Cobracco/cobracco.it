@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { openGraphBase, twitterBase } from "@/lib/anteprime";
+import { openGraphSenzaImmagine, twitterBase } from "@/lib/anteprime";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/Container";
@@ -45,8 +45,10 @@ export async function generateMetadata({
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
+    // Senza `images`: accanto a questa pagina c'è opengraph-image.tsx, che genera
+    // un'immagine col titolo dell'articolo. Scrivere `images` qui la cancellerebbe.
     openGraph: {
-      ...openGraphBase,
+      ...openGraphSenzaImmagine,
       type: "article",
       title: post.title,
       description: post.description,
