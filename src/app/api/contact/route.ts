@@ -1,6 +1,7 @@
 ﻿import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { rifiutaSeTroppoGrande } from "@/lib/corpo";
+import { oggettoDelCorpo } from "@/lib/modulo";
 import { limiteDeiModuli } from "@/lib/limite";
 
 // Nome, email e messaggio: un testo. 64 KB sono molte pagine.
@@ -20,8 +21,24 @@ export async function POST(request: Request) {
     return rifiuto;
   }
 
+  // Il corpo si legge PRIMA del try generale, e con il suo errore. Dentro, un corpo vuoto o non
+  // JSON faceva sollevare `request.json()` e l'eccezione diventava un 500 «Errore durante
+  // l'invio»: un guasto del server annunciato per una richiesta scritta male dal client.
+  // Chi sbaglia la richiesta merita un 400, e i 5xx vanno lasciati ai guasti veri, altrimenti
+  // gli allarmi sui log suonano per nulla.
+  let grezzo: unknown;
   try {
-    const body = await request.json();
+    grezzo = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
+  }
+
+  const body = oggettoDelCorpo(grezzo);
+  if (!body) {
+    return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
+  }
+
+  try {
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim();
     const message = String(body.message || "").trim();
