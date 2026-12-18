@@ -59,9 +59,18 @@ export const metadata: Metadata = {
   // pagine figlie, e le anteprime dei link sui social mostravano «Cobracco» ovunque. Senza,
   // Next.js ricade sul title e sulla description della singola pagina (provato il 18/12/2026),
   // e chi vuole un testo diverso dal <title> lo dichiara nella sua pagina, come fa la home.
+  // E nemmeno `url`, per la stessa ragione: dichiarato qui valeva per tutte le pagine figlie, e
+  // quattordici pagine su diciotto annunciavano ai social di essere la home. Chi condivideva
+  // /servizi faceva crescere il contatore della home, in contraddizione col loro `canonical`,
+  // che è sempre stato giusto.
+  //
+  // Senza `og:url` non si perde niente: la documentazione di Facebook dice che in sua assenza
+  // il crawler prende come canonico l'indirizzo della pagina che ha scaricato — cioè proprio
+  // quello giusto. Un valore assente è corretto; un valore sbagliato no. Le pagine che hanno
+  // bisogno di dichiararne uno diverso lo scrivono da sé: la home, /freelance…, gli articoli e
+  // i progetti lo fanno già.
   openGraph: {
     ...openGraphBase,
-    url: siteContent.brand.siteUrl,
     type: "website",
   },
   // Stessa ragione di openGraph: niente title e description, così ogni pagina porta i suoi.
